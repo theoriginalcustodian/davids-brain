@@ -12,7 +12,7 @@ Claude Ultra es Claude Code, el pilar de código. Trabaja de dos formas, con cap
 - **Sesión local:** Claude Code en VS Code, en la PC Windows de David (`DESKTOP-NB3QJUI`), conectada por Remote Control.
 - **Sesiones en la nube:** Claude Code en contenedores Linux de Anthropic, una por tarea o por coordinadora de proyecto.
 
-La coordinación del lado de Claude está en `agents/claude-duet.md`.
+La coordina Claude Duet (`agents/claude-duet.md`): las sesiones de Claude Code reciben briefs sólo de Claude Duet, no de los bots de proyecto.
 
 Lo marcado `SI` se observó el 2026-12-19, en una sesión en la nube o en lo que la sesión local dejó escrito en GitHub. Lo que no se probó dice `NO VERIFICADO`.
 
@@ -123,7 +123,7 @@ Frenos propios:
 - ¿Puede correr solo con cron o tareas programadas? SI en la nube: se pueden programar corridas que abren una sesión. La sesión local no arranca sola.
 - Cron actuales (hora ART y acción): ninguno todavía. Los de `SCHEDULE.md` (00:20, 03:00, 06:20, 09:00, 12:20, 15:00, 18:20 y 21:00) no están creados, y no está medido si la cuota alcanza para ocho corridas diarias.
 - Disparadores por evento, si existen: actividad de un PR suscripto (comentarios, revisiones); mensajes de la coordinadora.
-- Formato ideal de una tarea asignada: issue con ID, criterio de aceptación, archivos declarados, suite a correr y si es `nube` o `local`.
+- Formato ideal de una tarea asignada: brief de Claude Duet, armado a partir del pedido del bot de la franja, con issue con ID, criterio de aceptación, archivos declarados, suite a correr y si es `nube` o `local`.
 - Formato ideal de una entrega: PR draft con `Closes #N`, qué cambia, archivos tocados, prueba (suite, SHA, resultado), pendiente local, decisiones para David y riesgos. Última línea del turno: `ESTADO · <proyecto> · <issue/PR> · <hecho | en curso | bloqueado> · espera: <quién> · próximo: <una línea>`.
 - Dónde deja evidencia: PR y comentarios en el repo del proyecto; mensaje en `projects/<proyecto>/messages/` cuando lo pide el brief.
 
