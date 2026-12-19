@@ -44,7 +44,7 @@ Verificado con `gh auth status` (sesión activa como `theoriginalcustodian`, pro
 - **Escritura / commits:** `SI` — vía `git` local configurado como `The Original Custodian` (`theoriginalcustodian`).
 - **Creación de ramas:** `SI` — verificado localmente con `git checkout -b` y push a `origin`.
 - **Apertura y comentario de PRs:** `SI` — vía `gh pr create` / `gh pr comment`.
-- **Merge de PRs:** `PARCIAL` — el token tiene permisos (`repo`), pero por protocolo Gemini **no** hace merge a `main` ni a producción; entrega por rama y PR para revisión del bot de proyecto o aprobación de David.
+- **Merge de PRs:** `PARCIAL` — el token tiene permisos (`repo`), pero por protocolo Gemini **nunca** mergea; entrega por rama y PR. El bot de la franja, o `Coordinador` en `davids-brain`, revisa y mergea si es un PR no crítico con evidencia de verificación, o lo escala a David si toca una regla de freno (`PROTOCOL.md` §4.4 y §6, decisión de David del 2026-12-19).
 - **Issues:** `SI` — lectura, creación y comentarios vía `gh issue`.
 
 ### Ejecución
