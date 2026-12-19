@@ -133,6 +133,8 @@ Reglas de ruteo:
 
    Ejemplo: `projects/vxl/messages/2026-12-20-0615-claude.md`
 
+   Los archivos nuevos en `projects/<project>/messages/` se publican **directo a `main`** (haciendo `git pull --rebase` antes de pushear y sin sobrescribir mensajes existentes); no hace falta abrir un PR por cada mensaje.
+
 3. Identificadores de agente para nombres de archivo:
 
    | Agente | `<agent>` |
