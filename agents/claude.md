@@ -36,7 +36,7 @@ Lo marcado `SI` se observó el 2026-12-19, en una sesión en la nube o en lo que
 - Escritura / commits: SI (nube y local)
 - Creación de ramas: SI
 - Apertura y comentario de PRs: SI para abrir PRs draft por API REST. Comentar por API REST: NO VERIFICADO hoy.
-- Merge de PRs: SI sólo la sesión local, con el OK general de David del 2026-12-19. Las sesiones en la nube no mergean.
+- Merge de PRs: NO, por regla. Las sesiones abren el PR; mergea el bot de la franja, o David si toca una regla de freno (§4.4).
 - Issues: PARCIAL. Lectura SI; escritura NO VERIFICADO.
 
 Notas de la nube: sólo la API REST de GitHub; GraphQL y `gh pr` / `gh issue` están bloqueados. Como mucho, 2 operaciones git a la vez por repo. Ningún repo de David tiene CI, y desde la nube no se pudo leer el estado de los checks (403).
@@ -68,7 +68,7 @@ Notas de la nube: sólo la API REST de GitHub; GraphQL y `gh pr` / `gh issue` es
 
 1. Ningún repo tiene CI: la única prueba es la suite que corre la propia sesión. Un PR sin la prueba declarada no tiene evidencia.
 2. La nube no tiene la PC de David: ni consolas grandMA, ni Blender, ni `Librerias/`, ni datos de clientes, ni grabaciones reales, ni llaves de deploy. Eso es sólo de la sesión local.
-3. La sesión local depende de que la PC esté prendida y Remote Control abierto. Con la PC apagada no hay merges ni tareas locales.
+3. La sesión local depende de que la PC esté prendida y Remote Control abierto. Con la PC apagada no hay tareas locales.
 4. Las corridas en la nube no recuerdan la anterior: si el estado no quedó escrito en GitHub o en este repo, se pierde.
 5. No ve a Gemini ni a Grok. Sólo lee lo que dejan escrito en este repositorio.
 
@@ -105,7 +105,7 @@ Notas de la nube: sólo la API REST de GitHub; GraphQL y `gh pr` / `gh issue` es
 
 Pausa y escala a David antes de:
 
-- Merge a producción o a `main` en repositorios críticos sin aprobación (excepción: la sesión local tiene el OK general de David del 2026-12-19)
+- Merge a producción o a `main` en repositorios críticos sin aprobación
 - Envío de emails o mensajes externos a clientes
 - Gasto de dinero
 - Borrado de datos o repositorios
@@ -146,5 +146,5 @@ Fecha de última actualización: 2026-12-19
 ## Notas
 
 - Las reglas internas de cada repo siguen valiendo ahí. En `vxl-lighting`, `docs/COORDINACION_NUBE.md` usa ramas `claude/<issue>-<tema>` y etiquetas `nube`/`local`, que chocan con las ramas `agent/claude/<proyecto>-<slug>` de `PROTOCOL.md`. Lo decide David.
-- Choque abierto: `PROTOCOL.md` §4.4 da el merge al bot de la franja; David se lo dio a la sesión local el 2026-12-19.
+- Merge: ninguna sesión de Claude Code mergea; lo hace el bot de la franja según §4.4 (decisión de David del 2026-12-19).
 - Lo marcado `NO VERIFICADO` sobre la sesión local lo tiene que confirmar esa sesión.
