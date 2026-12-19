@@ -31,7 +31,7 @@ Desplazamiento respecto del inicio de la franja (`T`):
 
 ## Cron sugeridos (ART)
 
-Los cron usan hora local de Buenos Aires. Si la herramienta pide UTC, restá 3 horas.
+Los cron usan hora local de Buenos Aires. Si la herramienta pide UTC, sumá 3 horas.
 
 ### Grok Bot: bots de proyecto
 
