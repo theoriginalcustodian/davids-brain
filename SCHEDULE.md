@@ -2,7 +2,7 @@
 
 Zona horaria: `America/Buenos_Aires` (ART, UTC-3).
 
-Cada franja dura 6 horas. Grok Bot, Claude y Gemini trabajan el mismo proyecto durante esa franja.
+Cada franja dura 6 horas. El bot de proyecto, Claude Ultra y Gemini trabajan el mismo proyecto durante esa franja. `Coordinador` confirma aperturas, cierres y el rollup diario.
 
 ## Tabla diaria
 
@@ -20,14 +20,14 @@ Desplazamiento respecto del inicio de la franja (`T`):
 | Momento | Quién | Qué hace |
 | --- | --- | --- |
 | `T+00:00` | Bot de proyecto | Apertura: lee estado, publica brief y asignaciones |
-| `T+00:20` | Claude | Inicia ejecución de sus tareas |
-| `T+00:35` | Gemini | Inicia ejecución de sus tareas |
-| `T+00:50` | Bot de proyecto | Inicia sus tareas y confirma que Claude y Gemini arrancaron |
-| `T+03:00` | Claude | Checkpoint de avance |
+| `T+00:20` | Claude Ultra | Inicia ejecución de sus tareas de código |
+| `T+00:35` | Gemini | Inicia ejecución de sus tareas de arquitectura, contexto o multimodal |
+| `T+00:50` | Bot de proyecto | Inicia seguimiento de estado y confirma que Claude Ultra y Gemini arrancaron |
+| `T+03:00` | Claude Ultra | Checkpoint de avance |
 | `T+03:15` | Gemini | Checkpoint de avance |
 | `T+03:30` | Bot de proyecto | Checkpoint y reasignación si hace falta |
 | `T+05:20` | Bot de proyecto | Revisión, `STATE.md`, `TASKS.md`, log y handoff |
-| `T+05:50` | Coordinador central | Confirma cierre de franja |
+| `T+05:50` | `Coordinador` | Confirma cierre de franja |
 
 ## Cron sugeridos (ART)
 
@@ -54,7 +54,7 @@ Los cron usan hora local de Buenos Aires. Si la herramienta pide UTC, restá 3 h
 | 21:30 | `Alquimistas del Éxito` | Checkpoint Alquimistas |
 | 23:20 | `Alquimistas del Éxito` | Cierre y handoff Alquimistas |
 
-### Claude
+### Claude Ultra
 
 | Hora ART | Acción |
 | --- | --- |
@@ -80,7 +80,7 @@ Los cron usan hora local de Buenos Aires. Si la herramienta pide UTC, restá 3 h
 | 18:35 | Ejecución Alquimistas |
 | 21:15 | Checkpoint Alquimistas |
 
-### Grok Bot: coordinador central
+### `Coordinador`
 
 | Hora ART | Acción |
 | --- | --- |

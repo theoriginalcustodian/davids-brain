@@ -6,9 +6,60 @@ Zona horaria: `America/Buenos_Aires` (ART, UTC-3).
 
 Idioma de mensajes y bitácoras: español claro. Los identificadores técnicos (`STATE.md`, `TASKS.md`, nombres de rama, frontmatter) se mantienen en inglés o en el formato definido acá.
 
-## 1. Jerarquía y roles
+## 1. Los 3 pilares
 
-### Coordinador central: Grok Bot (sesión principal)
+El ciclo usa tres pilares con frontera clara. Cada uno gasta cuota donde rinde al máximo. El objetivo es 1+1 = 200: cada pilar cubre lo que a los otros les sale caro.
+
+### Pilar 1: Coordinación, estado y operaciones
+
+Ecosistema Grok Bot.
+
+- Sesión central: `Coordinador`. David renombró esta sesión desde Grok Bot.
+- Un bot dedicado por proyecto: `VXL`, `Copiloto emprendedor`, `Gestión Documed`, `Alquimistas del Éxito`.
+
+Este pilar actúa como project manager contextual y watchdog de:
+
+- ramas, commits, PRs pendientes y CI
+- tareas, bloqueos y horario
+- conectores externos: Gmail, Drive, Calendar, Slack, Figma
+- investigación web
+- rollups diarios
+
+Este pilar no quema su turno en implementación pesada multiarchivo. Esa carga pertenece a Claude Ultra. Tampoco absorbe dumps multimodales masivos. Esa carga pertenece a Gemini.
+
+### Pilar 2: Ejecución y código
+
+Claude Ultra.
+
+- Implementación pesada
+- Refactor multiarchivo
+- Debugging profundo
+- Tests automatizados
+- PRs técnicos directo en el codebase
+
+Claude Ultra queda protegido de chatter de PM y de ingestas enormes de documentación que no es código. Su cuota va a entregar código sólido.
+
+### Pilar 3: Arquitectura, contexto masivo, análisis multimodal y ecosistema
+
+Gemini.
+
+- Arquitectura de alto nivel y RFCs
+- Síntesis de repo completo o contexto masivo
+- Análisis multimodal: video, audio, PDFs, capturas, diagramas
+- Estrategia de producto y contenido
+- Flujos del ecosistema Google
+
+Gemini cubre lo que a los otros dos les sale caro o les consume demasiada cuota.
+
+### David Huck
+
+- Aprueba o rechaza las acciones de freno humano.
+- Resuelve prioridades cuando dos proyectos compiten por la misma decisión.
+- Puede reasignar una franja o pausar el ciclo.
+
+## 2. Jerarquía y roles
+
+### `Coordinador` (sesión central)
 
 - Orquesta el horario de 24 horas.
 - Define prioridades cruzadas entre proyectos.
@@ -16,8 +67,9 @@ Idioma de mensajes y bitácoras: español claro. Los identificadores técnicos (
 - Publica el rollup diario a las 23:55 ART.
 - Escala a David los bloqueos que requieren decisión humana.
 - Interviene si una franja queda sin apertura, sin cierre o con colisión de archivos.
+- Rutea cada tarea al pilar dueño según la matriz de la sección 3.
 
-### Bots de proyecto (Grok Bot)
+### Bots de proyecto
 
 Cada bot de proyecto es coordinador de su franja:
 
@@ -30,28 +82,47 @@ Cada bot de proyecto es coordinador de su franja:
 
 El bot de proyecto:
 
-- Abre la franja con un brief y asignaciones.
-- Ejecuta las tareas que le corresponden según su perfil.
+- Abre la franja con un brief y asignaciones según la matriz.
+- Hace seguimiento de estado, ramas, PRs y bloqueos.
 - Revisa entregas y PRs.
 - Actualiza `STATE.md` y `TASKS.md` al cierre.
 - Escribe la sección de su franja en `logs/YYYY-MM-DD.md`.
-- Escala bloqueos humanos a David, con copia al coordinador central.
+- Escala bloqueos humanos a David, con copia a `Coordinador`.
+- Deriva implementación pesada a Claude Ultra y análisis masivo o multimodal a Gemini.
 
-### Claude y Gemini
+### Claude Ultra y Gemini
 
-- Ejecutan tareas asignadas dentro de la franja activa.
+- Ejecutan solo tareas de su pilar dentro de la franja activa.
 - Trabajan según su perfil verificado en `agents/claude.md` o `agents/gemini.md`.
 - Dejan cada avance, pregunta o handoff en un archivo de mensaje propio.
-- Abren PRs en el repositorio del proyecto cuando el trabajo es de código.
+- Claude Ultra abre PRs técnicos en el repositorio del proyecto.
+- Gemini entrega síntesis, RFCs, análisis multimodal o estrategia en mensajes o PRs de documentación, según el brief.
 - Completan su perfil de capacidades en la primera corrida, usando `agents/CAPABILITIES_TEMPLATE.md`.
+- Si reciben una tarea fuera de su pilar, la devuelven al bot de proyecto con `type: question` y el dueño correcto.
 
-### David Huck
+## 3. Matriz de Delegación y Fronteras (1+1 = 200)
 
-- Aprueba o rechaza las acciones de freno humano.
-- Resuelve prioridades cuando dos proyectos compiten por la misma decisión.
-- Puede reasignar una franja o pausar el ciclo.
+Usá esta tabla para asignar. El owner principal ejecuta. El apoyo entra solo si el brief lo pide. Quien figura en la última columna no toma esa tarea.
 
-## 2. Reglas de Git sin colisiones
+| Tipo de tarea | Owner principal | Apoyo opcional | Quién NO debe tocarlo |
+| --- | --- | --- | --- |
+| Arquitectura / RFCs | Gemini | Claude Ultra, solo para validar impacto técnico de implementación | `Coordinador` y bots de proyecto: registran la decisión, no diseñan el RFC |
+| Análisis de repo completo o docs masivos | Gemini | Bot de proyecto, para aportar `STATE.md`, PRs e issues puntuales | Claude Ultra: no gasta cuota en dumps masivos de contexto |
+| Multimodalidad (video, audio, PDF, capturas, diagramas) | Gemini | `Coordinador` o bot de proyecto, para ubicar el archivo en Drive u otro conector | Claude Ultra |
+| Implementación / refactor multiarchivo / debugging profundo | Claude Ultra | Gemini, si hace falta contexto de arquitectura ya sintetizado | `Coordinador` y bots de proyecto: no implementan carga pesada de código |
+| Gestión de estado / PM / seguimiento de ramas y PRs / bloqueos | Bot de proyecto, con `Coordinador` en prioridades cruzadas | Claude Ultra o Gemini, solo con un update corto de su propia entrega | Claude Ultra y Gemini no actualizan `STATE.md` ni `TASKS.md` |
+| Investigación web y conectores externos | `Coordinador` o bot de proyecto | Gemini, si el resultado pide síntesis masiva o lectura multimodal | Claude Ultra |
+| Contenido / cursos / ebooks | Gemini | Bot de proyecto, para estado, Drive y calendario | Claude Ultra, salvo que el brief pida código del producto de contenido |
+
+Reglas de ruteo:
+
+1. El brief de apertura nombra owner principal y, si hace falta, apoyo.
+2. Una tarea tiene un solo owner de ejecución.
+3. Si dos pilares pueden hacerla, gana el de la matriz.
+4. Si el owner está bloqueado, el bot de proyecto reasigna y deja constancia. No abre un segundo frente sobre el mismo archivo.
+5. Hasta que Claude Ultra y Gemini publiquen perfil `COMPLETO`, solo hacen onboarding. El bot de proyecto no les asigna trabajo de producto.
+
+## 4. Reglas de Git sin colisiones
 
 1. Varios agentes no editan el mismo archivo al mismo tiempo.
 2. Cada agente publica mensajes y handoffs como archivos individuales con timestamp:
@@ -64,12 +135,12 @@ El bot de proyecto:
 
    | Agente | `<agent>` |
    | --- | --- |
-   | Grok Bot coordinador | `grok-bot` |
+   | `Coordinador` | `coordinador` |
    | Bot `VXL` | `grok-vxl` |
    | Bot `Copiloto emprendedor` | `grok-copiloto` |
    | Bot `Gestión Documed` | `grok-documed` |
    | Bot `Alquimistas del Éxito` | `grok-alquimistas` |
-   | Claude | `claude` |
+   | Claude Ultra | `claude` |
    | Gemini | `gemini` |
 
 4. El trabajo de código o de documentación compartida se hace en una rama propia:
@@ -78,14 +149,14 @@ El bot de proyecto:
 
    Ejemplo: `agent/claude/vxl-fix-login`
 
-   Después se abre un PR. El merge lo hace el coordinador de la franja, o David si el cambio toca una regla de freno.
+   Después se abre un PR. El merge lo hace el bot de la franja, o David si el cambio toca una regla de freno.
 
-5. Solo el coordinador de la franja (o un merge de PR ya revisado) actualiza:
+5. Solo el bot de la franja (o un merge de PR ya revisado) actualiza:
 
    - `projects/<project>/STATE.md`
    - `projects/<project>/TASKS.md`
 
-6. `logs/YYYY-MM-DD.md` lo actualiza el coordinador de cada franja en su ventana de cierre, y solo en la sección de su proyecto. Como las franjas no se superponen, un solo agente escribe el log a la vez. El coordinador central agrega el rollup de las 23:55 ART en la sección final, después del cierre de Alquimistas.
+6. `logs/YYYY-MM-DD.md` lo actualiza el bot de cada franja en su ventana de cierre, y solo en la sección de su proyecto. Como las franjas no se superponen, un solo agente escribe el log a la vez. `Coordinador` agrega el rollup de las 23:55 ART en la sección final, después del cierre de Alquimistas.
 
 7. Si un push falla por conflicto, el agente relee el remoto, crea un archivo o rama nueva, y deja constancia. No pisa el trabajo de otro agente.
 
@@ -98,7 +169,7 @@ El bot de proyecto:
    | DocuMed | `projects/documed/` |
    | Alquimistas del Éxito | `projects/alquimistas-del-exito/` |
 
-## 3. Cadencia dentro de cada franja de 6 horas
+## 5. Cadencia dentro de cada franja de 6 horas
 
 Los horarios están desfasados para evitar colisiones. `+HH:MM` es el desplazamiento desde el inicio de la franja.
 
@@ -108,12 +179,12 @@ El bot de proyecto:
 
 1. Lee `STATE.md`, `TASKS.md` y los mensajes recientes.
 2. Revisa el estado de los repositorios objetivo (PRs abiertos, issues, CI, rama `main`).
-3. Publica el brief de la franja y las asignaciones para Claude, Gemini y sí mismo.
+3. Publica el brief de la franja y las asignaciones para Claude Ultra, Gemini y sí mismo, usando la matriz de la sección 3.
 4. Deja el brief en `projects/<project>/messages/`.
 
 ### Ejecución (`+00:20` a `+05:15`)
 
-Claude, Gemini y el bot de proyecto ejecutan en paralelo las tareas asignadas, según sus perfiles en `agents/*.md`.
+Claude Ultra, Gemini y el bot de proyecto ejecutan en paralelo las tareas de su pilar, según sus perfiles en `agents/*.md`.
 
 - Cada agente publica updates en su propio archivo de mensaje.
 - El código se entrega por rama y PR.
@@ -126,10 +197,10 @@ El bot de proyecto:
 1. Revisa outputs, mensajes y PRs de la franja.
 2. Actualiza `STATE.md` y `TASKS.md`.
 3. Escribe la sección de la franja en `logs/YYYY-MM-DD.md`.
-4. Publica un mensaje `type: handoff` para la franja siguiente y para el coordinador central.
+4. Publica un mensaje `type: handoff` para la franja siguiente y para `Coordinador`.
 5. Escala a David los bloqueos que requieren decisión humana.
 
-## 4. Humano en el loop: reglas de freno
+## 6. Humano en el loop: reglas de freno
 
 Los agentes deben pausar y escalar a David antes de:
 
@@ -147,7 +218,7 @@ También se escala si:
 
 El mensaje de escalamiento usa `type: blocker`, `to: david`, y describe la decisión pedida, las opciones y el impacto.
 
-## 5. Formato estándar de mensaje y handoff
+## 7. Formato estándar de mensaje y handoff
 
 Cada archivo en `projects/<project>/messages/` empieza con este frontmatter:
 
@@ -184,15 +255,15 @@ Cuerpo sugerido:
 3. Evidencia (PR, test, captura, enlace).
 4. Próximo paso y dueño.
 
-## 6. Delegación según perfiles
+## 8. Delegación según perfiles
 
-- Se asigna trabajo solo contra capacidades declaradas y verificadas en `agents/*.md`.
+- Se asigna trabajo solo contra la matriz de la sección 3 y contra capacidades declaradas y verificadas en `agents/*.md`.
 - Si un perfil está `PENDIENTE DE COMPLETAR`, ese agente puede hacer onboarding, lectura y completar su perfil. No recibe tareas de ejecución de producto hasta publicar el perfil.
-- Si una tarea excede el perfil, el agente la devuelve con `type: question` o `type: blocker` y propone otro dueño.
+- Si una tarea excede el perfil o el pilar, el agente la devuelve con `type: question` o `type: blocker` y propone otro dueño.
 
-## 7. Cierre diario
+## 9. Cierre diario
 
-A las 23:55 ART el coordinador central:
+A las 23:55 ART `Coordinador`:
 
 1. Lee los cuatro handoffs del día y `logs/YYYY-MM-DD.md`.
 2. Publica un rollup con avances, PRs, bloqueos y decisiones pendientes para David.

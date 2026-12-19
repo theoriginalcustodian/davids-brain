@@ -1,6 +1,6 @@
 # Plantilla de capacidades
 
-Cada agente completa este formulario con datos reales y verificables. El objetivo es delegar con criterio objetivo.
+Cada agente completa este formulario con datos reales y verificables. El objetivo es delegar con criterio objetivo y respetar los 3 pilares de `PROTOCOL.md`.
 
 Copiá la estructura a `agents/<agente>.md` y reemplazá cada sección. Si un dato no está confirmado, escribí `NO VERIFICADO` y explicá qué falta comprobar.
 
@@ -11,11 +11,19 @@ Estado final esperado: `COMPLETO`.
 agente: <nombre>
 estado: PENDIENTE DE COMPLETAR | COMPLETO
 ultima_actualizacion: YYYY-MM-DD
+pilar: coordinacion | codigo | arquitectura
 ```
+
+Pilares:
+
+- `coordinacion`: `Coordinador` y bots de proyecto
+- `codigo`: Claude Ultra
+- `arquitectura`: Gemini
 
 ## 1. Identidad, modelo/plan y entorno de ejecución
 
 - Nombre del agente o sesión:
+- Pilar:
 - Proveedor y modelo:
 - Plan o nivel de uso:
 - Entorno: nube, local o mixto
@@ -45,6 +53,7 @@ Marcá cada ítem como `SI`, `NO` o `PARCIAL`, y agregá una nota corta.
 - Lectura de imágenes:
 - Lectura de PDFs:
 - Lectura de audio:
+- Lectura de video:
 
 ### Conectores externos / MCP activos
 
@@ -69,7 +78,27 @@ Qué no puede hacer, qué suele fallar y qué requiere supervisión.
 2.
 3.
 
-## 5. Reglas de freno y aprobación humana
+## 5. Techo de Capacidades (Dónde rendís al 100%)
+
+Declará el trabajo donde este agente rinde al máximo y debe ser owner principal.
+
+- Tipo de tarea:
+- Por qué rinde al 100%:
+- Evidencia o ejemplo verificable:
+- Qué necesita en el brief para llegar a ese techo:
+
+Repetí el bloque para cada capacidad pico. Alinealo con la matriz de `PROTOCOL.md`.
+
+## 6. Qué tareas te queman cuota al pedo (Delegar a otro)
+
+Declará el trabajo que este agente puede hacer, pero que conviene rutear a otro pilar porque consume cuota, tiempo o contexto sin devolver el mejor valor.
+
+- Tipo de tarea:
+- Por qué quema cuota:
+- A quién hay que delegarla (`Coordinador`, bot de proyecto, Claude Ultra o Gemini):
+- Qué sí puede hacer este agente como apoyo corto, si aplica:
+
+## 7. Reglas de freno y aprobación humana
 
 Confirmá que el agente pausa y escala a David antes de:
 
@@ -81,7 +110,7 @@ Confirmá que el agente pausa y escala a David antes de:
 
 Agregá cualquier freno extra propio de este agente.
 
-## 6. Autonomía, disparadores cron y formato ideal de tarea/entrega
+## 8. Autonomía, disparadores cron y formato ideal de tarea/entrega
 
 - ¿Puede correr solo con cron o tareas programadas?
 - Cron actuales (hora ART y acción):
@@ -90,16 +119,18 @@ Agregá cualquier freno extra propio de este agente.
 - Formato ideal de una entrega:
 - Dónde deja evidencia (mensaje, rama, PR, log):
 
-## 7. Checklist de verificación inicial
+## 9. Checklist de verificación inicial
 
 Fecha de última actualización: YYYY-MM-DD
 
-- [ ] Leí `PROTOCOL.md`
+- [ ] Leí `PROTOCOL.md`, incluida la matriz de delegación
 - [ ] Leí `SCHEDULE.md`
 - [ ] Confirmé accesos reales a GitHub
 - [ ] Confirmé herramientas y conectores activos
 - [ ] Declaré fortalezas con ejemplos concretos
 - [ ] Declaré limitaciones sin inflar capacidades
+- [ ] Completé el techo de capacidades
+- [ ] Completé las tareas que hay que delegar
 - [ ] Confirmé reglas de freno humano
 - [ ] Confirmé cron o dejé constancia de que faltan
 - [ ] Publiqué este perfil por rama o PR

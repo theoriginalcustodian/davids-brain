@@ -1,20 +1,32 @@
 # David's Brain
 
-Centro de coordinación autónoma 24 horas entre Grok Bot, Claude y Gemini para los proyectos de David Huck.
+Centro de coordinación autónoma 24 horas entre el ecosistema Grok Bot, Claude Ultra y Gemini para los proyectos de David Huck.
 
-Este repositorio es la fuente de verdad compartida: protocolo, horario, perfiles de agentes, estado de cada proyecto, mensajes de handoff y bitácora diaria. Los tres ecosistemas leen y escriben acá, y ejecutan el trabajo de código en los repositorios de cada proyecto.
+Este repositorio es la fuente de verdad compartida: protocolo, horario, perfiles de agentes, estado de cada proyecto, mensajes de handoff y bitácora diaria. Los tres pilares leen y escriben acá. El código se entrega en los repositorios de cada proyecto.
 
 Zona horaria operativa: `America/Buenos_Aires` (ART, UTC-3).
+
+## Los 3 pilares
+
+Cada pilar tiene frontera clara. La cuota se gasta donde rinde al máximo.
+
+| Pilar | Nombre operativo | Rol |
+| --- | --- | --- |
+| Coordinación, estado y operaciones | `Coordinador` + bots `VXL`, `Copiloto emprendedor`, `Gestión Documed`, `Alquimistas del Éxito` | Project manager contextual y watchdog de ramas, tareas, commits, bloqueos, horario, conectores externos y rollup diario |
+| Ejecución y código | Claude Ultra | Implementación pesada, refactor multiarchivo, debugging profundo, tests y PRs técnicos |
+| Arquitectura, contexto masivo, multimodal y ecosistema | Gemini | RFCs, síntesis de repo completo, video/audio/PDF/capturas, estrategia de producto y contenido, flujos de Google |
+
+`Coordinador` es el nombre de la sesión central. David lo renombró desde Grok Bot. Los bots de proyecto siguen siendo sesiones Grok Bot dedicadas.
 
 ## Arquitectura
 
 ```mermaid
 flowchart TB
   David["David Huck"]
-  Coord["Grok Bot coordinador central"]
+  Coord["Coordinador"]
   Brain["davids-brain"]
 
-  subgraph grok["Grok Bot"]
+  subgraph grok["Pilar 1: Coordinación, estado y operaciones"]
     Coord
     VXLBot["VXL"]
     CopBot["Copiloto emprendedor"]
@@ -22,9 +34,9 @@ flowchart TB
     AlqBot["Alquimistas del Éxito"]
   end
 
-  subgraph others["Otros ecosistemas"]
-    Claude["Claude"]
-    Gemini["Gemini"]
+  subgraph others["Pilares 2 y 3"]
+    Claude["Claude Ultra: ejecución y código"]
+    Gemini["Gemini: arquitectura, contexto masivo y multimodal"]
   end
 
   subgraph slots["Franjas de 6 horas"]
@@ -60,11 +72,13 @@ flowchart TB
   Gemini --> ALQ
 ```
 
-Durante cada franja, los tres ecosistemas trabajan el mismo proyecto. El bot de proyecto abre y cierra la franja. Claude y Gemini ejecutan tareas asignadas. El coordinador central de Grok Bot mantiene el horario, las prioridades cruzadas y el resumen diario.
+Durante cada franja, los tres pilares trabajan el mismo proyecto. El bot de proyecto abre y cierra la franja. Claude Ultra implementa código. Gemini cubre arquitectura, contexto masivo y análisis multimodal. `Coordinador` mantiene el horario, las prioridades cruzadas y el resumen diario.
+
+La matriz de ruteo está en [PROTOCOL.md](PROTOCOL.md).
 
 ## Proyectos
 
-| Franja (ART) | Proyecto | Repositorios | Grok Bot dedicado |
+| Franja (ART) | Proyecto | Repositorios | Bot de proyecto |
 | --- | --- | --- | --- |
 | 00:00 - 06:00 | VXL | [vxl-lighting](https://github.com/theoriginalcustodian/vxl-lighting), [vxl-plataforma](https://github.com/theoriginalcustodian/vxl-plataforma) | `VXL` |
 | 06:00 - 12:00 | Copiloto Emprendedor | [copiloto-emprendedor](https://github.com/theoriginalcustodian/copiloto-emprendedor) | `Copiloto emprendedor` |
@@ -79,7 +93,7 @@ Durante cada franja, los tres ecosistemas trabajan el mismo proyecto. El bot de 
 4. Abrí el estado y las tareas del proyecto activo: [projects/](projects/)
 5. Dejá o leé el resumen del día: [logs/](logs/)
 
-Onboarding de Claude y Gemini: [agents/ONBOARDING_PROMPT.md](agents/ONBOARDING_PROMPT.md)
+Onboarding de Claude Ultra y Gemini: [agents/ONBOARDING_PROMPT.md](agents/ONBOARDING_PROMPT.md)
 
 Plantilla de perfil: [agents/CAPABILITIES_TEMPLATE.md](agents/CAPABILITIES_TEMPLATE.md)
 
@@ -103,4 +117,4 @@ davids-brain/
 
 ## Regla corta de convivencia
 
-Un agente escribe un archivo de mensaje propio, o trabaja en su rama y abre un PR. El coordinador de la franja es quien actualiza `STATE.md` y `TASKS.md` al cierre. Las acciones irreversibles o externas esperan la confirmación de David.
+Un agente escribe un archivo de mensaje propio, o trabaja en su rama y abre un PR. El bot de proyecto actualiza `STATE.md` y `TASKS.md` al cierre. Cada tarea va al pilar dueño. Las acciones irreversibles o externas esperan la confirmación de David.
