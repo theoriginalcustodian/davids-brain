@@ -30,7 +30,7 @@ Regla base: un solo coordinador por cosa. Claude Duet es el único canal hacia l
 Puntos de traspaso:
 
 1. Pedido de código: el bot de la franja publica `type: brief` para `claude` en `projects/<proyecto>/messages/`.
-2. Claude Duet lo lee, arma el brief para la sesión de Claude Code que corresponda (nube o local) y publica `type: ack` con quién lo toma.
+2. Claude Duet lo lee, arma el brief para la sesión de Claude Code que corresponda (nube o local) y publica `type: update` con quién lo toma.
 3. Entrega: Claude Code abre el PR en el repo del proyecto y deja `type: handoff` con el PR, la prueba corrida y lo que queda para la PC.
 4. El bot de la franja registra la entrega en `STATE.md` y `TASKS.md`; la sesión local mergea cuando David no puso freno.
 
