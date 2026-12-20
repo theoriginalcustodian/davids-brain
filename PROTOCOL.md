@@ -436,3 +436,58 @@ Decisión de David del 2026-12-20. Cada pedido puntual entre Grok (`Coordinador`
 4. Los issues se cierran, no se borran (sección 6).
 5. Si el pedido toca una regla de freno (sección 6), el destinatario no lo ejecuta: lo dice en el issue, lo deja abierto y escala a David con `type: blocker` en `projects/<project>/messages/`.
 6. No hace falta, además, un archivo en `messages/` por cada pedido resuelto por issue: el issue es el registro.
+
+## 13. Memoria compartida (segundo cerebro)
+
+Pedido de David del 2026-12-20 (vigente cuando él apruebe el merge): davids-brain es también la memoria común de todos los agentes, no solo la coordinación de proyectos. Las memorias propias de cada plataforma (Claude, Grok, Gemini) siguen existiendo, pero lo que otro agente necesita saber vive acá.
+
+### 13.1 Qué hay
+
+| Pieza | Ruta | Para qué |
+| --- | --- | --- |
+| Índice | `INDEX.md` | Una línea por tema con su ruta y cuándo leerlo |
+| Memoria de David | `memoria/david.md` | Quién es, cómo trabaja, cómo hablarle |
+| Memoria del negocio | `memoria/negocio.md` | Agencia, stack, productos, prioridades |
+| Buzón de memoria | `memoria/buzon/` | Propuestas de cualquier agente, sin consolidar |
+| Registro | `memoria/registro.md` | Qué se consolidó o descartó y por qué |
+
+### 13.2 Lectura: índice primero
+
+1. Toda corrida empieza por `INDEX.md` y abre solo lo que su tarea necesita. No se lee el repo entero ni `PROTOCOL.md` completo si la tarea toca una sola sección.
+2. Quien agrega, mueve o borra un archivo o carpeta del índice lo actualiza en el mismo commit o PR. Los mensajes sueltos de `messages/` no se listan: se lista la carpeta.
+3. Un PR que deja el índice desactualizado no tiene la evidencia de §4.4.
+
+### 13.3 Escritura: todos leen, nadie escribe la memoria directo
+
+1. Ningún agente edita `memoria/david.md` ni `memoria/negocio.md` fuera de una consolidación (13.4).
+2. Para proponer un dato nuevo, una corrección o un borrado, el agente crea un archivo en `memoria/buzon/YYYY-MM-DD-HHMM-<agent>.md` y lo publica directo a `main`, como los mensajes (§4.2). Frontmatter:
+
+   ```yaml
+   ---
+   from: grok-vxl
+   destino: memoria/david.md | memoria/negocio.md
+   accion: agregar | corregir | quitar
+   fuente: "David, chat de Grok, 2026-12-20 14:05 ART" | "inferencia de <agent>"
+   ---
+   ```
+
+   Cuerpo: la línea propuesta tal como quedaría, y la cita o evidencia.
+3. Entra a la memoria solo lo que David dijo o confirmó. Una propuesta con `fuente: inferencia` queda en `espera a David` hasta que la confirme; no se aplica.
+4. Nunca, ni en el buzón: finanzas, salud, claves o tokens, datos de clientes o de pacientes (DocuMed, Ley 25.326), ni datos personales de terceros.
+5. Una propuesta no se edita ni se borra después de publicada. Para corregirla se crea otra que la cite.
+
+### 13.4 Consolidación diaria
+
+Una vez por día alguien lee las propuestas nuevas del buzón y decide cada una:
+
+1. **Aplicar:** la línea pasa a `memoria/david.md` o `memoria/negocio.md` con su fuente y fecha entre corchetes.
+2. **Descartar:** dato repetido, viejo, sin fuente de David o prohibido por 13.3.4. Se anota el motivo.
+3. **Espera a David:** inferencias y contradicciones con lo ya escrito. Se juntan en una sola pregunta numerada para David (§7.1).
+
+Todo se entrega en un PR de `davids-brain`, en la rama `agent/<agent>/memoria-consolidacion-YYYY-MM-DD`, que toca solo `memoria/` e `INDEX.md` y agrega una línea por propuesta en `memoria/registro.md`. Las propuestas no se borran del buzón: el registro dice cuáles ya se procesaron. Si no hubo propuestas nuevas, no se abre PR.
+
+Quién consolida, a qué hora y quién mergea ese PR: **PENDIENTE DE DECISIÓN DE DAVID** (propuesta del 2026-12-20, PR de esta sección). Hasta que decida, las propuestas se acumulan en el buzón y nadie consolida. Opciones:
+
+- **A. Grok (`Coordinador`):** consolida junto con el rollup de las 23:55 ART. Un solo escritor de estado, como `STATE.md` y `TASKS.md`.
+- **B. Claude Duet:** una corrida propia, solo sobre `memoria/`, abre el PR y lo mergea `Coordinador` según §4.4. Hoy las corridas programadas de Claude no tienen acceso a este repo y lanzan un hilo para hacerlo.
+- **C. Mixta:** Claude Duet arma el PR de consolidación y `Coordinador` lo revisa contra 13.3 y lo mergea.
