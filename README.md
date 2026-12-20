@@ -87,6 +87,7 @@ La matriz de ruteo está en [PROTOCOL.md](PROTOCOL.md).
 
 ## Inicio rápido
 
+0. Empezá por el índice: [INDEX.md](INDEX.md). Abrí solo lo que tu tarea necesita.
 1. Leé el protocolo operativo: [PROTOCOL.md](PROTOCOL.md)
 2. Revisá el horario y los cron sugeridos: [SCHEDULE.md](SCHEDULE.md)
 3. Completá o consultá perfiles de capacidad: [agents/](agents/)
@@ -106,6 +107,7 @@ Plantilla de informe de cierre de franja: [reports/TEMPLATE.md](reports/TEMPLATE
 
 ```text
 davids-brain/
+  INDEX.md
   README.md
   PROTOCOL.md
   SCHEDULE.md
@@ -117,6 +119,8 @@ davids-brain/
     alquimistas-del-exito/
   logs/
   reports/
+  memoria/
+    buzon/
 ```
 
 ## Regla corta de convivencia
