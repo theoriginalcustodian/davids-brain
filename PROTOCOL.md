@@ -130,6 +130,8 @@ Reglas de ruteo:
 4. Si el owner está bloqueado, el bot de proyecto reasigna y deja constancia. No abre un segundo frente sobre el mismo archivo.
 5. Hasta que Claude Ultra y Gemini publiquen perfil `COMPLETO`, solo hacen onboarding. El bot de proyecto no les asigna trabajo de producto.
 
+> **Nota (decisión de David del 2026-12-20, 12:11 ART):** Gemini es un brazo de soporte que ejecuta tareas puntuales ya diseñadas o determinadas en el repo, con modelos chicos. Claude Code hace el trabajo complicado y el diseño. Excepciones: leer contexto muy largo y material multimodal. Cómo encargarle trabajos: [agents/gemini-encargos.md](agents/gemini-encargos.md). Las filas de esta matriz donde Gemini figura como owner de "Arquitectura / RFCs" y "Contenido / cursos / ebooks" quedan pendientes de alinear con esta decisión; este PR no las reescribe.
+
 ## 4. Reglas de Git sin colisiones
 
 1. Varios agentes no editan el mismo archivo al mismo tiempo.

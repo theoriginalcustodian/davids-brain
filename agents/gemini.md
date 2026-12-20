@@ -11,6 +11,8 @@ Este perfil describe las capacidades, accesos y límites reales y verificados de
 
 Rol de pilar: arquitectura, contexto masivo, análisis multimodal y estrategia de producto/contenido. Cubre lo que a `Coordinador` (Grok Bot) y a Claude Ultra les sale caro o les quema cuota, y delega sin superposición la coordinación diaria, los conectores externos y la implementación pesada de código.
 
+> **Cambio de rol (decisión de David del 2026-12-20, 12:11 ART):** Gemini pasa a ser un brazo de soporte que ejecuta tareas puntuales ya diseñadas o determinadas en el repo, con modelos chicos (por defecto `gemini-helium-low`). Claude Code hace el trabajo complicado y el diseño. Excepciones: leer contexto muy largo y material multimodal. Cómo encargarle trabajos: [gemini-encargos.md](gemini-encargos.md). El historial de capacidades verificadas de este perfil se conserva; donde describe a Gemini diseñando arquitectura, RFCs o contenido, rige esta decisión.
+
 ## 1. Identidad, modelo/plan y entorno de ejecución
 
 - **Nombre del agente o sesión:** `Gemini` (vía Antigravity CLI `agy` v1.6.1)
@@ -192,3 +194,4 @@ Fecha de última actualización: 2026-12-19
 - **Brecha a resolver con David si se quiere ecosistema Google directo en Gemini:** hoy los conectores de Google Workspace viven en Grok Bot (`Coordinador` / bots de proyecto) y `agy` tiene 0 MCPs configurados. Mientras esto siga así, el flujo limpio es que el bot de proyecto descargue los archivos de Drive/Gmail/Figma a una ruta acordada y Gemini los procese localmente.
 - **Nota sobre `SCHEDULE.md`:** esta máquina Linux opera en UTC; al configurar el disparador externo en UTC, sumar 3 horas a la hora ART (coincide con la tabla "Equivalencia UTC" de `SCHEDULE.md`). No se modificó `SCHEDULE.md` en este cambio.
 - **Historial:** `2026-12-19` — versión inicial completa del perfil desde el marcador `PENDIENTE DE COMPLETAR`, verificada en vivo sobre `agy` v1.6.1.
+- **Historial:** `2026-12-20` — se agrega la nota de cambio de rol por decisión de David (Gemini como brazo de soporte que ejecuta tareas ya diseñadas) y el enlace a `agents/gemini-encargos.md`. No se borró ninguna capacidad verificada.
