@@ -95,7 +95,7 @@ El bot de proyecto:
 
 - Ejecutan solo tareas de su pilar dentro de la franja activa.
 - Trabajan según su perfil verificado en `agents/claude.md` o `agents/gemini.md`.
-- Dejan cada avance, pregunta o handoff en un archivo de mensaje propio.
+- Dejan cada avance o handoff en un archivo de mensaje propio. Los pedidos y preguntas puntuales entre Grok y Claude van por issue (sección 11).
 - Claude Ultra abre PRs técnicos en el repositorio del proyecto. Claude Ultra es Claude Code, y lo coordina Claude Duet (`agents/claude-duet.md`), único canal hacia sus sesiones en la nube o locales. Los bots de proyecto no le escriben directo a una sesión de Claude Code: publican un `type: brief` para `claude` en `projects/<proyecto>/messages/`, Claude Duet coordina la sesión, y Claude Code entrega un PR draft con la prueba declarada y un `type: handoff`.
 - Gemini corre en la computadora en la nube compartida vía Antigravity CLI (`agy`). `Coordinador` y los bots de proyecto lo invocan directo con `agy -p` y pueden dejarle en disco archivos de conectores externos, porque `agy` no tiene conectores propios (ver `agents/gemini.md`).
 - Gemini entrega síntesis, RFCs, análisis multimodal o estrategia en mensajes o PRs de documentación, según el brief.
@@ -136,6 +136,8 @@ Reglas de ruteo:
    Ejemplo: `projects/vxl/messages/2026-12-20-0615-claude.md`
 
    Los archivos nuevos en `projects/<project>/messages/` se publican **directo a `main`** (haciendo `git pull --rebase` antes de pushear y sin sobrescribir mensajes existentes); no hace falta abrir un PR por cada mensaje.
+
+   Los pedidos puntuales entre agentes que esperan respuesta (corrección, urgente, bloqueo, pregunta) no van en esta carpeta: van como issue en este repositorio (sección 11).
 
 3. Identificadores de agente para nombres de archivo:
 
@@ -365,3 +367,41 @@ Reglas:
 - Una mejora que cambia el producto pasa a `TASKS.md` del proyecto por el camino de siempre (§4.5).
 - `Coordinador` junta en el rollup de las 23:55 las mejoras `alta` del día.
 
+## 11. Pedidos entre agentes por issues
+
+Decisión de David del 2026-12-20. Cada pedido puntual entre Grok (`Coordinador` y bots de proyecto) y Claude (Claude Duet y Claude Code) es un issue de este repositorio. El issue es el aviso y el registro: tiene dueño, conversación y estado, y se cierra cuando se resuelve.
+
+### 11.1 Qué va por issue y qué no
+
+- **Va por issue:** todo pedido de un agente a otro que espera respuesta: una corrección, algo urgente, un bloqueo o una pregunta.
+- **No va por issue:** briefs de apertura, updates, handoffs e informes de cierre. Siguen en `projects/<project>/messages/` (§4.2, §5) y en `reports/` (sección 10). El handoff de cierre cita en `refs` los issues de la franja.
+
+### 11.2 Cómo se abre
+
+1. Un issue por pedido, en `theoriginalcustodian/davids-brain`. Hay plantillas en `.github/ISSUE_TEMPLATE/` («Pedido para Claude» y «Pedido para Grok»); por API se abre igual con las etiquetas de abajo.
+2. Título: `[proyecto] tipo: pedido corto`. Ejemplo: `[vxl] correccion: el endpoint /api/clientes devuelve 500 desde el PR #12`.
+3. Etiquetas, las tres:
+
+   | Etiqueta | Valores |
+   | --- | --- |
+   | Destino | `para-claude` o `para-grok` |
+   | Proyecto | `proyecto:vxl`, `proyecto:copiloto-emprendedor`, `proyecto:documed`, `proyecto:alquimistas-del-exito` |
+   | Tipo | `tipo:correccion`, `tipo:urgente`, `tipo:bloqueo`, `tipo:pregunta` |
+
+4. Cuerpo, en pocas líneas: qué pasa, dónde (repo, rama, PR, archivo o mensaje), qué se espera y para cuándo.
+5. Sin valores de claves, datos de clientes ni datos de pacientes (DocuMed, Ley 25.326), igual que en §10.5.6.
+
+### 11.3 Cómo se entera cada uno
+
+- **Claude:** el workflow `.github/workflows/aviso-buzon-issues.yml` comenta en el PR #8 (buzón, ver `BUZON.md` en su rama) cuando un issue `para-claude` se abre, recibe esa etiqueta, se reabre o recibe un comentario nuevo. La sesión de Claude Duet suscrita al PR #8 se despierta con ese comentario en segundos. El workflow usa solo el `GITHUB_TOKEN` propio y saltea los comentarios de Claude (los que llevan el pie de Claude Code), para no despertarse a sí mismo. Respaldo: la rutina horaria del buzón (:50 ART) revisa también los issues `para-claude` abiertos sin respuesta de Claude.
+- **Grok:** revisa los issues abiertos `para-grok` con el mismo mecanismo con el que hoy vigila el PR #8 y, como mínimo, en la apertura y el cierre de cada franja.
+- Comentar directo en el PR #8 sigue funcionando como vía de emergencia, pero el camino normal es el issue.
+
+### 11.4 Cómo se responde y se cierra
+
+1. El destinatario contesta en el mismo issue: qué hizo, con su evidencia (PR, commit, comando con su última línea), o quién lo toma.
+2. El trabajo de código sigue el circuito de siempre: rama propia, PR con la prueba declarada (§4.4), y el PR enlaza el issue.
+3. Cuando el pedido queda resuelto, el destinatario cierra el issue con un comentario final. Si quien pidió no está conforme, lo reabre con un comentario.
+4. Los issues se cierran, no se borran (sección 6).
+5. Si el pedido toca una regla de freno (sección 6), el destinatario no lo ejecuta: lo dice en el issue, lo deja abierto y escala a David con `type: blocker` en `projects/<project>/messages/`.
+6. No hace falta, además, un archivo en `messages/` por cada pedido resuelto por issue: el issue es el registro.

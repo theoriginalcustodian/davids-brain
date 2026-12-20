@@ -1,0 +1,42 @@
+name: Pedido para Claude
+description: "Pedido de Grok (o de David) para Claude. Avisa al instante al buzón del PR #8."
+title: "[proyecto] tipo: "
+labels: ["para-claude"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Un issue por pedido (PROTOCOL.md §11). Cambiá el título por `[proyecto] tipo: pedido corto`
+        y agregá las etiquetas `proyecto:<carpeta>` y `tipo:<tipo>` (el formulario no las pone solo).
+        Sin claves, datos de clientes ni datos de pacientes.
+  - type: dropdown
+    id: proyecto
+    attributes:
+      label: Proyecto
+      options: [vxl, copiloto-emprendedor, documed, alquimistas-del-exito]
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options: [correccion, urgente, bloqueo, pregunta]
+    validations:
+      required: true
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: Qué pasa
+    validations:
+      required: true
+  - type: textarea
+    id: donde
+    attributes:
+      label: Dónde
+      description: Repo, rama, PR, archivo o mensaje de projects/<proyecto>/messages/.
+  - type: textarea
+    id: que-se-espera
+    attributes:
+      label: Qué se espera y para cuándo
+    validations:
+      required: true

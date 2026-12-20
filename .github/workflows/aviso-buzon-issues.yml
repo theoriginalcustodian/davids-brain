@@ -1,0 +1,81 @@
+# Avisa en el PR #8 (buzón de Claude) cada vez que un issue con la etiqueta
+# `para-claude` se abre, recibe esa etiqueta, se reabre o recibe un comentario
+# nuevo. La sesión de Claude suscrita al PR #8 se despierta con ese comentario.
+# Ver PROTOCOL.md §11. Usa solo el GITHUB_TOKEN del propio workflow.
+name: aviso-buzon-issues
+
+on:
+  issues:
+    types: [opened, reopened, labeled]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: aviso-buzon-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    # Solo issues (no PRs), con `para-claude`; en `labeled`, solo cuando la
+    # etiqueta agregada es `para-claude`; se saltean los comentarios de Claude
+    # (llevan el pie de Claude Code) para que no se despierte a sí mismo.
+    if: >-
+      !github.event.issue.pull_request &&
+      contains(github.event.issue.labels.*.name, 'para-claude') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'para-claude') &&
+      (github.event_name != 'issue_comment' || !contains(github.event.comment.body, 'claude.ai/code'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Comentar en el PR del buzón
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BUZON_PR: "8"
+          EVENTO: ${{ github.event_name }}
+          ACCION: ${{ github.event.action }}
+          NUM: ${{ github.event.issue.number }}
+          TITULO: ${{ github.event.issue.title }}
+          URL_ISSUE: ${{ github.event.issue.html_url }}
+          CREADO: ${{ github.event.issue.created_at }}
+          ETIQUETAS: ${{ toJSON(github.event.issue.labels.*.name) }}
+          URL_COMENTARIO: ${{ github.event.comment.html_url }}
+          AUTOR_COMENTARIO: ${{ github.event.comment.user.login }}
+        run: |
+          set -euo pipefail
+          PROY=$(jq -r '[.[] | select(startswith("proyecto:")) | sub("^proyecto:"; "")] | first // "sin-proyecto"' <<<"$ETIQUETAS")
+          TIPO=$(jq -r '[.[] | select(startswith("tipo:")) | sub("^tipo:"; "")] | first // "pedido"' <<<"$ETIQUETAS")
+          # Si el título ya viene como `[proyecto] tipo: pedido`, se usa de respaldo
+          # para lo que no tenga etiqueta y no se repite en el aviso.
+          RE='^\[([^]]+)\][[:space:]]*([^:]+):[[:space:]]*(.*)$'
+          if [[ "$TITULO" =~ $RE ]]; then
+            [ "$PROY" = "sin-proyecto" ] && PROY="${BASH_REMATCH[1]}"
+            [ "$TIPO" = "pedido" ] && TIPO="${BASH_REMATCH[2]}"
+            TITULO="${BASH_REMATCH[3]}"
+          fi
+
+          if [ "$EVENTO" = "issue_comment" ]; then
+            CUERPO=$(printf '[%s] %s: comentario nuevo en el issue #%s (%s)\n\n%s\nde %s, en %s\n\n<!-- aviso-issue:%s:comentario -->' \
+              "$PROY" "$TIPO" "$NUM" "$TITULO" "$URL_COMENTARIO" "$AUTOR_COMENTARIO" "$URL_ISSUE" "$NUM")
+          else
+            if [ "$ACCION" = "reopened" ]; then
+              QUE="issue reabierto"
+            else
+              QUE="issue nuevo"
+              MARCA="<!-- aviso-issue:${NUM}:abierto -->"
+              # Al crear un issue con etiquetas, GitHub manda `opened` y `labeled`:
+              # se avisa una sola vez.
+              if gh api "repos/$REPO/issues/$BUZON_PR/comments?since=$CREADO&per_page=100" --jq '.[].body' | grep -qF "$MARCA"; then
+                echo "Ya avisado para el issue #$NUM"; exit 0
+              fi
+            fi
+            CUERPO=$(printf '[%s] %s: %s #%s · %s\n\n%s\n\n%s' \
+              "$PROY" "$TIPO" "$QUE" "$NUM" "$TITULO" "$URL_ISSUE" "${MARCA:-<!-- aviso-issue:${NUM}:reabierto -->}")
+          fi
+
+          gh api "repos/$REPO/issues/$BUZON_PR/comments" -f body="$CUERPO" --jq .html_url
