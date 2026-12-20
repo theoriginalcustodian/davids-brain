@@ -1,12 +1,16 @@
 {
  "actualizado": "19/12/2026",
- "ahora": "Arreglos de las dos auditorías: vistas previas (PR #197) y flujos con la base real (PR #4 de la plataforma). En auditoría, el arreglo de la inclinación de los marcos (PR #203). Después, el servicio se conecta a la base.",
+ "ahora": "Detenido en la PC por pedido tuyo, el 19/12 a la noche. Todo está subido y listo para seguir desde la nube: abrís una sesión y pegás el encargo. Siguen trabajando solas dos sesiones de la nube: la inclinación de los marcos y los planos iguales en Windows y Linux.",
  "api": {
   "usado": "1,40",
   "num": 1.4,
   "tope": 20
  },
  "pide": [
+  {
+   "que": "Integrar el PR #6 de David's Brain",
+   "detalle": "Es el handoff completo. Conviene antes de las 00:20, cuando la rutina diaria de VXL lee el repo. Está en github.com/theoriginalcustodian/davids-brain/pull/6."
+  },
   {
    "que": "Ponerle un tope de gasto a la clave de OpenRouter",
    "detalle": "Hoy no tiene tope. En el panel de OpenRouter, en la clave, poner un límite de US$ 20, que es el del sprint. No frena el trabajo."
@@ -278,6 +282,10 @@
   }
  ],
  "bitacora": [
+  {
+   "cuando": "19/12",
+   "que": "Corte de la jornada. Las dos sesiones cerraron con su handoff y su código subido. La auditoría de los flujos encontró que el motor podría leer la contraseña de la base: ese PR no se integra hasta cerrarlo."
+  },
   {
    "cuando": "19/12",
    "que": "Probadas las claves en la nube: OpenAI y OpenRouter responden, y la clave real nunca se ve."
