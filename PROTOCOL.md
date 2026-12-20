@@ -87,6 +87,7 @@ El bot de proyecto:
 - Revisa entregas y PRs.
 - Actualiza `STATE.md` y `TASKS.md` al cierre.
 - Escribe la sección de su franja en `logs/YYYY-MM-DD.md`.
+- Escribe el informe de cierre de su franja y abre su PR (sección 10).
 - Escala bloqueos humanos a David, con copia a `Coordinador`.
 - Deriva implementación pesada a Claude Ultra y análisis masivo o multimodal a Gemini.
 
@@ -101,6 +102,7 @@ El bot de proyecto:
 - Ni Claude Code, ni Claude Duet, ni Gemini mergean PRs, salvo la excepción de VXL de la sección 4.4.
 - Completan su perfil de capacidades en la primera corrida, usando `agents/CAPABILITIES_TEMPLATE.md`.
 - Si reciben una tarea fuera de su pilar, la devuelven al bot de proyecto con `type: question` y el dueño correcto.
+- Cierran su última corrida de cada franja con un mensaje de cierre para el informe (sección 10.3).
 
 ## 3. Matriz de Delegación y Fronteras (1+1 = 200)
 
@@ -206,8 +208,9 @@ El bot de proyecto:
 1. Revisa outputs, mensajes y PRs de la franja.
 2. Actualiza `STATE.md` y `TASKS.md`.
 3. Escribe la sección de la franja en `logs/YYYY-MM-DD.md`.
-4. Publica un mensaje `type: handoff` para la franja siguiente y para `Coordinador`.
-5. Escala a David los bloqueos que requieren decisión humana.
+4. Escribe el informe de cierre de la franja y abre su PR (sección 10).
+5. Publica un mensaje `type: handoff` para la franja siguiente y para `Coordinador`, con el enlace al PR del informe.
+6. Escala a David los bloqueos que requieren decisión humana.
 
 ## 6. Humano en el loop: reglas de freno
 
@@ -277,6 +280,47 @@ Cuerpo sugerido:
 
 A las 23:55 ART `Coordinador`:
 
-1. Lee los cuatro handoffs del día y `logs/YYYY-MM-DD.md`.
+1. Lee los cuatro handoffs del día, los cuatro informes de cierre (sección 10) y `logs/YYYY-MM-DD.md`.
 2. Publica un rollup con avances, PRs, bloqueos y decisiones pendientes para David.
 3. Deja prioridades sugeridas para el ciclo siguiente, empezando por VXL a las 00:00 ART.
+
+## 10. Informe de cierre de franja
+
+Decisión de David del 2026-12-20: al final de cada franja queda un informe con todo lo que hizo el sistema completo (Grok, Claude y Gemini) en el proyecto de la franja. El informe entra por PR y ese PR se mergea.
+
+### 10.1 Qué cubre
+
+- Todo lo hecho en el proyecto de la franja desde el cierre del informe anterior de ese proyecto: lo del bot de proyecto y `Coordinador`, lo de Claude (Claude Code y Claude Duet) y lo de Gemini.
+- También el trabajo hecho fuera de horario sobre ese proyecto (por ejemplo, sesiones locales de Claude Code o un sprint de VXL). Entra en el informe de la próxima franja de ese proyecto, marcado como `fuera de franja`.
+- Cada línea cita su evidencia: PR, commit, issue o mensaje de `projects/<project>/messages/`. Lo que no tiene evidencia se marca `sin evidencia` y no se cuenta como hecho.
+
+### 10.2 Dónde vive y formato
+
+- Un archivo por franja: `reports/YYYY-MM-DD-<project>.md`, con la fecha de inicio de la franja en ART y la carpeta del proyecto de §4.8 (`vxl`, `copiloto-emprendedor`, `documed`, `alquimistas-del-exito`).
+- Se arma copiando `reports/TEMPLATE.md`.
+- Si una misma fecha y proyecto necesita un segundo informe (por ejemplo, la franja se reabrió), se agrega `-2`, `-3`.
+- La sección de la franja en `logs/YYYY-MM-DD.md` queda corta y enlaza al informe. El detalle vive en el informe.
+
+### 10.3 Aporte de cada agente
+
+Claude y Gemini no escriben el informe: el bot de la franja lo arma con lo que ellos dejan escrito.
+
+- Claude Code, Claude Duet y Gemini cierran su última corrida de la franja con un mensaje en `projects/<project>/messages/`, `type: update` o `type: handoff`, que diga: qué hicieron, PRs abiertos o mergeados, pruebas corridas y resultado, bloqueos y qué queda para la franja siguiente. Si ya publicaron un `type: handoff` con todo eso, no hace falta otro mensaje.
+- El límite para ese mensaje es `T+05:15`. Lo que llegue después entra en el informe siguiente.
+- Si un agente no dejó mensaje, el bot lo anota en el informe como `sin reporte` y no completa por él.
+
+### 10.4 Quién escribe, quién mergea y cuándo
+
+| Momento | Quién | Qué hace |
+| --- | --- | --- |
+| `T+05:20` | Bot de la franja | Lee mensajes, PRs y commits de la franja, escribe `reports/YYYY-MM-DD-<project>.md` en la rama `agent/<agent>/<project>-informe-YYYY-MM-DD` y abre el PR en este repositorio |
+| `T+05:50` | `Coordinador` | Al confirmar el cierre, revisa el PR del informe y lo mergea (§4.4: es documentación no crítica en `davids-brain`) |
+
+Reglas:
+
+1. El PR del informe toca solo su archivo en `reports/`. `STATE.md`, `TASKS.md` y `logs/` siguen su propio camino (§4.5 y §4.6).
+2. Evidencia para el merge: el PR declara que cada PR, commit o mensaje citado existe. Si falta esa comprobación, no se mergea y queda como pendiente en el rollup.
+3. Si el informe menciona algo que toca una regla de freno (sección 6), el informe solo lo registra como decisión pendiente para David. Mergear el informe no aprueba esa acción.
+4. Si `Coordinador` no mergea antes de la apertura siguiente, el bot de la franja siguiente lee el informe desde la rama del PR y no espera el merge.
+5. El informe no lleva datos ni claves de clientes ni datos de pacientes (DocuMed, Ley 25.326). Se cita el PR o el issue, no el dato.
+
