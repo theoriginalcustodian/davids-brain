@@ -315,6 +315,7 @@ A las 23:55 ART `Coordinador`:
 1. Lee los cuatro handoffs del día, los cuatro informes de cierre (sección 10) y `logs/YYYY-MM-DD.md`.
 2. Publica un rollup con avances, PRs, bloqueos y decisiones pendientes para David.
 3. Deja prioridades sugeridas para el ciclo siguiente, empezando por VXL a las 00:00 ART.
+4. Consolida el buzón de memoria (§13.4).
 
 ## 10. Informe de cierre de franja
 
@@ -486,8 +487,10 @@ Una vez por día alguien lee las propuestas nuevas del buzón y decide cada una:
 
 Todo se entrega en un PR de `davids-brain`, en la rama `agent/<agent>/memoria-consolidacion-YYYY-MM-DD`, que toca solo `memoria/` e `INDEX.md` y agrega una línea por propuesta en `memoria/registro.md`. Las propuestas no se borran del buzón: el registro dice cuáles ya se procesaron. Si no hubo propuestas nuevas, no se abre PR.
 
-Quién consolida, a qué hora y quién mergea ese PR: **PENDIENTE DE DECISIÓN DE DAVID** (propuesta del 2026-12-20, PR de esta sección). Hasta que decida, las propuestas se acumulan en el buzón y nadie consolida. Opciones:
+Quién consolida (decisión de David del 2026-12-20): `Coordinador`, junto con el rollup de las 23:55 ART (sección 9). Así un solo pilar escribe el estado y la memoria.
 
-- **A. Grok (`Coordinador`):** consolida junto con el rollup de las 23:55 ART. Un solo escritor de estado, como `STATE.md` y `TASKS.md`.
-- **B. Claude Duet:** una corrida propia, solo sobre `memoria/`, abre el PR y lo mergea `Coordinador` según §4.4. Hoy las corridas programadas de Claude no tienen acceso a este repo y lanzan un hilo para hacerlo.
-- **C. Mixta:** Claude Duet arma el PR de consolidación y `Coordinador` lo revisa contra 13.3 y lo mergea.
+1. Rama `agent/coordinador/memoria-consolidacion-YYYY-MM-DD`.
+2. Lee las propuestas de `memoria/buzon/` que todavía no figuran en `memoria/registro.md` y decide cada una según los tres casos de arriba.
+3. Abre el PR y lo mergea según §4.4 (documentación no crítica en `davids-brain`), con la evidencia: cada línea aplicada cita su propuesta y su fuente de David.
+4. Las propuestas en `espera a David` van como una pregunta numerada en el rollup, con la propuesta y su fuente.
+5. Claude y Gemini no consolidan: proponen en el buzón.
