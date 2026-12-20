@@ -163,7 +163,7 @@ Ya tomadas, no se vuelven a preguntar:
 
 | Sesión o agente | Inicio y fin (ART) | Consumo y fuente | Entregas verificadas | Trabajo perdido o repetido |
 | --- | --- | --- | --- | --- |
-| grok-alquimistas, cierre | 23:26 - 23:3x del 2026-12-19 (disparo de la rutina 23:26 ART) | sin dato: la rutina no expone consumo | relevamiento, `STATE.md`, `TASKS.md`, handoff, log, este informe | ninguno detectado |
+| grok-alquimistas, cierre | 23:26 - 23:29 del 2026-12-19 (disparo de la rutina 23:26 ART) | sin dato: la rutina no expone consumo | relevamiento, `STATE.md`, `TASKS.md`, handoff, log, este informe | ninguno detectado |
 | grok-alquimistas, apertura 18:00 | no corrió | sin dato | ninguna | la franja quedó sin brief |
 | Claude y Gemini | sin dato: no dejaron mensajes | sin dato | ninguna en este proyecto | — |
 
