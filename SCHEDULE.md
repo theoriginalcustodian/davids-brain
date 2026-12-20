@@ -21,7 +21,7 @@ Desplazamiento respecto del inicio de la franja (`T`):
 | --- | --- | --- |
 | `T+00:00` | Bot de proyecto | Apertura: lee estado, publica brief y asignaciones |
 | `T+00:20` | Claude Ultra | Inicia ejecución de sus tareas de código |
-| `T+00:35` | Gemini | Inicia ejecución de sus tareas de arquitectura, contexto o multimodal |
+| `T+00:35` | Gemini | Inicia ejecución de sus encargos ya diseñados (tareas puntuales, contexto muy largo o multimodal) |
 | `T+00:50` | Bot de proyecto | Inicia seguimiento de estado y confirma que Claude Ultra y Gemini arrancaron |
 | `T+03:00` | Claude Ultra | Checkpoint de avance |
 | `T+03:15` | Gemini | Checkpoint de avance |

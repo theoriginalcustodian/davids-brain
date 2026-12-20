@@ -84,6 +84,10 @@ Notas de la nube: sólo la API REST de GitHub; GraphQL y `gh pr` / `gh issue` es
 - Evidencia o ejemplo verificable: issue #174 de `vxl-lighting` (29° en la PC contra 19° en Linux), tomado por la nube el 2026-12-19, en curso.
 - Qué necesita en el brief para llegar a ese techo: cómo se reproduce, en qué máquina y qué resultado se espera.
 
+- Tipo de tarea: diseño, arquitectura y RFCs, y diseño de los encargos para Gemini (decisión de David del 2026-12-20: Gemini pasa a ser brazo de soporte).
+- Por qué rinde al 100%: pide criterio técnico sobre el código del proyecto, que este agente ya tiene cargado.
+- Qué necesita en el brief para llegar a ese techo: problema, restricciones y criterio de decisión; el encargo para Gemini se escribe según `agents/gemini-encargos.md`.
+
 ## 6. Qué tareas te queman cuota al pedo (Delegar a otro)
 
 - Tipo de tarea: seguimiento de estado, ramas y bloqueos; rollups.
@@ -94,7 +98,7 @@ Notas de la nube: sólo la API REST de GitHub; GraphQL y `gh pr` / `gh issue` es
 - Tipo de tarea: síntesis de documentación masiva; video, audio o capturas en cantidad.
 - Por qué quema cuota: no lee audio ni video, y los volcados grandes ocupan el contexto que hace falta para el código.
 - A quién hay que delegarla: Gemini.
-- Qué sí puede hacer este agente como apoyo corto: validar el impacto técnico de un RFC.
+- Qué sí puede hacer este agente como apoyo corto: diseñar el RFC; desde la decisión de David del 2026-12-20 el diseño y la arquitectura corresponden a este agente (Claude Code), coordinado por Claude Duet, y no a Gemini.
 
 - Tipo de tarea: mail, calendario, Drive, investigación web general.
 - Por qué quema cuota: el pilar de código no tiene esos conectores.
