@@ -160,7 +160,7 @@ Reglas de ruteo:
 
    Después se abre un PR. Regla de merge (decisión de David del 2026-12-19):
 
-   - El bot de la franja, o `Coordinador` en `davids-brain`, puede mergear un PR **no crítico** cuando los tests o checks pasaron y la evidencia está declarada en el PR o en el handoff. Como hoy ningún repo tiene CI, declarar la suite o los checks corridos y su resultado es obligatorio antes de mergear. Si falta esa evidencia o los tests fallan, no se mergea.
+   - El bot de la franja, o `Coordinador` en `davids-brain`, puede mergear un PR **no crítico** cuando los tests o checks pasaron y la evidencia está declarada en el PR o en el handoff. Como hoy ningún repo tiene CI, declarar la suite o los checks corridos y su resultado es obligatorio antes de mergear. En un PR de código, esa evidencia es la lista de verificación de §12.5. Si falta esa evidencia o los tests fallan, no se mergea.
    - Si el PR toca una regla de freno humano (sección 6), el bot de la franja no lo mergea: lo escala a David con `type: blocker` y espera su aprobación explícita.
    - **Excepción de VXL (decisión de David del 2026-12-19, en la sesión local de Claude Code):** en los sprints de VXL, la sesión coordinadora de Claude Code mergea los PR del sprint y despliega en el VPS de pruebas, con tests en verde y auditoría según el riesgo. El bot de la franja no mergea PR de un sprint. Producción, consolas, rigging, dinero, terceros y clientes siguen esperando a David.
 
@@ -436,3 +436,112 @@ Decisión de David del 2026-12-20. Cada pedido puntual entre Grok (`Coordinador`
 4. Los issues se cierran, no se borran (sección 6).
 5. Si el pedido toca una regla de freno (sección 6), el destinatario no lo ejecuta: lo dice en el issue, lo deja abierto y escala a David con `type: blocker` en `projects/<project>/messages/`.
 6. No hace falta, además, un archivo en `messages/` por cada pedido resuelto por issue: el issue es el registro.
+
+## 12. Verificación del código
+
+Rige para todo agente que cambie código o tests de un repo de producto (Claude Code, Gemini o un bot de Grok) y para quien revise o mergee ese PR. Las reglas propias de cada repo (`CLAUDE.md`, ADRs, gates) siguen valiendo y, si son más estrictas, ganan.
+
+### 12.1 El verificador manda
+
+Un cambio está terminado cuando el verificador del repo pasa sobre el último commit, no cuando el código parece correcto. El verificador es lo que el repo ya tiene: tests, build, typecheck y linters. Ningún repo tiene CI (§4.4), así que lo corre quien entrega.
+
+| Repo | Verificador rápido (tras cada cambio) | Verificador completo (antes de abrir o actualizar el PR) |
+| --- | --- | --- |
+| `vxl-lighting` | `make validate` y `python -m pytest -q tests/<archivo>.py` de lo tocado | `make all` (unos 20 min en la nube) o `scripts/suite.sh` del checkpoint |
+| `vxl-plataforma` | `python -m pytest -q tests/<carpeta>` de lo tocado | `python -m pytest -q tests/servicio tests/flujos` y `python -u tests/flujos/mutantes.py` |
+| `documed` | `cd apps/documed && python -m pytest tests/<archivo>.py -q` | `cd apps/documed && python -m pytest tests/ -q`; con Postgres, `correr_suite_aislada.sh` en el VPS según su `CLAUDE.md` |
+| `copiloto-emprendedor` | el `scripts/ci/<parte>.sh` de lo tocado | `scripts/gate.sh`, que deja `.ci-recibos/<sha>.json` |
+
+Si el repo cambia sus comandos, valen los de su `CLAUDE.md`. Para un repo nuevo, el primer PR de código declara cuál es su verificador.
+
+Cuando el verificador no se puede correr (falta Postgres, la PC o una dependencia), la entrega dice `NO VERIFICADO`, qué no se corrió y por qué. Eso no cuenta como verde para §4.4.
+
+### 12.2 Contrato antes que implementación
+
+Antes de implementar lógica crítica, se escribe su contrato. Es crítica la lógica que:
+
+- maneja dinero, cantidades, cargas o límites físicos (rigging y potencia en VXL);
+- decide permisos, aislamiento entre usuarios, clientes o pacientes;
+- cambia estado persistente (base, grafo, archivos de salida);
+- una función pública que otros módulos o servicios consumen.
+
+El contrato tiene dos partes:
+
+- `REQUIRES`: qué tiene que ser cierto de las entradas y del estado (montos mayores que 0, ids distintos, permisos válidos).
+- `ENSURES`: qué garantiza al terminar (totales que no cambian, un contador que no supera su máximo, idempotencia, nadie ve datos de otro).
+
+Se escribe donde el verificador lo pueda comprobar: tipos, validaciones con error explícito o tests. Un comentario sin test que lo pruebe no cuenta como contrato. Cada `ENSURES` tiene al menos un test.
+
+Lo que no es crítico (presentación, scripts de una vez, documentación) no necesita contrato.
+
+### 12.3 Casos borde obligatorios
+
+Para lógica crítica, los tests cubren los que aplican:
+
+1. Cero, vacío y nulo.
+2. Negativos y valores fuera de rango.
+3. Máximos y desbordes.
+4. Duplicados y autorreferencias (transferir a sí mismo, un nodo que se apunta a sí mismo).
+5. Un intento hostil: otro usuario, cliente o paciente que trata de leer o escribir lo ajeno. Un control de accesos sin test hostil es un control no verificado.
+6. El camino real de producción, no una maqueta: el componente se arma como lo arma producción (composition root, entrypoint, botón), como exige el `CLAUDE.md` de `documed`.
+
+Tests de propiedades (`hypothesis`, `fast-check`) solo donde el repo ya los tiene como dependencia. Agregarlos a un repo es un cambio de dependencias con su propio issue, no parte de una tarea cualquiera.
+
+### 12.4 Prohibido pasar debilitando la verificación
+
+Para lograr un verde nadie:
+
+1. Borra, comenta, saltea (`skip`, `xfail`, `.only`, `it.skip`) ni marca como pendiente un test.
+2. Relaja una aserción: un valor exacto por `is not None` o `toBeDefined()`, o una tolerancia más ancha.
+3. Debilita tipos o linters: `Any` o `any`, `cast` inseguro, `as unknown as`, `@ts-ignore`, `# type: ignore`, `# noqa`, `eslint-disable`.
+4. Captura una excepción y la ignora (`except: pass`, `catch (e) {}`).
+5. Cambia un test o una spec para que coincida con código que falla.
+
+Excepción única: el comportamiento esperado cambió por una decisión registrada (issue, ADR o mensaje de David). Entonces el test se cambia en el mismo PR y el PR cita esa decisión al lado del cambio. Ese cambio lo aprueba quien mergea según §4.4, comprobando que la decisión citada existe y cubre el cambio (decisión de David del 2026-12-20). Solo espera a David si el PR toca una regla de freno (sección 6). Un ruido conocido del entorno (por ejemplo, los DXF de VXL en Linux) se documenta y se restaura el archivo; no se saltea el test.
+
+Si cumplir un contrato o un test parece imposible por el diseño:
+
+1. El agente no toca la regla ni el test.
+2. Abre un issue `para-grok`, `tipo:bloqueo` (§11), que dice qué `REQUIRES` o `ENSURES` choca con qué parte del diseño, dónde (archivo y línea, sha) y las opciones.
+3. Si la salida toca una regla de freno (sección 6), además publica `type: blocker` para `david`.
+4. Sigue con las otras tareas de la franja. Solo frena la tarea bloqueada.
+
+### 12.5 Qué declara el PR y qué revisa quien mergea
+
+El PR de código incluye esta lista, completa:
+
+```markdown
+## Verificación (PROTOCOL §12)
+- Contrato: REQUIRES/ENSURES de <funciones>, o "no aplica: <motivo>"
+- Casos borde probados: <lista, con el test de cada uno>
+- Verificador completo: `<comando>` → `<última línea>` sobre `<sha>`
+- Debilitamientos: ninguno | <archivo:línea> por <decisión citada>
+```
+
+Antes de mergear (§4.4), quien mergea:
+
+1. Comprueba que el sha declarado es el último del PR. Si no, el verificador se vuelve a correr.
+2. Busca debilitamientos en el diff y en los tests borrados:
+
+   ```bash
+   git diff --unified=0 origin/main...HEAD | grep -nE '^\+.*(skip|xfail|\.only\(|type: ignore|noqa|ts-ignore|ts-expect-error|eslint-disable|as unknown as|: any\b|Any\b|except[^:]*:\s*pass|catch \([^)]*\) \{\s*\})'
+   git diff --name-status --diff-filter=D origin/main...HEAD -- '*test*'
+   ```
+
+3. Mira cada coincidencia: la búsqueda también encuentra falsos positivos (la palabra `skip` en un texto). Si una es un debilitamiento de §12.4 sin decisión citada, o se borró un test sin motivo, no mergea y abre un issue `tipo:correccion` para el autor.
+
+Un PR sin esta lista no tiene la evidencia que pide §4.4.
+
+### 12.6 Texto para el `CLAUDE.md` o `AGENTS.md` de cada repo
+
+Las sesiones en la nube no leen este repositorio si nadie se lo pasa. Por eso cada repo de producto lleva este bloque en su `CLAUDE.md` o `AGENTS.md`, agregado por su propio PR en ese repo:
+
+```markdown
+## Verificación (davids-brain PROTOCOL §12)
+- Terminado = el verificador del repo pasa sobre el último commit. Rápido tras cada cambio: <comando>. Completo antes del PR: <comando>. Lo que no se corrió se declara NO VERIFICADO.
+- Lógica crítica (dinero, cargas, permisos, aislamiento, estado persistente, API pública): antes de implementar, REQUIRES y ENSURES, y un test por cada ENSURES.
+- Casos borde: 0, vacío, nulo, negativos, máximos, duplicados, autorreferencias, un intento hostil y el camino real de producción.
+- Prohibido pasar debilitando: nada de borrar o saltear tests, relajar aserciones, Any/any, ignores, eslint-disable ni excepciones tragadas. Un test cambia solo si cambió el comportamiento por una decisión citada en el PR.
+- Si el diseño impide cumplir un contrato: no tocar la regla; issue `para-grok` `tipo:bloqueo` en davids-brain y seguir con lo demás.
+- El PR lleva la lista "Verificación (PROTOCOL §12)".
+```
