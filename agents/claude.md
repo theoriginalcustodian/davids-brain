@@ -36,7 +36,7 @@ Lo marcado `SI` se observó el 2026-12-19, en una sesión en la nube o en lo que
 - Escritura / commits: SI (nube y local)
 - Creación de ramas: SI
 - Apertura y comentario de PRs: SI para abrir PRs draft por API REST. Comentar por API REST: NO VERIFICADO hoy.
-- Merge de PRs: NO, por regla. Las sesiones abren el PR; mergea el bot de la franja, o David si toca una regla de freno (§4.4).
+- Merge de PRs: NO, por regla, salvo la sesión coordinadora en los sprints de VXL (`PROTOCOL.md` §4.4). Las sesiones abren el PR; mergea el bot de la franja, o David si toca una regla de freno (§4.4).
 - Issues: PARCIAL. Lectura SI; escritura NO VERIFICADO.
 
 Notas de la nube: sólo la API REST de GitHub; GraphQL y `gh pr` / `gh issue` están bloqueados. Como mucho, 2 operaciones git a la vez por repo. Ningún repo de David tiene CI, y desde la nube no se pudo leer el estado de los checks (403).
@@ -146,5 +146,5 @@ Fecha de última actualización: 2026-12-19
 ## Notas
 
 - Las reglas internas de cada repo siguen valiendo ahí. En `vxl-lighting`, `docs/COORDINACION_NUBE.md` usa ramas `claude/<issue>-<tema>` y etiquetas `nube`/`local`, que chocan con las ramas `agent/claude/<proyecto>-<slug>` de `PROTOCOL.md`. Lo decide David.
-- Merge: ninguna sesión de Claude Code mergea; lo hace el bot de la franja según §4.4 (decisión de David del 2026-12-19).
+- Merge: fuera de los sprints de VXL (`PROTOCOL.md` §4.4), ninguna sesión de Claude Code mergea; lo hace el bot de la franja según §4.4 (decisión de David del 2026-12-19).
 - Lo marcado `NO VERIFICADO` sobre la sesión local lo tiene que confirmar esa sesión.
