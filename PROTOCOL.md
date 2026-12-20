@@ -87,6 +87,7 @@ El bot de proyecto:
 - Revisa entregas y PRs.
 - Actualiza `STATE.md` y `TASKS.md` al cierre.
 - Escribe la sección de su franja en `logs/YYYY-MM-DD.md`.
+- Escribe el informe de cierre de su franja y abre su PR (sección 10).
 - Escala bloqueos humanos a David, con copia a `Coordinador`.
 - Deriva implementación pesada a Claude Ultra y análisis masivo o multimodal a Gemini.
 
@@ -101,6 +102,7 @@ El bot de proyecto:
 - Ni Claude Code, ni Claude Duet, ni Gemini mergean PRs, salvo la excepción de VXL de la sección 4.4.
 - Completan su perfil de capacidades en la primera corrida, usando `agents/CAPABILITIES_TEMPLATE.md`.
 - Si reciben una tarea fuera de su pilar, la devuelven al bot de proyecto con `type: question` y el dueño correcto.
+- Cierran su última corrida de cada franja con un mensaje `type: handoff` para el informe (sección 10.4).
 
 ## 3. Matriz de Delegación y Fronteras (1+1 = 200)
 
@@ -186,7 +188,7 @@ Los horarios están desfasados para evitar colisiones. `+HH:MM` es el desplazami
 
 El bot de proyecto:
 
-1. Lee `STATE.md`, `TASKS.md` y los mensajes recientes.
+1. Lee el último informe de cierre del proyecto (sección 10), `STATE.md`, `TASKS.md` y los mensajes recientes.
 2. Revisa el estado de los repositorios objetivo (PRs abiertos, issues, CI, rama `main`).
 3. Publica el brief de la franja y las asignaciones para Claude Ultra, Gemini y sí mismo, usando la matriz de la sección 3.
 4. Deja el brief en `projects/<project>/messages/`.
@@ -206,8 +208,9 @@ El bot de proyecto:
 1. Revisa outputs, mensajes y PRs de la franja.
 2. Actualiza `STATE.md` y `TASKS.md`.
 3. Escribe la sección de la franja en `logs/YYYY-MM-DD.md`.
-4. Publica un mensaje `type: handoff` para la franja siguiente y para `Coordinador`.
-5. Escala a David los bloqueos que requieren decisión humana.
+4. Escribe el informe de cierre de la franja y abre su PR (sección 10).
+5. Publica un mensaje `type: handoff` para la franja siguiente y para `Coordinador`, con el enlace al PR del informe.
+6. Escala a David los bloqueos que requieren decisión humana.
 
 ## 6. Humano en el loop: reglas de freno
 
@@ -277,6 +280,70 @@ Cuerpo sugerido:
 
 A las 23:55 ART `Coordinador`:
 
-1. Lee los cuatro handoffs del día y `logs/YYYY-MM-DD.md`.
+1. Lee los cuatro handoffs del día, los cuatro informes de cierre (sección 10) y `logs/YYYY-MM-DD.md`.
 2. Publica un rollup con avances, PRs, bloqueos y decisiones pendientes para David.
 3. Deja prioridades sugeridas para el ciclo siguiente, empezando por VXL a las 00:00 ART.
+
+## 10. Informe de cierre de franja
+
+Decisiones de David del 2026-12-20: al final de cada franja queda un informe con todo lo que hizo el sistema completo (Grok, Claude y Gemini) en el proyecto de la franja. El informe entra por PR y ese PR se mergea. **Cada informe es un handoff completo**: preciso, completo y detallado, para que cualquier sesión que retome sepa exactamente qué hacer después y tenga el mapa completo hasta terminar, sin fricción.
+
+### 10.1 Prueba del informe
+
+Una sesión nueva, sin memoria y sin acceso a ningún chat, lee solo el informe y los enlaces que cita, y puede:
+
+1. Saber en qué estado exacto quedó cada rama, PR y entorno.
+2. Arrancar el próximo paso sin preguntar nada.
+3. Seguir el plan, paso por paso, hasta que el objetivo del sprint o del proyecto quede terminado.
+4. Saber qué no tocar y qué espera a David.
+
+Si alguna de las cuatro falla, el informe está incompleto y no se mergea. El estándar de profundidad es `projects/vxl/checkpoint-2026-12-19/README.md` (mientras el PR #6 no esté en `main`, en la rama `agent/claude/vxl-checkpoint-2026-12-19`).
+
+### 10.2 Qué cubre
+
+- Todo lo hecho en el proyecto desde el informe anterior de ese proyecto: lo del bot de proyecto y `Coordinador`, lo de Claude (Claude Code y Claude Duet) y lo de Gemini.
+- También el trabajo fuera de horario sobre ese proyecto (sesiones locales de Claude Code, sprints de VXL). Entra en el informe de la próxima franja de ese proyecto, marcado `fuera de franja`.
+- Contenido obligatorio, en el orden de `reports/TEMPLATE.md`:
+  1. **Cómo retomar:** qué sesión abrir, con qué repos y entorno, qué leer primero y quién coordina.
+  2. **Objetivo y criterio de terminado:** el objetivo vigente del proyecto o del sprint y la lista de condiciones que lo dan por cerrado, con las cumplidas marcadas.
+  3. **Estado exacto:** sha de `main` de cada repo; cada rama y PR abierto con su sha, qué es, estado, por qué está así y qué falta para mergearlo; lo mergeado en la franja y quién lo mergeó; estado de los entornos (servidor de pruebas, despliegues) y gasto de API si lo hubo.
+  4. **Qué hizo cada agente:** Grok, Claude y Gemini, una línea por entrega, con su evidencia.
+  5. **Plan hasta terminar:** todos los pasos pendientes hasta el criterio de terminado, numerados, con dueño (según la matriz de la sección 3), dependencia y condición de terminado de cada uno. El primero queda listo para arrancar.
+  6. **Comandos:** cómo clonar, instalar, probar y comprobar, copiables, con el último resultado conocido y sobre qué sha.
+  7. **Entorno y secretos:** variables y secretos que hacen falta, **solo por nombre**, y si están cargados y probados.
+  8. **No tocar y no duplicar:** ramas y archivos con dueño, sesiones que siguen corriendo, PRs que no se mergean y por qué.
+  9. **Riesgos y bloqueos:** qué puede romperse, quién lo destraba y cómo.
+  10. **Decisiones pendientes para David** y **decisiones ya tomadas** que no se vuelven a preguntar.
+- Cada afirmación cita su evidencia: PR, commit, issue, comando con su última línea o mensaje de `projects/<project>/messages/`. Lo que no se comprobó dice `sin verificar`; lo que no tiene evidencia dice `sin evidencia` y no cuenta como hecho.
+- El informe se escribe completo aunque repita el anterior: no se escribe «igual que ayer». Se puede enlazar un documento más largo (un issue de plan, un checkpoint) siempre que el informe diga qué parte sigue vigente.
+
+### 10.3 Dónde vive y formato
+
+- Un archivo por franja: `reports/YYYY-MM-DD-<project>.md`, con la fecha de inicio de la franja en ART y el nombre de carpeta del proyecto de §4.8 (`vxl`, `copiloto-emprendedor`, `documed`, `alquimistas-del-exito`).
+- Se arma copiando `reports/TEMPLATE.md`. Las secciones que no aplican dicen `No aplica` y por qué; no se borran.
+- Si una fecha y proyecto necesita un segundo informe (la franja se reabrió), se agrega `-2`, `-3`.
+- La sección de la franja en `logs/YYYY-MM-DD.md` queda corta y enlaza al informe. El mensaje `type: handoff` de §5 también enlaza al informe: el handoff completo es el informe.
+
+### 10.4 Aporte de cada agente
+
+Claude y Gemini no escriben el informe: el bot de la franja lo arma con lo que ellos dejan escrito.
+
+- Claude Code, Claude Duet y Gemini cierran su última corrida de la franja con un mensaje en `projects/<project>/messages/`, `type: handoff`, con lo que el informe necesita de su parte: qué hicieron; ramas y PRs con sha y estado; pruebas corridas, el comando, su última línea y el sha; qué queda y el próximo paso exacto; secretos o variables usados (solo nombres); qué no tocar; bloqueos y decisiones para David.
+- El límite para ese mensaje es `T+05:15`. Lo que llegue después entra en el informe siguiente.
+- Si un agente no dejó mensaje, el bot lo anota como `sin reporte` y no completa por él.
+
+### 10.5 Quién escribe, quién mergea y cuándo
+
+| Momento | Quién | Qué hace |
+| --- | --- | --- |
+| `T+05:20` | Bot de la franja | Lee mensajes, PRs, commits y el informe anterior; comprueba el estado real en GitHub; escribe `reports/YYYY-MM-DD-<project>.md` en la rama `agent/<agent>/<project>-informe-YYYY-MM-DD` y abre el PR en este repositorio |
+| `T+05:50` | `Coordinador` | Al confirmar el cierre, revisa el PR contra la prueba de §10.1 y lo mergea (§4.4: documentación no crítica en `davids-brain`) |
+
+Reglas:
+
+1. El PR del informe toca solo su archivo en `reports/`. `STATE.md`, `TASKS.md` y `logs/` siguen su camino (§4.5 y §4.6).
+2. Evidencia para el merge: el PR declara que cada sha, PR, commit o mensaje citado existe y que la prueba de §10.1 pasa. Si falta, no se mergea y queda como pendiente en el rollup.
+3. Si el informe menciona algo que toca una regla de freno (sección 6), solo lo registra como decisión pendiente para David. Mergear el informe no aprueba esa acción.
+4. Si `Coordinador` no mergeó antes de la apertura siguiente, el bot de la franja siguiente lee el informe desde la rama del PR y no espera el merge.
+5. La apertura de la franja siguiente de ese proyecto (§5) empieza por el último informe.
+6. El informe no lleva valores de claves, datos de clientes ni datos de pacientes (DocuMed, Ley 25.326). Se cita el nombre de la variable, el PR o el issue, no el dato.

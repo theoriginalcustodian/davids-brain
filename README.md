@@ -92,12 +92,15 @@ La matriz de ruteo está en [PROTOCOL.md](PROTOCOL.md).
 3. Completá o consultá perfiles de capacidad: [agents/](agents/)
 4. Abrí el estado y las tareas del proyecto activo: [projects/](projects/)
 5. Dejá o leé el resumen del día: [logs/](logs/)
+6. Leé el informe de cierre de cada franja: [reports/](reports/)
 
 Onboarding de Claude Ultra y Gemini: [agents/ONBOARDING_PROMPT.md](agents/ONBOARDING_PROMPT.md)
 
 Plantilla de perfil: [agents/CAPABILITIES_TEMPLATE.md](agents/CAPABILITIES_TEMPLATE.md)
 
 Plantilla de bitácora: [logs/TEMPLATE.md](logs/TEMPLATE.md)
+
+Plantilla de informe de cierre de franja: [reports/TEMPLATE.md](reports/TEMPLATE.md)
 
 ## Estructura
 
@@ -113,6 +116,7 @@ davids-brain/
     documed/
     alquimistas-del-exito/
   logs/
+  reports/
 ```
 
 ## Regla corta de convivencia
