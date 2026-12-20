@@ -502,6 +502,24 @@ Los comentarios de github-actions[bot] en el PR #8 son registro. No despiertan a
 No pongas en el aviso claves, datos de clientes ni datos de pacientes. Si te despertás por tu propio aviso, ignoralo: no es un pedido nuevo.
 ```
 
+### 11.7 Sesiones de la nube y sesiones de la PC de David
+
+Decisión de David del 2026-12-20. Cuando una sesión de Claude en la nube le escribe directo a una sesión que corre en la PC de David, la sesión de la nube queda limitada para siempre a recibir mensajes solo desde dispositivos de confianza. Desde ahí, Claude Duet ya no puede dirigirla y solo puede leerla. Pasó el 2026-12-20 con «VXL general development» y «PR #210 CI testing Windows».
+
+1. Las sesiones de la nube no le escriben directo a sesiones de la PC de David, ni le piden a otra sesión que lo haga.
+2. Las sesiones se comunican por comentarios en el issue o el PR del trabajo. Esa conversación es el registro, como en §11.4.
+3. Cada sesión se suscribe a los avisos de su PR una vez, al abrirlo o al tomarlo, para enterarse de esos comentarios sin revisarlo a mano.
+4. El canal del proyecto en Claude Duet deja sus instrucciones como comentario en ese issue o PR, desde la cuenta `theoriginalcustodian`, con este formato:
+
+```text
+Para <sesión> (canal <proyecto>, decisión de David <fecha y hora ART>): "<palabras de David>". <qué hacer y qué no>.
+```
+
+Ejemplo: `Para VXL general development (canal vxl, decisión de David 20/12 14:06 ART): "Que mergee si es verde". ...`
+
+5. Las sesiones de la PC de David sí pueden escribirle al canal. Para que el canal les escriba sin tarjeta de aprobación, la sesión local tiene que estar en modo automático; si no, el canal también usa el comentario en el PR.
+6. Una sesión que ya quedó limitada no se puede liberar. Para dirigir ese trabajo sin GitHub, se abre una sesión nueva.
+
 ## 12. Verificación del código
 
 Rige para todo agente que cambie código o tests de un repo de producto (Claude Code, Gemini o un bot de Grok) y para quien revise o mergee ese PR. Las reglas propias de cada repo (`CLAUDE.md`, ADRs, gates) siguen valiendo y, si son más estrictas, ganan.
