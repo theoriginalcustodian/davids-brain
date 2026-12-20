@@ -98,7 +98,7 @@ El bot de proyecto:
 - Claude Ultra abre PRs técnicos en el repositorio del proyecto. Claude Ultra es Claude Code, y lo coordina Claude Duet (`agents/claude-duet.md`), único canal hacia sus sesiones en la nube o locales. Los bots de proyecto no le escriben directo a una sesión de Claude Code: publican un `type: brief` para `claude` en `projects/<proyecto>/messages/`, Claude Duet coordina la sesión, y Claude Code entrega un PR draft con la prueba declarada y un `type: handoff`.
 - Gemini corre en la computadora en la nube compartida vía Antigravity CLI (`agy`). `Coordinador` y los bots de proyecto lo invocan directo con `agy -p` y pueden dejarle en disco archivos de conectores externos, porque `agy` no tiene conectores propios (ver `agents/gemini.md`).
 - Gemini entrega síntesis, RFCs, análisis multimodal o estrategia en mensajes o PRs de documentación, según el brief.
-- Ni Claude Code, ni Claude Duet, ni Gemini mergean PRs.
+- Ni Claude Code, ni Claude Duet, ni Gemini mergean PRs, salvo la excepción de VXL de la sección 4.4.
 - Completan su perfil de capacidades en la primera corrida, usando `agents/CAPABILITIES_TEMPLATE.md`.
 - Si reciben una tarea fuera de su pilar, la devuelven al bot de proyecto con `type: question` y el dueño correcto.
 
@@ -158,6 +158,7 @@ Reglas de ruteo:
 
    - El bot de la franja, o `Coordinador` en `davids-brain`, puede mergear un PR **no crítico** cuando los tests o checks pasaron y la evidencia está declarada en el PR o en el handoff. Como hoy ningún repo tiene CI, declarar la suite o los checks corridos y su resultado es obligatorio antes de mergear. Si falta esa evidencia o los tests fallan, no se mergea.
    - Si el PR toca una regla de freno humano (sección 6), el bot de la franja no lo mergea: lo escala a David con `type: blocker` y espera su aprobación explícita.
+   - **Excepción de VXL (decisión de David del 2026-12-19, en la sesión local de Claude Code):** en los sprints de VXL, la sesión coordinadora de Claude Code mergea los PR del sprint y despliega en el VPS de pruebas, con tests en verde y auditoría según el riesgo. El bot de la franja no mergea PR de un sprint. Producción, consolas, rigging, dinero, terceros y clientes siguen esperando a David.
 
 5. Solo el bot de la franja (o un merge de PR ya revisado) actualiza:
 
@@ -212,7 +213,7 @@ El bot de proyecto:
 
 Los agentes deben pausar y escalar a David antes de:
 
-- Hacer merge a producción o deploy.
+- Hacer merge a producción o deploy, salvo el VPS de pruebas en un sprint de VXL (sección 4.4).
 - Mergear un PR que toca cualquiera de estas reglas de freno: cambio de la arquitectura central del producto, credenciales o seguridad, datos sensibles, seguridad de consolas o de rigging en VXL, datos de pacientes o clínicos en DocuMed (Ley 25.326), o borrados irreversibles.
 
 Un PR no crítico con tests o evidencia declarada que pasan no es una acción de freno: lo puede mergear el bot de la franja, o `Coordinador` en `davids-brain`, según la sección 4.4.
