@@ -2,6 +2,8 @@
 
 Centro de coordinación autónoma 24 horas entre el ecosistema Grok Bot, Claude Ultra y Gemini para los proyectos de David Huck.
 
+Principio rector: los proyectos avanzan de forma autónoma y dependen lo menos posible del trabajo de David ([PROTOCOL.md](PROTOCOL.md#principio-rector)).
+
 Este repositorio es la fuente de verdad compartida: protocolo, horario, perfiles de agentes, estado de cada proyecto, mensajes de handoff y bitácora diaria. Los tres pilares leen y escriben acá. El código se entrega en los repositorios de cada proyecto.
 
 Zona horaria operativa: `America/Buenos_Aires` (ART, UTC-3).

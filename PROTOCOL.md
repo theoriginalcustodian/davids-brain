@@ -6,6 +6,10 @@ Zona horaria: `America/Buenos_Aires` (ART, UTC-3).
 
 Idioma de mensajes y bitácoras: español claro. Los identificadores técnicos (`STATE.md`, `TASKS.md`, nombres de rama, frontmatter) se mantienen en inglés o en el formato definido acá.
 
+## Principio rector
+
+David's Brain existe para que los proyectos avancen de forma autónoma y dependan lo menos posible del trabajo de David. El objetivo es que el sistema recuerde el contexto, se mantenga, detecte sus fallos y deje cada entrega lista para que otro agente continúe sin preguntar. David decide solo lo que toca una regla de freno (§6). Ante dos caminos válidos, se elige el que deja menos trabajo futuro para David. Cuando un avance depende de David, el agente lo deja escrito como una decisión concreta, con opciones y recomendación, y sigue con lo demás.
+
 ## 1. Los 3 pilares
 
 El ciclo usa tres pilares con frontera clara. Cada uno gasta cuota donde rinde al máximo. El objetivo es 1+1 = 200: cada pilar cubre lo que a los otros les sale caro.
