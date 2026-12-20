@@ -497,7 +497,7 @@ Para lograr un verde nadie:
 4. Captura una excepción y la ignora (`except: pass`, `catch (e) {}`).
 5. Cambia un test o una spec para que coincida con código que falla.
 
-Excepción única: el comportamiento esperado cambió por una decisión registrada (issue, ADR o mensaje de David). Entonces el test se cambia en el mismo PR y el PR cita esa decisión al lado del cambio. Un ruido conocido del entorno (por ejemplo, los DXF de VXL en Linux) se documenta y se restaura el archivo; no se saltea el test.
+Excepción única: el comportamiento esperado cambió por una decisión registrada (issue, ADR o mensaje de David). Entonces el test se cambia en el mismo PR y el PR cita esa decisión al lado del cambio. Ese cambio lo aprueba quien mergea según §4.4, comprobando que la decisión citada existe y cubre el cambio (decisión de David del 2026-12-20). Solo espera a David si el PR toca una regla de freno (sección 6). Un ruido conocido del entorno (por ejemplo, los DXF de VXL en Linux) se documenta y se restaura el archivo; no se saltea el test.
 
 Si cumplir un contrato o un test parece imposible por el diseño:
 
