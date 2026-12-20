@@ -1,0 +1,19 @@
+# Prueba temporal: comprueba si un comentario de github-actions[bot] en el PR #8
+# despierta a la sesión de Claude suscrita. Esta rama se borra después de la prueba.
+name: prueba-aviso-bot
+on:
+  push:
+    branches: [agent/claude-duet/prueba-aviso-bot]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$REPO/issues/8/comments" -f body="[vxl] pregunta: prueba de aviso automático (github-actions). Si este comentario te despertó, respondé en este PR solo con 'llegó el aviso del bot' y la hora UTC en que lo viste. No hace falta nada más."
