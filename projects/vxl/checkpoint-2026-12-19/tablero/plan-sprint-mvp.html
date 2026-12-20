@@ -1,0 +1,67 @@
+<title>Plan del sprint MVP</title>
+<meta name="claude:search" content="Tablero de seguimiento del sprint que construye la plataforma de clientes: qué se está haciendo ahora, qué decisiones esperan a David, las tandas con sus tareas y responsables, los criterios de cierre, el gasto de API y la bitácora de avances. Se lee de arriba abajo; fondo oscuro con una línea de etapas.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--sup:#291a31;--ink:#fff;--suave:#cdbfd9;--acc:#ff8fa3;--med:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1240px;margin-inline:auto}
+.alt{background:var(--sup)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:18px;font-weight:500;color:var(--suave)}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:300;margin-bottom:18px}
+h3{font-size:20px;font-weight:500}
+p{margin:0;max-width:70ch}a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.frase{font:300 clamp(30px,5vw,52px)/1.08 "Inter Tight",Inter,sans-serif;max-width:22ch;margin:14px 0 14px;text-wrap:balance}
+.tenue{color:var(--suave);font-size:14px}
+.cab{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px clamp(24px,5vw,72px);align-items:end}
+.cifras{display:grid;gap:18px}
+.cifra b{font:300 44px/1 "Inter Tight",Inter,sans-serif;display:block;font-variant-numeric:tabular-nums}
+.barra{height:8px;background:#46324f;border-radius:4px;overflow:hidden;margin-top:8px}.barra i{display:block;height:100%;background:var(--acc)}
+.via{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:36px}
+.via a{color:inherit;text-decoration:none;padding:12px 0 0;border-top:8px solid #46324f;font-size:14px;min-height:44px}
+.via a.hecho{border-color:var(--med)}.via a.curso{border-color:var(--acc)}
+.via b{display:block;font-size:15px}
+ul{list-style:none;margin:0;padding:0}
+.pide li{display:grid;gap:4px;padding:16px 0;border-top:1px solid #56405f}.pide li:last-child{padding-bottom:0}
+.tanda{padding-block:26px;border-top:1px solid #46324f;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:14px 40px;scroll-margin-top:20px}
+.tanda:first-of-type{border-top:0;padding-top:4px}
+.tarea{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 16px;padding:11px 0;border-top:1px solid #352440}
+.tarea:first-child{border-top:0;padding-top:2px}
+.est{font-size:14px;font-weight:600;color:var(--suave)}
+.est::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--med);margin-right:8px}
+.est.hecho::before{background:var(--med)}.est.curso{color:var(--acc)}.est.curso::before{background:var(--acc);border-color:var(--acc)}
+.est.david,.est.frenado{color:#fff}.est.david::before,.est.frenado::before{border-color:#fff;background:#fff;border-radius:0}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,5vw,72px)}
+.log li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid #46324f}
+.log li:first-child{border-top:0}.log time{color:var(--suave);font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.cab,.dos,.tanda{grid-template-columns:minmax(0,1fr)}.via{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.tarea,.log li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<header class="band"><div class="cab"><div><h1>Plan del sprint: plataforma de clientes</h1><p class="frase" id="ahora">Cargando el estado…</p><p class="tenue" id="act"></p></div><div class="cifras" id="cifras"></div></div><nav class="via" id="via" aria-label="Tandas"></nav></header>
+<section class="band alt"><div><h2>Lo que necesito de vos</h2><ul class="pide" id="pide"></ul></div></section>
+<main class="band"><div><h2>Las tandas, tarea por tarea</h2><div id="tandas"></div></div></main>
+<section class="band alt"><div class="dos"><div><h2>El sprint termina cuando</h2><div id="criterios"></div></div><div><h2>Después del sprint</h2><div id="despues"></div></div></div></section>
+<section class="band"><div><h2>Bitácora</h2><ul class="log" id="log"></ul></div></section>
+<section class="band alt"><div><h2>Riesgos y dudas abiertas</h2><ul class="pide" id="riesgos"></ul></div></section>
+<script>{
+const $=i=>document.getElementById(i),N={hecho:'Hecho',curso:'En curso',sigue:'Pendiente',david:'Te espera',frenado:'Frenado'};
+const e=(t,c,...k)=>{const x=document.createElement(t);if(c)x.className=c;x.append(...k.filter(v=>v!=null));return x};
+const tarea=t=>e('div','tarea',e('span','est '+t.estado,N[t.estado]),e('div','',e('div','',t.que),t.nota||t.quien?e('div','tenue',[t.id,t.quien,t.nota].filter(Boolean).join(' · ')):null));
+const par=(r)=>e('li','',e('b','',r.que),e('span','tenue',r.detalle));
+const cifra=(n,t,p)=>{const i=e('i');i.style.width=Math.min(100,p)+'%';return e('div','cifra',e('b','',n),e('span','tenue',t),e('div','barra',i))};
+fetch('estado.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ const T=d.tandas.flatMap(t=>t.tareas),h=T.filter(t=>t.estado=='hecho').length;
+ $('ahora').textContent=d.ahora;$('act').textContent='Actualizado el '+d.actualizado+'. Para ver lo último, recargá la página.';
+ $('cifras').append(cifra(h+' de '+T.length,'tareas del sprint terminadas (integradas y probadas)',100*h/T.length),cifra('US$ '+d.api.usado,'de API informados, con un tope de US$ '+d.api.tope,100*d.api.num/d.api.tope));
+ for(const t of d.tandas){const n=t.tareas.filter(x=>x.estado=='hecho').length,q=t.tareas.filter(x=>x.estado=='curso').length,c=n==t.tareas.length?'hecho':n||t.tareas.some(x=>x.estado=='curso')?'curso':'';
+  const a=e('a',c,e('b','',t.nombre),n+' de '+t.tareas.length+(q?' · '+q+' en curso':''));a.href='#tanda-'+t.n;$('via').append(a);
+  const s=e('section','tanda',e('div','',e('h3','',t.n+'. '+t.nombre),e('p','tenue',t.meta)),e('div','',...t.tareas.map(tarea)));s.id='tanda-'+t.n;$('tandas').append(s)}
+ $('pide').append(...(d.pide.length?d.pide.map(par):[e('li','','Nada por ahora.')]));
+ $('criterios').append(...d.criterios.map(tarea));$('despues').append(...d.despues.map(tarea));$('riesgos').append(...d.riesgos.map(par));
+ $('log').append(...d.bitacora.map(b=>e('li','',e('time','',b.cuando),e('span','',b.que))));
+ if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+}).catch(()=>{$('ahora').textContent='No se pudo cargar el estado. Recargá la página.'});
+}</script>
