@@ -121,10 +121,41 @@ Ya tomadas, no se vuelven a preguntar:
 
 - … (fecha y dónde quedó escrita)
 
-## 11. Comprobación antes de abrir el PR
+## 11. Eficiencia y mejora continua
+
+Obligatoria (`PROTOCOL.md` §10.6). Si no hay nada en un punto, escribí por qué.
+
+### Eficiencia (datos reales; lo que no se mide dice `sin dato` y por qué)
+
+| Sesión o agente | Inicio y fin (ART) | Consumo y fuente | Entregas verificadas | Trabajo perdido o repetido |
+| --- | --- | --- | --- | --- |
+| … | … | … | … | … |
+
+### Qué funcionó
+
+- …
+
+### Qué trabó o costó tiempo
+
+- … · cuánto costó: …
+
+### Mejoras propuestas
+
+| # | Mejora | Área (proceso / multiagente / entorno / producto) | Dueño | Prioridad | Cómo sabremos que funcionó |
+| --- | --- | --- | --- | --- | --- |
+| 1 | … | … | … | alta / media / baja | … |
+
+### Seguimiento de las mejoras del informe anterior
+
+| Mejora (informe y #) | Estado | Nota |
+| --- | --- | --- |
+| … | aplicada / en curso / descartada (motivo) / pendiente | … |
+
+## 12. Comprobación antes de abrir el PR
 
 - [ ] Cada sha, PR, commit y mensaje citado existe en GitHub.
 - [ ] Una sesión nueva, con solo este informe, puede arrancar el paso 1 sin preguntar (`PROTOCOL.md` §10.1).
 - [ ] El plan llega hasta el criterio de terminado de §2.
+- [ ] La sección 11 tiene datos de eficiencia, mejoras con dueño y prioridad, y el seguimiento del informe anterior.
 - [ ] Ningún valor de clave, dato de cliente ni dato de paciente.
 - [ ] El PR toca solo este archivo.

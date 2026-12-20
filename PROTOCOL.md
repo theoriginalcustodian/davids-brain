@@ -314,6 +314,7 @@ Si alguna de las cuatro falla, el informe está incompleto y no se mergea. El es
   8. **No tocar y no duplicar:** ramas y archivos con dueño, sesiones que siguen corriendo, PRs que no se mergean y por qué.
   9. **Riesgos y bloqueos:** qué puede romperse, quién lo destraba y cómo.
   10. **Decisiones pendientes para David** y **decisiones ya tomadas** que no se vuelven a preguntar.
+  11. **Eficiencia y mejora continua** (sección 10.6): qué funcionó, qué trabó o costó tiempo, mejoras propuestas con dueño y prioridad, y seguimiento de las mejoras del informe anterior.
 - Cada afirmación cita su evidencia: PR, commit, issue, comando con su última línea o mensaje de `projects/<project>/messages/`. Lo que no se comprobó dice `sin verificar`; lo que no tiene evidencia dice `sin evidencia` y no cuenta como hecho.
 - El informe se escribe completo aunque repita el anterior: no se escribe «igual que ayer». Se puede enlazar un documento más largo (un issue de plan, un checkpoint) siempre que el informe diga qué parte sigue vigente.
 
@@ -328,7 +329,7 @@ Si alguna de las cuatro falla, el informe está incompleto y no se mergea. El es
 
 Claude y Gemini no escriben el informe: el bot de la franja lo arma con lo que ellos dejan escrito.
 
-- Claude Code, Claude Duet y Gemini cierran su última corrida de la franja con un mensaje en `projects/<project>/messages/`, `type: handoff`, con lo que el informe necesita de su parte: qué hicieron; ramas y PRs con sha y estado; pruebas corridas, el comando, su última línea y el sha; qué queda y el próximo paso exacto; secretos o variables usados (solo nombres); qué no tocar; bloqueos y decisiones para David.
+- Claude Code, Claude Duet y Gemini cierran su última corrida de la franja con un mensaje en `projects/<project>/messages/`, `type: handoff`, con lo que el informe necesita de su parte: qué hicieron; ramas y PRs con sha y estado; pruebas corridas, el comando, su última línea y el sha; qué queda y el próximo paso exacto; secretos o variables usados (solo nombres); qué no tocar; bloqueos y decisiones para David; y su aporte a la mejora continua (sección 10.6): datos de eficiencia, qué le trabó y qué mejoraría.
 - El límite para ese mensaje es `T+05:15`. Lo que llegue después entra en el informe siguiente.
 - Si un agente no dejó mensaje, el bot lo anota como `sin reporte` y no completa por él.
 
@@ -347,3 +348,20 @@ Reglas:
 4. Si `Coordinador` no mergeó antes de la apertura siguiente, el bot de la franja siguiente lee el informe desde la rama del PR y no espera el merge.
 5. La apertura de la franja siguiente de ese proyecto (§5) empieza por el último informe.
 6. El informe no lleva valores de claves, datos de clientes ni datos de pacientes (DocuMed, Ley 25.326). Se cita el nombre de la variable, el PR o el issue, no el dato.
+
+### 10.6 Eficiencia y mejora continua
+
+Decisión de David del 2026-12-20: cada informe incluye los puntos de mejora continua, para mejorar sprint a sprint. Es sección obligatoria y no se deja vacía: si no hay nada, se escribe por qué.
+
+1. **Eficiencia, con datos reales:** hora de inicio y fin de cada sesión, consumo de créditos o de API con su fuente, entregas verificadas, trabajo perdido o repetido y lo que costó. Lo que no se puede medir dice `sin dato` y por qué; no se estima. Es lo que pidió `projects/vxl/messages/2026-12-19-2238-coordinador.md`.
+2. **Qué funcionó:** lo que conviene repetir.
+3. **Qué trabó o costó tiempo:** esperas, reintentos, sesiones duplicadas, bloqueos del entorno, briefs incompletos, choques entre agentes.
+4. **Mejoras propuestas:** una por línea, sobre el proceso, el sistema multiagente, el entorno o el producto. Cada una con dueño (según la matriz de la sección 3), prioridad (`alta`, `media`, `baja`) y cómo se sabrá que funcionó.
+5. **Seguimiento:** cada mejora propuesta en el informe anterior de ese proyecto, con su estado (`aplicada`, `en curso`, `descartada` con motivo, `pendiente`). Una mejora no desaparece del seguimiento hasta que se aplica o se descarta.
+
+Reglas:
+
+- Una mejora que cambia este protocolo, un perfil o un horario no se aplica desde el informe: el dueño abre un PR aparte. Si toca una regla de freno (sección 6), queda como decisión para David.
+- Una mejora que cambia el producto pasa a `TASKS.md` del proyecto por el camino de siempre (§4.5).
+- `Coordinador` junta en el rollup de las 23:55 las mejoras `alta` del día.
+
