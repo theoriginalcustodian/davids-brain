@@ -178,6 +178,8 @@ Reglas de ruteo:
    - `projects/<project>/STATE.md`
    - `projects/<project>/TASKS.md`
 
+   Los dos son derivados de la cola del proyecto (§15): enlazan a ella y no cambian el estado de un paso por su cuenta.
+
 6. `logs/YYYY-MM-DD.md` lo actualiza el bot de cada franja en su ventana de cierre, y solo en la sección de su proyecto. Como las franjas no se superponen, un solo agente escribe el log a la vez. `Coordinador` agrega el rollup de las 23:55 ART en la sección final, después del cierre de Alquimistas.
 
 7. Si un push falla por conflicto, el agente relee el remoto, crea un archivo o rama nueva, y deja constancia. No pisa el trabajo de otro agente.
@@ -712,3 +714,18 @@ Es el principio del 2026-12-20 de §3 aplicado a Claude Code: diseñar con un mo
 ### 14.4 Informe
 
 La coordinadora anota en su handoff (§10.4) cuántas sesiones o subagentes lanzó, con qué modelo, cuánto gastaron y qué no salió, para la sección de eficiencia del informe de cierre (§10.6).
+
+## 15. Cola única por proyecto
+
+Decisión de David del 2026-12-20, en el canal vxl de Claude Duet.
+
+1. Cada proyecto tiene **una sola cola de trabajo**. En VXL es el issue [vxl-lighting#200](https://github.com/theoriginalcustodian/vxl-lighting/issues/200), sección 6 («Plan por etapas»). Es la fuente de verdad sobre qué falta, en qué orden, quién lo tiene y qué lo frena.
+2. Todo lo demás es **derivado** y no se edita a mano para cambiar el estado de un paso:
+   - `projects/<project>/STATE.md` y `projects/<project>/TASKS.md`;
+   - la lista de pasos del informe de cierre (§10);
+   - en VXL, el tablero del sprint («Plan del sprint MVP») y su copia en `projects/vxl/checkpoint-2026-12-19/tablero/estado.json`.
+
+   Un derivado enlaza a la cola en vez de copiar la lista. Si un derivado y la cola no coinciden, vale la cola.
+3. Quien mergea un PR que cierra o avanza un paso lo marca en la cola en el mismo acto, con el sha del merge.
+4. Un trabajo que no está en la cola se agrega primero ahí, en su lugar del orden, antes de empezarlo.
+5. El informe de cierre (§10) dice cuántos pasos de la cola se cerraron en la franja.

@@ -1,5 +1,7 @@
 # Estado: VXL
 
+> **Derivado.** La cola de VXL es [vxl-lighting#200](https://github.com/theoriginalcustodian/vxl-lighting/issues/200), sección 6 (PROTOCOL §15). Si este archivo no coincide con #200, vale #200.
+
 - Proyecto: VXL
 - Carpeta en `davids-brain`: `projects/vxl/`
 - Bot de proyecto: `VXL`

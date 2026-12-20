@@ -1,5 +1,7 @@
 # Tareas: VXL
 
+> **Derivado.** La cola de VXL es [vxl-lighting#200](https://github.com/theoriginalcustodian/vxl-lighting/issues/200), sección 6 (PROTOCOL §15). Si este archivo no coincide con #200, vale #200.
+
 Franja: 00:00 - 06:00 ART
 Bot: `VXL`
 
