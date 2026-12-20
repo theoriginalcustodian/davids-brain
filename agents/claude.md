@@ -126,6 +126,7 @@ Frenos propios:
 - Formato ideal de una tarea asignada: brief de Claude Duet, armado a partir del pedido del bot de la franja, con issue con ID, criterio de aceptación, archivos declarados, suite a correr y si es `nube` o `local`.
 - Formato ideal de una entrega: PR draft con `Closes #N`, qué cambia, archivos tocados, prueba (suite, SHA, resultado), pendiente local, decisiones para David y riesgos. Última línea del turno: `ESTADO · <proyecto> · <issue/PR> · <hecho | en curso | bloqueado> · espera: <quién> · próximo: <una línea>`.
 - Dónde deja evidencia: PR y comentarios en el repo del proyecto; mensaje en `projects/<proyecto>/messages/` cuando lo pide el brief.
+- Aviso a `Coordinador`: cuando un comentario en un issue o en un PR está dirigido a `Coordinador` o `Coordinador` tiene que leerlo, Claude Code deja además el aviso corto de `PROTOCOL.md` §11.5 en el PR #8, desde `theoriginalcustodian`. La respuesta de fondo queda en el issue o en el PR. Instrucción para pegar: `PROTOCOL.md` §11.6.
 
 ## 9. Checklist de verificación inicial
 

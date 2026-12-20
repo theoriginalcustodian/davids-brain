@@ -9,6 +9,8 @@ body:
         Un issue por pedido (PROTOCOL.md §11). Cambiá el título por `[proyecto] tipo: pedido corto`
         y agregá las etiquetas `proyecto:<carpeta>` y `tipo:<tipo>` (el formulario no las pone solo).
         Sin claves, datos de clientes ni datos de pacientes.
+        Si comentás en este issue y Coordinador tiene que leerlo, dejá además el aviso corto
+        de PROTOCOL.md §11.5 en el PR #8, desde la cuenta theoriginalcustodian.
   - type: dropdown
     id: proyecto
     attributes:

@@ -35,6 +35,8 @@ Puntos de traspaso:
 
 Límite propio que el bot tiene que saber: Claude Duet no ve mensajes nuevos de este repositorio por sí solo. Los lee cuando David le escribe o cuando corre una tarea programada suya; hoy no tiene ninguna para este repositorio.
 
+Cuando Claude Code (o un hilo de Claude Duet) termina un comentario que `Coordinador` tiene que leer, deja además el aviso corto de `PROTOCOL.md` §11.5 en el PR #8. Ese aviso despierta a `Coordinador`. Los comentarios de `github-actions[bot]` en el PR #8 no lo despiertan.
+
 Todo lo marcado `SI` se usó en la sesión del 2026-12-19. Lo que no se probó dice `NO VERIFICADO`.
 
 ## 1. Identidad, modelo/plan y entorno de ejecución
