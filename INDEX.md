@@ -30,6 +30,7 @@ Regla de mantenimiento: quien agrega, mueve o borra un archivo o carpeta listado
 - `agents/claude-duet.md`: Claude Duet, frontera con Grok.
 - `agents/grok-bot.md`: `Coordinador` y bots de proyecto.
 - `agents/gemini.md`: Gemini vía `agy`, brazo de soporte que ejecuta tareas ya diseñadas.
+- `agents/protocolo-delegacion.md`: cómo reparte trabajo Claude entre subagentes (hasta 4), workers (hasta 3) y Gemini (lo dispara Grok), y cómo se verifica. Antes de lanzar o asignar agentes, o de auditar una entrega.
 - `agents/gemini-encargos.md`: cómo encargarle trabajos a Gemini (rol de brazo de soporte, modelo por defecto, qué incluye cada encargo). Antes de diseñar o disparar una tarea para Gemini. Métricas de la evaluación en `agents/gemini-eval-2026-12-20.jsonl`.
 - `agents/CAPABILITIES_TEMPLATE.md` y `agents/ONBOARDING_PROMPT.md`: alta de un agente nuevo.
 
