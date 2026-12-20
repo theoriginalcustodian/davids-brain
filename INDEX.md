@@ -13,6 +13,7 @@ Regla de mantenimiento: quien agrega, mueve o borra un archivo o carpeta listado
 
 ## Reglas
 
+- `PROTOCOL.md` Principio rector: los proyectos avanzan de forma autónoma y dependen lo menos posible del trabajo de David. Antes de elegir un camino o de dejarle una decisión a David.
 - `PROTOCOL.md` §1-3: pilares, roles y matriz de delegación. Antes de tomar o asignar una tarea.
 - `PROTOCOL.md` §4: Git, ramas, quién mergea qué. Antes de commitear o mergear.
 - `PROTOCOL.md` §5 y `SCHEDULE.md`: cadencia de cada franja y horarios. Al abrir o cerrar una franja.
