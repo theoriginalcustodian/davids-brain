@@ -23,6 +23,7 @@ Regla de mantenimiento: quien agrega, mueve o borra un archivo o carpeta listado
 - `PROTOCOL.md` §11: pedidos entre agentes por issues, y aviso de Claude en el PR #8 para despertar a Coordinador. Antes de pedirle algo a otro agente o de responderle.
 - `PROTOCOL.md` §12: verificación del código (verificador por repo, contratos, casos borde, prohibido debilitar tests). Antes de cambiar código o tests, o de mergear un PR de código.
 - `PROTOCOL.md` §13: memoria compartida, buzón de memoria y consolidación. Antes de escribir en `memoria/`.
+- `PROTOCOL.md` §14: trabajo en paralelo dentro de Claude Code (coordinadora Opus, hasta 3 implementadoras Sonnet en worktrees, Haiku para barridos, auditor sin contexto, forks de sesión base). Antes de repartir una tarea entre sesiones o subagentes de Claude Code.
 
 ## Agentes
 
