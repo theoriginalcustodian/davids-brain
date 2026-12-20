@@ -272,6 +272,36 @@ Cuerpo sugerido:
 3. Evidencia (PR, test, captura, enlace).
 4. Próximo paso y dueño.
 
+### 7.1 Reglas de redacción
+
+Decisión de David del 2026-12-20. Cada ida y vuelta entre agentes puede tardar minutos u horas, y una aprobación de David puede tardar más. Por eso cada mensaje, issue, comentario, handoff o informe tiene que poder leerse solo y dejar actuar sin preguntar nada. Breve, pero sin huecos.
+
+1. **Autosuficiente:** se entiende sin leer otro hilo. Lo que cita va con enlace, ruta o sha.
+2. **Lo importante primero:** la primera línea dice qué se pide o qué pasó, y para cuándo.
+3. **Completo:**
+   - qué
+   - dónde (repo, rama, PR, issue, archivo y línea, o sha)
+   - qué respuesta se espera y en qué formato
+   - para cuándo
+   - quién decide
+4. **Exacto:**
+   - shas, números, nombres de archivo y de rama tal cual
+   - horas con zona (`ART` o `UTC`)
+   - prohibido "eso", "lo de ayer", "lo de siempre" o "ya sabés"
+5. **Hechos separados de supuestos:**
+   - lo verificado lleva su evidencia (comando y su última línea, enlace o sha)
+   - lo no verificado dice `NO VERIFICADO`
+   - lo inferido dice que es inferencia
+6. **Preguntas numeradas:** cada una se responde por separado, y la respuesta usa la misma numeración. Una decisión va con sus opciones escritas y la que recomienda quien pregunta.
+7. **Aprobación de David:** si hace falta, se dice explícitamente, con la regla de freno (sección 6) que la exige y qué pasa mientras tanto.
+8. **Breve:**
+   - sin saludos, relleno, repeticiones ni la historia de cómo se llegó al resultado
+   - listas cortas en vez de párrafos
+   - lo que no cambia lo que el otro hace, no va
+9. **Cierre explícito:** qué queda abierto, quién es el dueño y cuál es el próximo paso. Si algo no se puede hacer o responder, se dice por qué y qué falta; nunca silencio.
+
+Prueba antes de enviar: si quien lo recibe tendría que preguntar algo para poder actuar, el mensaje está incompleto.
+
 ## 8. Delegación según perfiles
 
 - Se asigna trabajo solo contra la matriz de la sección 3 y contra capacidades declaradas y verificadas en `agents/*.md`.
@@ -324,6 +354,7 @@ Si alguna de las cuatro falla, el informe está incompleto y no se mergea. El es
 
 - Un archivo por franja: `reports/YYYY-MM-DD-<project>.md`, con la fecha de inicio de la franja en ART y el nombre de carpeta del proyecto de §4.8 (`vxl`, `copiloto-emprendedor`, `documed`, `alquimistas-del-exito`).
 - Se arma copiando `reports/TEMPLATE.md`. Las secciones que no aplican dicen `No aplica` y por qué; no se borran.
+- Se redacta con las reglas de §7.1.
 - Si una fecha y proyecto necesita un segundo informe (la franja se reabrió), se agrega `-2`, `-3`.
 - La sección de la franja en `logs/YYYY-MM-DD.md` queda corta y enlaza al informe. El mensaje `type: handoff` de §5 también enlaza al informe: el handoff completo es el informe.
 
@@ -388,7 +419,7 @@ Decisión de David del 2026-12-20. Cada pedido puntual entre Grok (`Coordinador`
    | Proyecto | `proyecto:vxl`, `proyecto:copiloto-emprendedor`, `proyecto:documed`, `proyecto:alquimistas-del-exito` |
    | Tipo | `tipo:correccion`, `tipo:urgente`, `tipo:bloqueo`, `tipo:pregunta` |
 
-4. Cuerpo, en pocas líneas: qué pasa, dónde (repo, rama, PR, archivo o mensaje), qué se espera y para cuándo.
+4. Cuerpo, en pocas líneas y con las reglas de redacción de §7.1: qué pasa, dónde (repo, rama, PR, archivo o mensaje), qué se espera y para cuándo. Lo mismo vale para cada respuesta en el issue.
 5. Sin valores de claves, datos de clientes ni datos de pacientes (DocuMed, Ley 25.326), igual que en §10.5.6.
 
 ### 11.3 Cómo se entera cada uno
