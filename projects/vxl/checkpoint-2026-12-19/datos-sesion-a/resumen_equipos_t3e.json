@@ -1,0 +1,31 @@
+{
+  "declarados": [
+    {
+      "fabricante": "ETC",
+      "modelo": "ColorSource PAR",
+      "cantidad": 8
+    },
+    {
+      "fabricante": "Cameo",
+      "modelo": "PIXBAR 600 PRO",
+      "cantidad": 4
+    }
+  ],
+  "luces_en_el_spec": 12,
+  "usados_por_modelo": {
+    "etccolorsourcepar": 8,
+    "cameopixbar600pro": 4
+  },
+  "a_conseguir_por_direccion": {
+    "A": [],
+    "B": [],
+    "C": []
+  },
+  "titulos": [
+    "La voz al frente",
+    "Torres de color",
+    "Abanico de cierre"
+  ],
+  "usd": 0.0169,
+  "llamadas": 2
+}

@@ -1,0 +1,488 @@
+{
+ "project": {
+  "name": "Show S de prueba",
+  "client": "x",
+  "version": "0.1.0",
+  "status": "concepto"
+ },
+ "venue": {
+  "name": "Teatro de Prueba Norte",
+  "units": "meters",
+  "dimensions": {
+   "width": 32.0,
+   "depth": 40.0,
+   "height": 10.0
+  },
+  "stage": {
+   "width": 14.0,
+   "depth": 10.0,
+   "height": 1.2
+  },
+  "audience_area": {
+   "width": 32.0,
+   "depth": 30.0
+  }
+ },
+ "constraints": {
+  "max_fixture_count": 80,
+  "max_power_kw": 40,
+  "max_truss_load_kg": 600,
+  "safety_margin_min": 1.25,
+  "loads_over_people": true,
+  "design_hoist_type": "D8-1T",
+  "prerig_hoist_types": [
+   "D8-1T",
+   "D8-2T"
+  ],
+  "prerig_truss_type": "PROLYTE-H52V"
+ },
+ "truss_types": [
+  {
+   "id": "PROLYTE-H40V",
+   "description": "Prolyte H40V de aluminio (tramos rectos de catálogo)",
+   "shape": "box",
+   "material": "aluminio",
+   "section_m": 0.387,
+   "weight_kg_m": 6.9,
+   "weight_source": "tabla de carga Prolyte H40V (docs/LOADING-TABLE-TRUSS-TYPE-H40V-LENGTHS-EN-20153.pdf), columna «total weight»: 69,0 kg en 10 m",
+   "weight_verified": false,
+   "catalog_series": "H40V",
+   "finish": "negro",
+   "corner_weight_kg": 14.1,
+   "corner_weight_source": "ficha técnica Prolyte «Corners» (catálogo, pág. 64-65), BOX-40V armado de 2 vías; copia alojada por un tercero: paperclip.rcs.ac.uk/images/9/9d/H30V_Data.pdf",
+   "corner_weight_verified": false
+  }
+ ],
+ "truss": [
+  {
+   "id": "TRUSS-ESC",
+   "type": "PROLYTE-H40V",
+   "length_m": 12.0,
+   "start": {
+    "x": -6.0,
+    "y": 15.0,
+    "z": 8.0
+   },
+   "end": {
+    "x": 6.0,
+    "y": 15.0,
+    "z": 8.0
+   }
+  },
+  {
+   "id": "TRUSS-PUB",
+   "type": "PROLYTE-H40V",
+   "length_m": 12.0,
+   "start": {
+    "x": -6.0,
+    "y": 0.0,
+    "z": 8.5
+   },
+   "end": {
+    "x": 6.0,
+    "y": 0.0,
+    "z": 8.5
+   }
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "ESC_BEAM-01",
+   "type": "moving_head_beam",
+   "gdtf_manufacturer": "Sanyi Lights",
+   "gdtf_fixture": "SPL-MHL-380IP",
+   "gdtf_file": "Sanyi Lights@SPL-MHL-380IP@Rev 1.1 - renamed to SPL-MHL-380IP.gdtf",
+   "dmx_mode": "19CH",
+   "weight_kg": 22.0,
+   "weight_source": "página de producto Sanyi (sanyilights.us/product/jubaris-beam-380ip, «Technical Specification — SPL-MHL-380IP»), consultada 2026-12-08; no aclara si es neto. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": -5.0,
+    "y": 15.0,
+    "z": 7.8065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#E0E8FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 1,
+   "footprint": 19,
+   "group": "ESC_BEAM",
+   "truss_id": "TRUSS-ESC"
+  },
+  {
+   "id": "ESC_BEAM-02",
+   "type": "moving_head_beam",
+   "gdtf_manufacturer": "Sanyi Lights",
+   "gdtf_fixture": "SPL-MHL-380IP",
+   "gdtf_file": "Sanyi Lights@SPL-MHL-380IP@Rev 1.1 - renamed to SPL-MHL-380IP.gdtf",
+   "dmx_mode": "19CH",
+   "weight_kg": 22.0,
+   "weight_source": "página de producto Sanyi (sanyilights.us/product/jubaris-beam-380ip, «Technical Specification — SPL-MHL-380IP»), consultada 2026-12-08; no aclara si es neto. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": -2.5,
+    "y": 15.0,
+    "z": 7.8065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#E0E8FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 20,
+   "footprint": 19,
+   "group": "ESC_BEAM",
+   "truss_id": "TRUSS-ESC"
+  },
+  {
+   "id": "ESC_BEAM-03",
+   "type": "moving_head_beam",
+   "gdtf_manufacturer": "Sanyi Lights",
+   "gdtf_fixture": "SPL-MHL-380IP",
+   "gdtf_file": "Sanyi Lights@SPL-MHL-380IP@Rev 1.1 - renamed to SPL-MHL-380IP.gdtf",
+   "dmx_mode": "19CH",
+   "weight_kg": 22.0,
+   "weight_source": "página de producto Sanyi (sanyilights.us/product/jubaris-beam-380ip, «Technical Specification — SPL-MHL-380IP»), consultada 2026-12-08; no aclara si es neto. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": 0.0,
+    "y": 15.0,
+    "z": 7.8065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#E0E8FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 39,
+   "footprint": 19,
+   "group": "ESC_BEAM",
+   "truss_id": "TRUSS-ESC"
+  },
+  {
+   "id": "ESC_BEAM-04",
+   "type": "moving_head_beam",
+   "gdtf_manufacturer": "Sanyi Lights",
+   "gdtf_fixture": "SPL-MHL-380IP",
+   "gdtf_file": "Sanyi Lights@SPL-MHL-380IP@Rev 1.1 - renamed to SPL-MHL-380IP.gdtf",
+   "dmx_mode": "19CH",
+   "weight_kg": 22.0,
+   "weight_source": "página de producto Sanyi (sanyilights.us/product/jubaris-beam-380ip, «Technical Specification — SPL-MHL-380IP»), consultada 2026-12-08; no aclara si es neto. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": 2.5,
+    "y": 15.0,
+    "z": 7.8065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#E0E8FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 58,
+   "footprint": 19,
+   "group": "ESC_BEAM",
+   "truss_id": "TRUSS-ESC"
+  },
+  {
+   "id": "ESC_BEAM-05",
+   "type": "moving_head_beam",
+   "gdtf_manufacturer": "Sanyi Lights",
+   "gdtf_fixture": "SPL-MHL-380IP",
+   "gdtf_file": "Sanyi Lights@SPL-MHL-380IP@Rev 1.1 - renamed to SPL-MHL-380IP.gdtf",
+   "dmx_mode": "19CH",
+   "weight_kg": 22.0,
+   "weight_source": "página de producto Sanyi (sanyilights.us/product/jubaris-beam-380ip, «Technical Specification — SPL-MHL-380IP»), consultada 2026-12-08; no aclara si es neto. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": 5.0,
+    "y": 15.0,
+    "z": 7.8065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#E0E8FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 77,
+   "footprint": 19,
+   "group": "ESC_BEAM",
+   "truss_id": "TRUSS-ESC"
+  },
+  {
+   "id": "ESC_WASH-01",
+   "type": "moving_head_wash",
+   "gdtf_manufacturer": "Clay Paky",
+   "gdtf_fixture": "Aleda B-EYE K10",
+   "gdtf_file": "Clay Paky@Aleda B-EYE K10@ClayPaky Ofweficial File Fw Ver 2_25_005.gdtf",
+   "dmx_mode": "Standard",
+   "weight_kg": 20.7,
+   "weight_source": "dos fuentes que no coinciden; se toma la mayor (criterio conservador): GDTF oficial Clay Paky «Aleda B-EYE K10», Fw 2.25.005 (data/gdtf), 20,7 kg; ficha Clay Paky A.LEDA B-EYE K10 (12/2017, copia en goknight.com) y nota de prensa Clay Paky 2014-03-12, consultadas 2026-12-08: 15 kg. Potencia: 450 VA de entrada. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": -4.0,
+    "y": 15.0,
+    "z": 7.8065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#4060FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 96,
+   "footprint": 21,
+   "group": "ESC_WASH",
+   "truss_id": "TRUSS-ESC"
+  },
+  {
+   "id": "ESC_WASH-02",
+   "type": "moving_head_wash",
+   "gdtf_manufacturer": "Clay Paky",
+   "gdtf_fixture": "Aleda B-EYE K10",
+   "gdtf_file": "Clay Paky@Aleda B-EYE K10@ClayPaky Ofweficial File Fw Ver 2_25_005.gdtf",
+   "dmx_mode": "Standard",
+   "weight_kg": 20.7,
+   "weight_source": "dos fuentes que no coinciden; se toma la mayor (criterio conservador): GDTF oficial Clay Paky «Aleda B-EYE K10», Fw 2.25.005 (data/gdtf), 20,7 kg; ficha Clay Paky A.LEDA B-EYE K10 (12/2017, copia en goknight.com) y nota de prensa Clay Paky 2014-03-12, consultadas 2026-12-08: 15 kg. Potencia: 450 VA de entrada. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": -1.5,
+    "y": 15.0,
+    "z": 7.8065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#4060FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 117,
+   "footprint": 21,
+   "group": "ESC_WASH",
+   "truss_id": "TRUSS-ESC"
+  },
+  {
+   "id": "ESC_WASH-03",
+   "type": "moving_head_wash",
+   "gdtf_manufacturer": "Clay Paky",
+   "gdtf_fixture": "Aleda B-EYE K10",
+   "gdtf_file": "Clay Paky@Aleda B-EYE K10@ClayPaky Ofweficial File Fw Ver 2_25_005.gdtf",
+   "dmx_mode": "Standard",
+   "weight_kg": 20.7,
+   "weight_source": "dos fuentes que no coinciden; se toma la mayor (criterio conservador): GDTF oficial Clay Paky «Aleda B-EYE K10», Fw 2.25.005 (data/gdtf), 20,7 kg; ficha Clay Paky A.LEDA B-EYE K10 (12/2017, copia en goknight.com) y nota de prensa Clay Paky 2014-03-12, consultadas 2026-12-08: 15 kg. Potencia: 450 VA de entrada. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": 1.5,
+    "y": 15.0,
+    "z": 7.8065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#4060FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 138,
+   "footprint": 21,
+   "group": "ESC_WASH",
+   "truss_id": "TRUSS-ESC"
+  },
+  {
+   "id": "ESC_WASH-04",
+   "type": "moving_head_wash",
+   "gdtf_manufacturer": "Clay Paky",
+   "gdtf_fixture": "Aleda B-EYE K10",
+   "gdtf_file": "Clay Paky@Aleda B-EYE K10@ClayPaky Ofweficial File Fw Ver 2_25_005.gdtf",
+   "dmx_mode": "Standard",
+   "weight_kg": 20.7,
+   "weight_source": "dos fuentes que no coinciden; se toma la mayor (criterio conservador): GDTF oficial Clay Paky «Aleda B-EYE K10», Fw 2.25.005 (data/gdtf), 20,7 kg; ficha Clay Paky A.LEDA B-EYE K10 (12/2017, copia en goknight.com) y nota de prensa Clay Paky 2014-03-12, consultadas 2026-12-08: 15 kg. Potencia: 450 VA de entrada. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": 4.0,
+    "y": 15.0,
+    "z": 7.8065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#4060FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 159,
+   "footprint": 21,
+   "group": "ESC_WASH",
+   "truss_id": "TRUSS-ESC"
+  },
+  {
+   "id": "PUB_BEAM-01",
+   "type": "moving_head_beam",
+   "gdtf_manufacturer": "Sanyi Lights",
+   "gdtf_fixture": "SPL-MHL-380IP",
+   "gdtf_file": "Sanyi Lights@SPL-MHL-380IP@Rev 1.1 - renamed to SPL-MHL-380IP.gdtf",
+   "dmx_mode": "19CH",
+   "weight_kg": 22.0,
+   "weight_source": "página de producto Sanyi (sanyilights.us/product/jubaris-beam-380ip, «Technical Specification — SPL-MHL-380IP»), consultada 2026-12-08; no aclara si es neto. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": -4.5,
+    "y": 0.0,
+    "z": 8.3065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#E0E8FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 180,
+   "footprint": 19,
+   "group": "PUB_BEAM",
+   "truss_id": "TRUSS-PUB"
+  },
+  {
+   "id": "PUB_BEAM-02",
+   "type": "moving_head_beam",
+   "gdtf_manufacturer": "Sanyi Lights",
+   "gdtf_fixture": "SPL-MHL-380IP",
+   "gdtf_file": "Sanyi Lights@SPL-MHL-380IP@Rev 1.1 - renamed to SPL-MHL-380IP.gdtf",
+   "dmx_mode": "19CH",
+   "weight_kg": 22.0,
+   "weight_source": "página de producto Sanyi (sanyilights.us/product/jubaris-beam-380ip, «Technical Specification — SPL-MHL-380IP»), consultada 2026-12-08; no aclara si es neto. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": -1.5,
+    "y": 0.0,
+    "z": 8.3065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#E0E8FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 199,
+   "footprint": 19,
+   "group": "PUB_BEAM",
+   "truss_id": "TRUSS-PUB"
+  },
+  {
+   "id": "PUB_BEAM-03",
+   "type": "moving_head_beam",
+   "gdtf_manufacturer": "Sanyi Lights",
+   "gdtf_fixture": "SPL-MHL-380IP",
+   "gdtf_file": "Sanyi Lights@SPL-MHL-380IP@Rev 1.1 - renamed to SPL-MHL-380IP.gdtf",
+   "dmx_mode": "19CH",
+   "weight_kg": 22.0,
+   "weight_source": "página de producto Sanyi (sanyilights.us/product/jubaris-beam-380ip, «Technical Specification — SPL-MHL-380IP»), consultada 2026-12-08; no aclara si es neto. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": 1.5,
+    "y": 0.0,
+    "z": 8.3065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#E0E8FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 218,
+   "footprint": 19,
+   "group": "PUB_BEAM",
+   "truss_id": "TRUSS-PUB"
+  },
+  {
+   "id": "PUB_BEAM-04",
+   "type": "moving_head_beam",
+   "gdtf_manufacturer": "Sanyi Lights",
+   "gdtf_fixture": "SPL-MHL-380IP",
+   "gdtf_file": "Sanyi Lights@SPL-MHL-380IP@Rev 1.1 - renamed to SPL-MHL-380IP.gdtf",
+   "dmx_mode": "19CH",
+   "weight_kg": 22.0,
+   "weight_source": "página de producto Sanyi (sanyilights.us/product/jubaris-beam-380ip, «Technical Specification — SPL-MHL-380IP»), consultada 2026-12-08; no aclara si es neto. Sin abrazadera ni cable de seguridad",
+   "weight_verified": false,
+   "power_w": 450,
+   "position": {
+    "x": 4.5,
+    "y": 0.0,
+    "z": 8.3065
+   },
+   "rotation": {
+    "pan": 0.0,
+    "tilt": 0.0,
+    "roll": 0.0
+   },
+   "color": "#E0E8FF",
+   "intensity": 100,
+   "universe": 1,
+   "dmx_address": 237,
+   "footprint": 19,
+   "group": "PUB_BEAM",
+   "truss_id": "TRUSS-PUB"
+  }
+ ],
+ "hoist_types": [
+  {
+   "id": "D8-1T",
+   "description": "Motor de cadena de 1 t, clase D8 (dato de David, 2026-12-07); peso y cadena por confirmar",
+   "capacity_kg": 1000,
+   "capacity_verified": false,
+   "over_people_rated": false,
+   "class": "D8",
+   "speed_m_min": 4.0,
+   "power_kw": 1.1,
+   "rated_current_a": 3.1,
+   "start_current_a": 15.5,
+   "electrical_verified": false,
+   "electrical_source": "GENÉRICO, pedido por David el 2026-12-09 hasta tener la placa. Potencia 1,1 kW: ChainMaster D8+ 1000 kg a 4 m/min (ficha de venta Thomann/Procom). Nominal = 1100 W / (√3 · 380 V · cos φ 0,75 · η 0,72) = 3,1 A por fase (valores típicos de un motor IEC de 4 polos de 1,1 kW con freno). Arranque directo = 5 × nominal = 15,5 A (rango típico de 4 a 6 veces). Reemplazar por los datos de placa de los motores reales.",
+   "weight_kg": 27,
+   "weight_verified": false,
+   "weight_source": "ChainMaster, folleto BGV D8 pág. 17, peso sin cadena, valores aproximados (data/hoist_library/chainmaster_d8.json). Peso de la cadena por metro: FALTA"
+  }
+ ],
+ "hoists": [],
+ "rig_points": []
+}

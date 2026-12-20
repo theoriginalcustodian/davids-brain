@@ -1,0 +1,512 @@
+{
+ "actualizado": "19/12/2026",
+ "ahora": "Detenido en la PC por pedido tuyo, el 19/12 a la noche. Todo está subido y listo para seguir desde la nube: abrís una sesión y pegás el encargo. Siguen trabajando solas dos sesiones de la nube: la inclinación de los marcos y los planos iguales en Windows y Linux.",
+ "api": {
+  "usado": "1,40",
+  "num": 1.4,
+  "tope": 20
+ },
+ "pide": [
+  {
+   "que": "Integrar el PR #6 de David's Brain",
+   "detalle": "Es el handoff completo. Conviene antes de las 00:20, cuando la rutina diaria de VXL lee el repo. Está en github.com/theoriginalcustodian/davids-brain/pull/6."
+  },
+  {
+   "que": "Ponerle un tope de gasto a la clave de OpenRouter",
+   "detalle": "Hoy no tiene tope. En el panel de OpenRouter, en la clave, poner un límite de US$ 20, que es el del sprint. No frena el trabajo."
+  },
+  {
+   "que": "Revisar la variable VXL_CLAVES del entorno de la nube",
+   "detalle": "Las claves funcionan, pero la sesión de prueba no encontró esa variable. En el entorno vxl-lighting, en variables: VXL_CLAVES=/opt/vxl/claves.txt. No frena el trabajo."
+  }
+ ],
+ "tandas": [
+  {
+   "n": 0,
+   "nombre": "Inventario",
+   "meta": "Qué se reutiliza de tus repos, para no construir dos veces.",
+   "tareas": [
+    {
+     "id": "A-T0",
+     "quien": "Sesión A",
+     "estado": "hecho",
+     "que": "Inventario del copiloto y del RAG, y mapa del piloto al motor",
+     "nota": "PR #169"
+    },
+    {
+     "id": "B-T0",
+     "quien": "Sesión B",
+     "estado": "hecho",
+     "que": "Inventario de Temporal, Supabase, fleet y Graphity",
+     "nota": "PR #170"
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "nombre": "Contratos",
+   "meta": "Se fija la arquitectura y los formatos entre las dos sesiones.",
+   "tareas": [
+    {
+     "id": "ADR-018",
+     "quien": "Coordinación",
+     "estado": "hecho",
+     "que": "Arquitectura de la plataforma",
+     "nota": "aceptada por vos; PR #171"
+    },
+    {
+     "id": "Formatos",
+     "quien": "Coordinación",
+     "estado": "hecho",
+     "que": "Formatos entre el motor y la plataforma, con control de archivos por sesión",
+     "nota": "PR #168; dos auditorías"
+    },
+    {
+     "id": "B-T1",
+     "quien": "Sesión B",
+     "estado": "hecho",
+     "que": "Motor en un contenedor Linux y medición de tiempo y memoria",
+     "nota": "PR #172; usa 178 MB como máximo"
+    },
+    {
+     "id": "A-T1a",
+     "quien": "Sesión A",
+     "estado": "hecho",
+     "que": "Prueba de la guía artística: DeepSeek contra Sonnet",
+     "nota": "PR #175; elegiste DeepSeek"
+    },
+    {
+     "id": "A-T1b",
+     "quien": "Sesión A",
+     "estado": "hecho",
+     "que": "Vistas previas recortadas de patch y rigging, con test de filtración",
+     "nota": "PR #176; auditada dos veces"
+    },
+    {
+     "id": "Repo",
+     "quien": "Coordinación",
+     "estado": "hecho",
+     "que": "Crear el repo privado de la plataforma",
+     "nota": "vxl-plataforma"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Motor y base",
+   "meta": "Pasa cuando un show S sale por línea de comandos y el aislamiento entre usuarios pasa sus tests.",
+   "tareas": [
+    {
+     "id": "A-T2",
+     "quien": "Sesión A",
+     "estado": "hecho",
+     "que": "Paquete de agentes: conversación con dos modos, direcciones, diseñador e imagen, con los topes en código",
+     "nota": "PR #183; auditada dos veces"
+    },
+    {
+     "id": "A-T2",
+     "quien": "Sesión A",
+     "estado": "hecho",
+     "que": "Vistas para elegir dirección que muestren dónde cae la luz, con el público y los soportes",
+     "nota": "PR #190; 2070 pruebas bien. La IA ya no puede escribir pesos ni límites de carga"
+    },
+    {
+     "id": "A-T2",
+     "quien": "Sesión A",
+     "estado": "curso",
+     "que": "Vistas previas de los 10 entregables, formulario y catálogo con precio a cotizar",
+     "nota": "Paso 4 de 5: 2288 pruebas bien; falta terminar la auditoría y corregir textos de las hojas. PR #197"
+    },
+    {
+     "id": "B-T2",
+     "quien": "Sesión B",
+     "estado": "hecho",
+     "que": "Tablas y archivos aislados por usuario, con una prueba hostil para cada uno",
+     "nota": "PR #2; 417 pruebas bien en el servidor y 71 de 71 fallas puestas a propósito detectadas"
+    },
+    {
+     "id": "B-T2",
+     "quien": "Sesión B",
+     "estado": "hecho",
+     "que": "Flujo del caso en Temporal, que retoma sin volver a pagar si algo se cae",
+     "nota": "PR #3; pruebas bien en Windows y en Linux, y 56 de 56 fallas puestas a propósito detectadas"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Integración",
+   "meta": "Pasa cuando las 3 fichas de prueba recorren todo el proceso en el VPS.",
+   "tareas": [
+    {
+     "id": "A-T3e",
+     "quien": "Sesión A",
+     "estado": "curso",
+     "que": "Preguntar qué luces tiene el cliente antes del primer diseño y diseñar con esas",
+     "nota": "Paso 3 de 5: con 8 PAR y 4 barras del cliente, el modelo real usó exactamente esas 12. Se ajusta la vista; falta auditar. Issue #192"
+    },
+    {
+     "id": "Luces",
+     "quien": "Coordinación",
+     "estado": "hecho",
+     "que": "Lista corta de luces para elegir, con consumo, peso y ángulo de la ficha del fabricante",
+     "nota": "PR #194; 17 luces, 11 con todos los datos"
+    },
+    {
+     "id": "A-T3",
+     "quien": "Sesión A",
+     "estado": "sigue",
+     "que": "Caso completo por línea de comandos con 3 fichas: un show S, uno M y otro tipo de evento"
+    },
+    {
+     "id": "B-T3",
+     "quien": "Sesión B",
+     "estado": "curso",
+     "que": "Servicio con chat y archivos, conectado a los agentes reales",
+     "nota": "Los flujos con la base real pasaron la auditoría, con arreglos en curso (PR #4). El servicio tiene todas sus rutas (PR #5); falta conectarlo a la base, los archivos y los flujos"
+    },
+    {
+     "id": "Despliegue",
+     "quien": "Coordinación",
+     "estado": "sigue",
+     "que": "Base, servicio y procesos funcionando en el VPS de pruebas"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Web",
+   "meta": "Pasa cuando un usuario de prueba hace el recorrido entero en el navegador.",
+   "tareas": [
+    {
+     "id": "A-T4",
+     "quien": "Sesión A",
+     "estado": "sigue",
+     "que": "Registro, formulario, chat y elección de dirección"
+    },
+    {
+     "id": "B-T4",
+     "quien": "Sesión B",
+     "estado": "sigue",
+     "que": "Carpeta del cliente, visor, bandeja del operador, botones de venta y costos"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Cierre",
+   "meta": "Dos auditorías independientes antes de darlo por terminado.",
+   "tareas": [
+    {
+     "id": "Accesos",
+     "quien": "Auditor",
+     "estado": "sigue",
+     "que": "Intentar ver o cambiar lo de otro usuario por cada camino"
+    },
+    {
+     "id": "Filtración",
+     "quien": "Auditor",
+     "estado": "sigue",
+     "que": "Buscar en las vistas previas datos que el cliente no pagó"
+    }
+   ]
+  }
+ ],
+ "criterios": [
+  {
+   "estado": "sigue",
+   "que": "Las 3 fichas pasan de punta a punta en el VPS, con el costo de cada una medido"
+  },
+  {
+   "estado": "sigue",
+   "que": "Un usuario de prueba hace el recorrido entero: registro, formulario, chat, dirección, propuesta, vistas previas y botón de venta"
+  },
+  {
+   "estado": "sigue",
+   "que": "Un usuario no puede llegar a nada de otro por ningún camino"
+  },
+  {
+   "estado": "sigue",
+   "que": "Ninguna vista previa trae un dato que había que sacar"
+  },
+  {
+   "estado": "sigue",
+   "que": "El operador ve cada caso, aprueba la propuesta antes de que salga y responde una solicitud de venta"
+  }
+ ],
+ "despues": [
+  {
+   "estado": "sigue",
+   "que": "Autohealing",
+   "nota": "detecta errores y abre un PR; nunca mergea solo"
+  },
+  {
+   "estado": "sigue",
+   "que": "Graphity",
+   "nota": "memoria en grafo"
+  },
+  {
+   "estado": "sigue",
+   "que": "Motor del RAG",
+   "nota": "hay que adaptar sus textos, que son del dominio fiscal"
+  },
+  {
+   "estado": "sigue",
+   "que": "Segunda etapa: servidor propio, dominio, email y copias de seguridad",
+   "nota": "con tu OK"
+  },
+  {
+   "estado": "sigue",
+   "que": "Revisión del abogado y términos de uso de las imágenes",
+   "nota": "antes de la beta"
+  },
+  {
+   "estado": "sigue",
+   "que": "Beta con 3 a 5 clientes",
+   "nota": "con tu OK"
+  },
+  {
+   "estado": "sigue",
+   "que": "Fábrica de shows: una onPC en un servidor arma el archivo .show de cada venta",
+   "nota": "sprint próximo; issue #181; falta elegir Windows o Wine"
+  },
+  {
+   "estado": "sigue",
+   "que": "Otras consolas y visualizadores: que los archivos genéricos sirvan fuera de grandMA",
+   "nota": "issue #188; después del MVP; falta probar el MVR en cada programa"
+  },
+  {
+   "estado": "sigue",
+   "que": "Equipos del cliente, segunda parte: buscador con todas tus librerías y carga de un dispositivo nuevo con su GDTF",
+   "nota": "issue #192, etapas E2 a E4"
+  }
+ ],
+ "bitacora": [
+  {
+   "cuando": "19/12",
+   "que": "Corte de la jornada. Las dos sesiones cerraron con su handoff y su código subido. La auditoría de los flujos encontró que el motor podría leer la contraseña de la base: ese PR no se integra hasta cerrarlo."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Probadas las claves en la nube: OpenAI y OpenRouter responden, y la clave real nunca se ve."
+  },
+  {
+   "cuando": "19/12",
+   "que": "La nube entregó el arreglo de la inclinación de los marcos (PR #203). En la PC da 29° y 37°, igual que antes. Está en auditoría y se integra solo con tu OK, porque es rigging."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Aprobaste que la nube también pueda desplegar: lo hace GitHub, con una llave que solo ejecuta cuatro órdenes. Se arma con el primer despliegue."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Confirmaste que Claude integra los cambios de los sprints: ya está en el protocolo de David's Brain. El asistente no da precios en el chat: siempre «a cotizar»."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Auditoría de los flujos con la base real: sin pagos dobles ni datos privados a la vista. Apareció un caso raro en el que un mensaje ya pagado se perdía si la base fallaba en el momento justo; se está corrigiendo."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Decidido: Claude integra los cambios de los sprints y los sube al servidor de pruebas; el agente nuevo lleva el estado y el seguimiento."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Plan de desarrollo completo publicado en el issue #200: todo lo pendiente, 8 etapas, dueños y frenos. El agente coordinador nuevo ya tiene el aviso en David's Brain."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Primera prueba real con los equipos del cliente: 8 PAR y 4 barras, tres direcciones y ni una luz de más. Costó menos de 2 centavos de dólar. La luz apuntaba por encima de quien canta; se corrigió la causa."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Los flujos corren contra la base real en el servidor de pruebas. Apareció y se corrigió un error que solo se ve ahí: el sistema no reconocía al operador."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Flujos del caso integrados (PR #3): si algo se cae, el caso retoma sin volver a pagar lo que ya está guardado. Cerrar o cancelar corta los pagos."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Antes de cada paso que paga se aparta un monto fijo (US$0,30 a 0,80) y al terminar se devuelve lo que sobra. El tope de US$5 por cliente y mes no cambia (PR #199)."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Motor integrado (PR #190): tres direcciones para elegir, con sus vistas, y los límites de carga siempre desde el repo."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Vistas previas revisadas una por una (PR #197): no dejan ver lo que se vende, pero algunas salían casi vacías en un show chico y la planta gratis mostraba la escala. Además, las respuestas del formulario web no llegaban bien al diseñador. En corrección."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Base de datos integrada (PR #2): un usuario no llega a lo de otro ni puede pasar los topes de gasto. 417 pruebas en el servidor y 71 de 71 fallas puestas a propósito detectadas."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Se sumó una sesión en la nube. Aprobaste que regenere los planos viejos de main y que corrija la inclinación máxima de los marcos, que da distinto en Linux (issue #174)."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Segunda auditoría del motor (PR #190): los tres problemas anteriores quedaron cerrados. Apareció otro: la IA podía escribir el máximo de carga de un truss y así pasar el control. Se cierra para todos los límites a la vez, antes de integrar."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Auditoría de los flujos (PR #3): dos situaciones raras dejaban un caso trabado para siempre, y un reintento podía volver a pagar después de cerrar el caso. En corrección."
+  },
+  {
+   "cuando": "19/12",
+   "que": "La base corregida fue aprobada por la auditoría y pasó sus 417 pruebas en el servidor (PR #2)."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Versiones de las librerías del motor fijadas en las mismas que usamos en las pruebas reales (PR #195)."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Lista corta de 17 luces chicas y fijas integrada (PR #194), con consumo, peso y ángulo del manual del fabricante. Hasta ahora el diseñador solo conocía cuatro cabezas móviles."
+  },
+  {
+   "cuando": "19/12",
+   "que": "La auditoría frenó las vistas de las tres direcciones (PR #190): un costo que se perdía en un caso de error, un peso de truss que la IA podía escribir a mano y una luz de mesas que podía dar en los ojos. En corrección."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Sumaste al sprint preguntar qué equipos tiene el cliente antes del primer diseño (issue #192). El formato ya está integrado (PR #193). El buscador completo y cargar un dispositivo nuevo quedan para después del MVP."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Vistas de las tres direcciones escritas (PR #190): muestran el público, una persona iluminada y la paleta, y solo dibujan haces en el aire si hay humo confirmado. Ahora una luz ancha y suave puede bañar las mesas. En auditoría."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Quedó asentado que lo que entregamos no es solo para grandMA (PR #189, issue #188): 9 de los 10 entregables no dependen de la consola. Fuera de grandMA3, el MVR todavía no está probado."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Agentes integrados (PR #183): 1.805 tests en verde y la segunda auditoría los aprobó. Quedan cinco detalles menores, que se corrigen al empezar la próxima tarea."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Tus ajustes para la fábrica de shows de grandMA3 quedaron en el issue #181, con lo que hay que medir antes."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Segunda corrida de la fiesta, por US$0,17: 20 luces en vez de 6, con el brindis asegurado por cuatro spots. Falta que las mesas tengan la luz que promete el concepto. Está en la página del caso real."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Fijaste un criterio de diseño: la menor cantidad de equipos que logre el show sin bajar la calidad, guiada por la emoción de cada momento. Ya está en la guía que usa el agente de diseño."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Auditoría de los agentes: si un turno se cortaba y se repetía, una llamada podía pagarse dos veces, y el diseñador podía proponer equipos que no existen. Las dos cosas se corrigen antes de integrar."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Página del primer caso real, con la charla, los planos, la imagen, los costos y los archivos: claude.ai/artifact/Mb5iHkg1PueJt8G6uHTCYj"
+  },
+  {
+   "cuando": "19/12",
+   "que": "La cantidad de luces que imagina el cliente ya tiene lugar en los formatos (PR #184). Llega al diseñador como referencia, no como meta."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Al revisar el caso real encontré que el diseño salió con 6 luces en vez de unas 30, porque un valor del formulario se leyó mal, y que las vistas para elegir dirección no se entienden. Se corrigen las dos cosas."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Primer caso real de punta a punta por línea de comandos: charla, tres direcciones, diseño, planta e imagen. Costó US$0,56."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Auditoría de la base: un cliente podía señalar como adjunto un archivo que no era suyo, y varios casos a la vez superaban el tope de gasto. En corrección; no hay datos de clientes."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Definiste la dirección de la fábrica de shows de grandMA3 para el sprint próximo. Quedó completa en el issue #181, con lo que hay que probar primero."
+  },
+  {
+   "cuando": "19/12",
+   "que": "La base de datos pasó sus pruebas en el servidor: un usuario no llega a lo de otro, y las 19 fallas puestas a propósito se detectaron. Se corrige que el cliente no pueda ver costos."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Vistas previas de patch y rigging integradas (PR #176)."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Encontré y corregí un error entre las dos sesiones: el tope de 2 imágenes por propuesta no se habría aplicado nunca (PR #180)."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Control por hora activado, por tu pedido: comparo el avance con el plan y corrijo a las sesiones si se desvían."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Auditoría de las vistas previas: sin fugas en el uso normal. Encontró casos raros, como un show con equipos numerados que se quedaba sin vista previa. Se corrigen antes de integrar."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Respaldo de DeepSeek, por tu idea: si un proveedor falla, sigue otro con el mismo modelo. Hay 5 probados en orden, todos sin guardar datos. Los proveedores chinos quedan rechazados."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Elegiste DeepSeek para guiar al cliente."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Prueba del guía terminada: los dos modelos preguntan el foco y qué esconder, y ofrecen tres direcciones con motivo. DeepSeek cuesta unos US$0,03 a 0,05 por charla; Sonnet, US$0,65 a 0,80."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Arrancó la tanda 2 en la sesión B: base de datos y flujo del caso. La sesión A la sigue apenas entregue lo suyo."
+  },
+  {
+   "cuando": "19/12",
+   "que": "El motor corre en Linux: 178 MB de memoria como máximo. Los planos completos en PDF tardan 8 minutos, así que quedan fuera del camino gratis."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Formatos cerrados y en main. Un dato privado ya no tiene por dónde llegar al diseñador."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Pasaste las dos sesiones a Sonnet."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Los formatos pasaron la suite completa. La auditoría encontró que un dato privado podía colarse hacia el diseñador; se está cerrando."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Aceptaste la arquitectura: base, login y archivos propios en unreal-copilot, y chat que muestra la respuesta entera."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Prueba de la base propia: un usuario no pudo leer, escribir ni borrar lo de otro. Usa unos 216 MB en reposo."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Inventarios terminados. Ningún repo tiene hecha la carpeta de archivos ni el visor: se construyen."
+  },
+  {
+   "cuando": "19/12",
+   "que": "Diste la orden de inicio."
+  }
+ ],
+ "riesgos": [
+  {
+   "que": "fusion tiene dos puertos abiertos a internet",
+   "detalle": "El 8000, sin cifrado, y el 8443. La base no responde desde afuera, pero solo la protege el firewall de Hetzner. No afecta al sprint, porque no usamos ese servidor."
+  },
+  {
+   "que": "La memoria de unreal-copilot",
+   "detalle": "Quedan unos 4 GB, compartidos con tus otros proyectos. El motor pide poco (178 MB) y la base propia unos 216 MB, así que hay margen. Todo lo nuestro lleva tope."
+  },
+  {
+   "que": "La inclinación máxima de los marcos da distinto en el servidor",
+   "detalle": "29° en la PC y 19° en Linux: el cálculo no converge y lo informa como límite. Los 29° son los correctos. No afecta a los talles S y M; hay que arreglarlo antes de generar un show L. Tiene su issue."
+  }
+ ]
+}
