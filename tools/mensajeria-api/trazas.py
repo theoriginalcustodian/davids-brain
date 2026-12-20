@@ -121,7 +121,7 @@ def generar(sesion, usar_modelo=False, proyecto=None, refs_extra=None, final=Fal
         raise SystemExit("sin turnos para la sesion " + str(sesion))
     sesion = sesion_de(ts[0]) or sesion
     destino = ts[0]["destino"]
-    de = ts[0].get("de") or "coordinador (Grok, vía API local)"
+    de = ts[0].get("de") or "NO IDENTIFICADO (mensaje anterior a las claves)"
     proyecto = proyecto or ts[0].get("proyecto") or "general"
     inicio = ts[0].get("recibido") or ts[0].get("inicio")
     fin = max((t.get("fin") or "") for t in ts) or None
