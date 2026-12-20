@@ -18,7 +18,7 @@ Pilares:
 
 - `coordinacion`: `Coordinador` y bots de proyecto
 - `codigo`: Claude Ultra
-- `arquitectura`: Gemini
+- `arquitectura`: Gemini (nombre histórico del pilar; desde la decisión de David del 2026-12-20, Gemini es brazo de soporte que ejecuta tareas ya diseñadas)
 
 ## 1. Identidad, modelo/plan y entorno de ejecución
 

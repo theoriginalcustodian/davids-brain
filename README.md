@@ -15,8 +15,8 @@ Cada pilar tiene frontera clara. La cuota se gasta donde rinde al máximo.
 | Pilar | Nombre operativo | Rol |
 | --- | --- | --- |
 | Coordinación, estado y operaciones | `Coordinador` + bots `VXL`, `Copiloto emprendedor`, `Gestión Documed`, `Alquimistas del Éxito` | Project manager contextual y watchdog de ramas, tareas, commits, bloqueos, horario, conectores externos y rollup diario |
-| Ejecución y código | Claude Ultra | Implementación pesada, refactor multiarchivo, debugging profundo, tests y PRs técnicos |
-| Arquitectura, contexto masivo, multimodal y ecosistema | Gemini | RFCs, síntesis de repo completo, video/audio/PDF/capturas, estrategia de producto y contenido, flujos de Google |
+| Ejecución, código, diseño y arquitectura | Claude Ultra (Claude Code), coordinado por Claude Duet | Implementación pesada, refactor multiarchivo, debugging profundo, tests, PRs técnicos, diseño, arquitectura y RFCs, y diseño de los encargos para Gemini |
+| Soporte: tareas diseñadas, contexto muy largo y multimodal | Gemini | Brazo de soporte que ejecuta tareas puntuales ya diseñadas, con modelos chicos; excepciones: contexto muy largo y video/audio/PDF/capturas (decisión de David del 2026-12-20) |
 
 `Coordinador` es el nombre de la sesión central. David lo renombró desde Grok Bot. Los bots de proyecto siguen siendo sesiones Grok Bot dedicadas.
 
@@ -37,8 +37,8 @@ flowchart TB
   end
 
   subgraph others["Pilares 2 y 3"]
-    Claude["Claude Ultra: ejecución y código"]
-    Gemini["Gemini: arquitectura, contexto masivo y multimodal"]
+    Claude["Claude Ultra: ejecución, código, diseño y arquitectura"]
+    Gemini["Gemini: soporte, tareas diseñadas, contexto muy largo y multimodal"]
   end
 
   subgraph slots["Franjas de 6 horas"]
@@ -74,7 +74,7 @@ flowchart TB
   Gemini --> ALQ
 ```
 
-Durante cada franja, los tres pilares trabajan el mismo proyecto. El bot de proyecto abre y cierra la franja. Claude Ultra implementa código. Gemini cubre arquitectura, contexto masivo y análisis multimodal. `Coordinador` mantiene el horario, las prioridades cruzadas y el resumen diario.
+Durante cada franja, los tres pilares trabajan el mismo proyecto. El bot de proyecto abre y cierra la franja. Claude Ultra implementa código, y diseña y decide la arquitectura y los encargos para Gemini. Gemini ejecuta tareas puntuales ya diseñadas, y cubre como excepción el contexto muy largo y el análisis multimodal. `Coordinador` mantiene el horario, las prioridades cruzadas y el resumen diario.
 
 La matriz de ruteo está en [PROTOCOL.md](PROTOCOL.md).
 

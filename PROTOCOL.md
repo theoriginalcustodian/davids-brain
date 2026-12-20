@@ -31,10 +31,12 @@ Este pilar actúa como project manager contextual y watchdog de:
 
 Este pilar no quema su turno en implementación pesada multiarchivo. Esa carga pertenece a Claude Ultra. Tampoco absorbe dumps multimodales masivos. Esa carga pertenece a Gemini.
 
-### Pilar 2: Ejecución y código
+### Pilar 2: Ejecución, código, diseño y arquitectura
 
-Claude Ultra.
+Claude Ultra (Claude Code), coordinado por Claude Duet.
 
+- Diseño y decisiones de arquitectura, RFCs (decisión de David del 2026-12-20)
+- Diseño de los encargos para Gemini: tareas puntuales ya especificadas (ver `agents/gemini-encargos.md`)
 - Implementación pesada
 - Refactor multiarchivo
 - Debugging profundo
@@ -43,17 +45,18 @@ Claude Ultra.
 
 Claude Ultra queda protegido de chatter de PM y de ingestas enormes de documentación que no es código. Su cuota va a entregar código sólido.
 
-### Pilar 3: Arquitectura, contexto masivo, análisis multimodal y ecosistema
+### Pilar 3: Soporte de ejecución de tareas diseñadas, contexto muy largo y análisis multimodal
 
 Gemini.
 
-- Arquitectura de alto nivel y RFCs
-- Síntesis de repo completo o contexto masivo
-- Análisis multimodal: video, audio, PDFs, capturas, diagramas
-- Estrategia de producto y contenido
-- Flujos del ecosistema Google
+Decisión de David del 2026-12-20 (12:11 ART): Gemini es un brazo de soporte que ejecuta tareas puntuales ya diseñadas o determinadas en el repo, con modelos chicos (por defecto `gemini-helium-low`). El trabajo complicado y el diseño, incluida la arquitectura, los RFCs, la estrategia de producto y el contenido, los hace Claude Code. Cómo encargarle trabajos: [agents/gemini-encargos.md](agents/gemini-encargos.md).
 
-Gemini cubre lo que a los otros dos les sale caro o les consume demasiada cuota.
+- Tareas puntuales ya diseñadas: extracción, clasificación, resúmenes, guías o tablas con formato fijo
+- Excepción: leer contexto muy largo, incluida la síntesis de repos o documentos extensos cuando ya está definido qué extraer
+- Excepción: análisis multimodal (video, audio, PDFs, capturas, diagramas)
+- Flujos del ecosistema Google, a través de archivos que deja en disco el bot de proyecto
+
+Gemini cubre lo que a los otros dos les sale caro o les consume demasiada cuota, ejecutando encargos ya diseñados.
 
 ### David Huck
 
@@ -93,7 +96,7 @@ El bot de proyecto:
 - Escribe la sección de su franja en `logs/YYYY-MM-DD.md`.
 - Escribe el informe de cierre de su franja y abre su PR (sección 10).
 - Escala bloqueos humanos a David, con copia a `Coordinador`.
-- Deriva implementación pesada a Claude Ultra y análisis masivo o multimodal a Gemini.
+- Deriva implementación pesada, diseño y arquitectura a Claude Ultra y tareas puntuales ya diseñadas, contexto muy largo o multimodal a Gemini.
 
 ### Claude Ultra y Gemini
 
@@ -102,7 +105,7 @@ El bot de proyecto:
 - Dejan cada avance o handoff en un archivo de mensaje propio. Los pedidos y preguntas puntuales entre Grok y Claude van por issue (sección 11).
 - Claude Ultra abre PRs técnicos en el repositorio del proyecto. Claude Ultra es Claude Code, y lo coordina Claude Duet (`agents/claude-duet.md`), único canal hacia sus sesiones en la nube o locales. Los bots de proyecto no le escriben directo a una sesión de Claude Code: publican un `type: brief` para `claude` en `projects/<proyecto>/messages/`, Claude Duet coordina la sesión, y Claude Code entrega un PR draft con la prueba declarada y un `type: handoff`.
 - Gemini corre en la computadora en la nube compartida vía Antigravity CLI (`agy`). `Coordinador` y los bots de proyecto lo invocan directo con `agy -p` y pueden dejarle en disco archivos de conectores externos, porque `agy` no tiene conectores propios (ver `agents/gemini.md`).
-- Gemini entrega síntesis, RFCs, análisis multimodal o estrategia en mensajes o PRs de documentación, según el brief.
+- Gemini entrega el resultado de encargos puntuales ya diseñados, incluida la lectura de contexto muy largo o el análisis multimodal, en mensajes o PRs de documentación, con el formato que fija el encargo (decisión de David del 2026-12-20).
 - Ni Claude Code, ni Claude Duet, ni Gemini mergean PRs, salvo la excepción de VXL de la sección 4.4.
 - Completan su perfil de capacidades en la primera corrida, usando `agents/CAPABILITIES_TEMPLATE.md`.
 - Si reciben una tarea fuera de su pilar, la devuelven al bot de proyecto con `type: question` y el dueño correcto.
@@ -114,13 +117,13 @@ Usá esta tabla para asignar. El owner principal ejecuta. El apoyo entra solo si
 
 | Tipo de tarea | Owner principal | Apoyo opcional | Quién NO debe tocarlo |
 | --- | --- | --- | --- |
-| Arquitectura / RFCs | Gemini | Claude Ultra, solo para validar impacto técnico de implementación | `Coordinador` y bots de proyecto: registran la decisión, no diseñan el RFC |
-| Análisis de repo completo o docs masivos | Gemini | Bot de proyecto, para aportar `STATE.md`, PRs e issues puntuales | Claude Ultra: no gasta cuota en dumps masivos de contexto |
+| Arquitectura / RFCs / diseño de encargos | Claude Ultra (Claude Code), coordinado por Claude Duet | Gemini, solo para sintetizar contexto muy largo o material multimodal ya definido como insumo | `Coordinador` y bots de proyecto: registran la decisión, no diseñan el RFC |
+| Análisis de repo completo o docs masivos | Gemini, con un encargo que ya define qué extraer | Bot de proyecto, para aportar `STATE.md`, PRs e issues puntuales | Claude Ultra: no gasta cuota en dumps masivos de contexto |
 | Multimodalidad (video, audio, PDF, capturas, diagramas) | Gemini | `Coordinador` o bot de proyecto, para ubicar el archivo en Drive u otro conector | Claude Ultra |
 | Implementación / refactor multiarchivo / debugging profundo | Claude Ultra | Gemini, si hace falta contexto de arquitectura ya sintetizado | `Coordinador` y bots de proyecto: no implementan carga pesada de código |
 | Gestión de estado / PM / seguimiento de ramas y PRs / bloqueos | Bot de proyecto, con `Coordinador` en prioridades cruzadas | Claude Ultra o Gemini, solo con un update corto de su propia entrega | Claude Ultra y Gemini no actualizan `STATE.md` ni `TASKS.md` |
 | Investigación web y conectores externos | `Coordinador` o bot de proyecto | Gemini, si el resultado pide síntesis masiva o lectura multimodal | Claude Ultra |
-| Contenido / cursos / ebooks | Gemini | Bot de proyecto, para estado, Drive y calendario | Claude Ultra, salvo que el brief pida código del producto de contenido |
+| Contenido / cursos / ebooks | Claude Ultra (Claude Code), coordinado por Claude Duet, que diseña y decide (decisión de David del 2026-12-20) | Gemini, para ejecutar borradores o extracciones ya especificados en un encargo; bot de proyecto, para estado, Drive y calendario | Gemini: no diseña el contenido, lo ejecuta según el encargo |
 
 Reglas de ruteo:
 
@@ -129,6 +132,8 @@ Reglas de ruteo:
 3. Si dos pilares pueden hacerla, gana el de la matriz.
 4. Si el owner está bloqueado, el bot de proyecto reasigna y deja constancia. No abre un segundo frente sobre el mismo archivo.
 5. Hasta que Claude Ultra y Gemini publiquen perfil `COMPLETO`, solo hacen onboarding. El bot de proyecto no les asigna trabajo de producto.
+
+> **Nota (decisión de David del 2026-12-20, 12:11 ART):** Gemini es un brazo de soporte que ejecuta tareas puntuales ya diseñadas o determinadas en el repo, con modelos chicos. Claude Code hace el trabajo complicado y el diseño. Excepciones: leer contexto muy largo y material multimodal. Cómo encargarle trabajos: [agents/gemini-encargos.md](agents/gemini-encargos.md). Principio del mismo día (12:03 ART): diseñar con un modelo inteligente y ejecutar con uno barato; una tarea más detallada permite modelos más chicos. Esta matriz y las secciones 1 y 2 ya están alineadas con esta decisión (pedido de David del 2026-12-20, 12:18 ART).
 
 ## 4. Reglas de Git sin colisiones
 
