@@ -667,3 +667,48 @@ Quién consolida (decisión de David del 2026-12-20): `Coordinador`, junto con e
 3. Abre el PR y lo mergea según §4.4 (documentación no crítica en `davids-brain`), con la evidencia: cada línea aplicada cita su propuesta y su fuente de David.
 4. Las propuestas en `espera a David` van como una pregunta numerada en el rollup, con la propuesta y su fuente.
 5. Claude y Gemini no consolidan: proponen en el buzón.
+
+## 14. Trabajo en paralelo dentro de Claude Code
+
+Decisión de David del 2026-12-20, 12:30 ART: la forma de paralelizar que se usó en el sprint de VXL (nota `projects/vxl/checkpoint-2026-12-19/memoria/project_paralelizacion_sprint.md`, aprobada el 2026-12-19) es regla para todos los proyectos. Vale para el pilar de código (Claude Ultra, §1) cuando una tarea se reparte entre varias sesiones o subagentes de Claude Code. Un subagente es una sesión hija lanzada desde la sesión coordinadora: con la herramienta de agentes de Claude Code o como sesión sin pantalla (`claude -p`).
+
+### 14.1 Roles
+
+1. **Coordinadora:** una sola sesión con el modelo más capaz disponible (hoy Opus). Diseña, escribe los contratos, reparte, controla y lleva el estado compartido de la tarea. No implementa la carga pesada.
+2. **Implementadoras:** hasta 3 sesiones o subagentes con un modelo intermedio (hoy Sonnet) trabajando al mismo tiempo. Más de 3 a la vez solo con una decisión de David citada.
+3. **Barridos:** búsquedas, inventarios y lecturas amplias que solo devuelven una lista o un dato van a un modelo chico (hoy Haiku), sin contexto del proyecto.
+4. **Auditor:** una sesión sin contexto previo, que no escribió el cambio, revisa cada PR de código antes del merge. Su alcance sigue §12 y el control por riesgo del proyecto. Una re-auditoría mira solo lo que cambió.
+
+Es el principio del 2026-12-20 de §3 aplicado a Claude Code: diseñar con un modelo inteligente y ejecutar con uno barato.
+
+### 14.2 Reglas de reparto
+
+1. **Contratos primero y en serie.** La coordinadora escribe y deja en el repo, antes de lanzar a nadie, el contrato de cada pieza: archivos que toca, interfaces, criterio de aceptación y verificador (§12.2). Las implementadoras arrancan cuando el contrato ya está en una rama o en `main`.
+2. **Un worktree, una rama y archivos propios por implementadora.** Rama `agent/claude/<proyecto>-<slug>` (§4.4). Dos implementadoras nunca tocan el mismo archivo (§4.1). Si una necesita un archivo ajeno, se lo pide a la coordinadora y no lo edita.
+3. **Un solo dueño del estado compartido:** la coordinadora. Solo ella integra ramas, corre migraciones, toca el servidor de pruebas, escribe la memoria del proyecto y numera los ADR. Los merges a `main` siguen §4.4: esta sección no da permiso de merge a nadie.
+4. **Brief autosuficiente.** Cada encargo a una implementadora cumple §7.1: contrato, archivos permitidos, verificador a correr, qué entrega y qué no hace.
+5. **Entrega con evidencia.** Cada implementadora entrega su rama con la lista de §12.5. La coordinadora vuelve a correr el verificador antes de dar algo por hecho: un «listo» de otra sesión no es evidencia.
+6. **Las reglas de freno (§6) siguen valiendo para cada sesión hija.** Una implementadora que encuentra una acción de freno la deja escrita y frena esa pieza.
+
+### 14.3 Abaratar arranques
+
+1. Para lanzar varias implementadoras con el mismo plan, la coordinadora puede crear una sesión base que lee el plan una vez y lanzar cada implementadora como fork de esa base (`claude --resume <id> --fork-session`).
+2. El fork desde otro worktree funciona y se prefiere, por seguridad, aunque cuesta más que en la misma carpeta.
+3. El arranque liviano (`--strict-mcp-config --setting-sources project --tools ...`) no carga hooks ni la configuración de usuario. Se usa solo para barridos y lecturas, nunca para una sesión que commitea, porque se saltea los controles de los hooks.
+4. Medición del 2026-12-19 en `vxl-lighting`, una corrida por caso, Sonnet salvo aclaración, costo equivalente de API. Es una referencia, **no una garantía**: cambia con el repo, el modelo y el precio.
+
+   | Caso | Tokens | Costo |
+   | --- | --- | --- |
+   | Arranque normal | ~66 mil | US$ 0,15 |
+   | Arranque liviano | ~19 mil | US$ 0,056 |
+   | Haiku, normal / liviano | — | US$ 0,008 / US$ 0,003 |
+   | Sesión base que lee el plan | — | US$ 0,098 |
+   | Fork de la base, misma carpeta | — | ~US$ 0,005 |
+   | Fork de la base, otro worktree | ~15 mil más que en la misma carpeta | `NO VERIFICADO` |
+
+5. El `total_cost_usd` de un fork viene acumulado con el de la base. Para medir el costo de una implementadora, se resta el de la base.
+6. Un gasto de API por encima del tope del proyecto espera a David (en VXL, más de US$ 20, según `projects/vxl/checkpoint-2026-12-19/README.md` §7.6).
+
+### 14.4 Informe
+
+La coordinadora anota en su handoff (§10.4) cuántas sesiones o subagentes lanzó, con qué modelo, cuánto gastaron y qué no salió, para la sección de eficiencia del informe de cierre (§10.6).
