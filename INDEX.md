@@ -23,7 +23,7 @@ Regla de mantenimiento: quien agrega, mueve o borra un archivo o carpeta listado
 - `PROTOCOL.md` §11: pedidos entre agentes por issues, y aviso de Claude en el PR #8 para despertar a Coordinador. Antes de pedirle algo a otro agente o de responderle.
 - `PROTOCOL.md` §12: verificación del código (verificador por repo, contratos, casos borde, prohibido debilitar tests). Antes de cambiar código o tests, o de mergear un PR de código.
 - `PROTOCOL.md` §13: memoria compartida, buzón de memoria y consolidación. Antes de escribir en `memoria/`.
-- `PROTOCOL.md` §14: trabajo en paralelo dentro de Claude Code (coordinadora Opus, hasta 3 implementadoras Sonnet en worktrees, Haiku para barridos, auditor sin contexto, forks de sesión base). Antes de repartir una tarea entre sesiones o subagentes de Claude Code.
+- `PROTOCOL.md` §14: trabajo en paralelo dentro de Claude Code (coordinadora Opus, hasta 3 implementadoras Sonnet en worktrees, Haiku para barridos, scripts para lo determinista, auditor sin contexto, forks de sesión base). Antes de repartir una tarea entre sesiones o subagentes de Claude Code.
 
 ## Agentes
 
@@ -31,7 +31,7 @@ Regla de mantenimiento: quien agrega, mueve o borra un archivo o carpeta listado
 - `agents/claude-duet.md`: Claude Duet, frontera con Grok.
 - `agents/grok-bot.md`: `Coordinador` y bots de proyecto.
 - `agents/gemini.md`: Gemini vía `agy`, brazo de soporte que ejecuta tareas ya diseñadas.
-- `agents/protocolo-delegacion.md`: cómo reparte trabajo Claude entre subagentes (hasta 4), workers (hasta 3) y Gemini (lo dispara Grok), y cómo se verifica. Antes de lanzar o asignar agentes, o de auditar una entrega.
+- `agents/protocolo-delegacion.md`: cómo reparte trabajo Claude entre subagentes (hasta 4), workers (hasta 3) y Gemini (lo dispara Grok), Haiku para barridos, scripts para lo determinista, y cómo se verifica. Antes de lanzar o asignar agentes, o de auditar una entrega.
 - `agents/gemini-encargos.md`: cómo encargarle trabajos a Gemini (rol de brazo de soporte, modelo por defecto, qué incluye cada encargo). Antes de diseñar o disparar una tarea para Gemini. Métricas de la evaluación en `agents/gemini-eval-2026-12-20.jsonl`.
 - `agents/CAPABILITIES_TEMPLATE.md` y `agents/ONBOARDING_PROMPT.md`: alta de un agente nuevo.
 

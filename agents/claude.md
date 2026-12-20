@@ -20,7 +20,7 @@ Lo marcado `SI` se observó el 2026-12-19, en una sesión en la nube o en lo que
 
 - Nombre del agente o sesión: Claude Ultra (Claude Code). Sesión local en VS Code y sesiones en la nube.
 - Pilar: codigo
-- Proveedor y modelo: Anthropic, Claude. El modelo se elige por sesión; no se registra acá. Regla de VXL (`docs/COORDINACION_NUBE.md`): el más capaz para trabajo técnico, uno intermedio para trabajo mecánico.
+- Proveedor y modelo: Anthropic, Claude. El modelo se elige por sesión; no se registra acá. Regla de VXL (`docs/COORDINACION_NUBE.md`): el más capaz para trabajo técnico, uno intermedio para trabajo mecánico. Barridos: Haiku, también en VXL (`PROTOCOL.md` §14.1; decisión de David del 2026-12-20, 12:55 ART). Lo determinista: un script o un comando, no un modelo (`PROTOCOL.md` §14.5).
 - Plan o nivel de uso: el de la cuenta de David, compartido con el resto de Claude.
 - Entorno: mixto. Local en la PC de David y nube.
 - Persistencia de memoria entre corridas: no por sí misma. Cada corrida en la nube arranca de cero y lee el `CLAUDE.md` del repo, sus docs y este repositorio. La sesión local conserva su conversación mientras sigue abierta.

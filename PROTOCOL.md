@@ -672,14 +672,17 @@ Quién consolida (decisión de David del 2026-12-20): `Coordinador`, junto con e
 
 Decisión de David del 2026-12-20, 12:30 ART: la forma de paralelizar que se usó en el sprint de VXL (nota `projects/vxl/checkpoint-2026-12-19/memoria/project_paralelizacion_sprint.md`, aprobada el 2026-12-19) es regla para todos los proyectos. Vale para el pilar de código (Claude Ultra, §1) cuando una tarea se reparte entre varias sesiones o subagentes de Claude Code. Un subagente es una sesión hija lanzada desde la sesión coordinadora: con la herramienta de agentes de Claude Code o como sesión sin pantalla (`claude -p`).
 
+Decisión de David del 2026-12-20, 12:55 ART: los barridos sí van por Haiku, también en VXL. Todo lo determinista se delega a scripts. El modelo interviene solo donde hace falta criterio.
+
 ### 14.1 Roles
 
 1. **Coordinadora:** una sola sesión con el modelo más capaz disponible (hoy Opus). Diseña, escribe los contratos, reparte, controla y lleva el estado compartido de la tarea. No implementa la carga pesada.
 2. **Implementadoras:** hasta 3 sesiones o subagentes con un modelo intermedio (hoy Sonnet) trabajando al mismo tiempo. Más de 3 a la vez solo con una decisión de David citada.
-3. **Barridos:** búsquedas, inventarios y lecturas amplias que solo devuelven una lista o un dato van a un modelo chico (hoy Haiku), sin contexto del proyecto.
+3. **Barridos:** búsquedas, inventarios y lecturas amplias que solo devuelven una lista o un dato, y que no se resuelven con un comando o script (§14.5), van a un modelo chico (hoy Haiku), sin contexto del proyecto. Vale en todos los proyectos, también en VXL.
 4. **Auditor:** una sesión sin contexto previo, que no escribió el cambio, revisa cada PR de código antes del merge. Su alcance sigue §12 y el control por riesgo del proyecto. Una re-auditoría mira solo lo que cambió.
+5. **Scripts:** una tarea determinista la hace un script o un comando, no un modelo (§14.5).
 
-Es el principio del 2026-12-20 de §3 aplicado a Claude Code: diseñar con un modelo inteligente y ejecutar con uno barato.
+Es el principio del 2026-12-20 de §3 aplicado a Claude Code: diseñar con un modelo inteligente y ejecutar con uno barato. Lo determinista ni siquiera gasta un modelo chico.
 
 ### 14.2 Reglas de reparto
 
@@ -712,3 +715,13 @@ Es el principio del 2026-12-20 de §3 aplicado a Claude Code: diseñar con un mo
 ### 14.4 Informe
 
 La coordinadora anota en su handoff (§10.4) cuántas sesiones o subagentes lanzó, con qué modelo, cuánto gastaron y qué no salió, para la sección de eficiencia del informe de cierre (§10.6).
+
+### 14.5 Scripts para lo determinista
+
+Decisión de David del 2026-12-20, 12:55 ART. Una tarea es determinista cuando, con la misma entrada, da siempre la misma salida y se puede resolver con un comando o un script. Ejemplos: verificaciones, conteos, inventarios mecánicos, regenerar derivados, conversiones y comparaciones.
+
+1. Esa tarea la hace un script o un comando. No se lanza un modelo (ni Haiku, ni Sonnet, ni Opus) para producir esa salida.
+2. El modelo interviene solo donde hace falta criterio: interpretar, diseñar, decidir o redactar a partir de lo que el script devolvió.
+3. Si ya existe el script o el comando del repo, se usa ese. Si no existe y la tarea se va a repetir, se escribe el script y queda en el repo. Un inventario o un conteo que un comando ya resuelve no es un barrido de Haiku.
+4. La evidencia de una tarea determinista es el comando y su salida (§12), no el relato de un modelo.
+5. Antecedentes que ya estaban en el repo, sin mediciones nuevas: la nota `projects/vxl/checkpoint-2026-12-19/memoria/project_paralelizacion_sprint.md` registra que David pidió el 2026-12-19 planificar el paralelismo con scripts en segundo plano; la regla 7 de `projects/vxl/checkpoint-2026-12-19/README.md` dice que los pesos y límites salen de la librería y de los scripts, nunca de la IA; §12 ya trata tests, builds y verificadores como comandos.

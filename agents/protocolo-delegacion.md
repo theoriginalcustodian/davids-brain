@@ -1,8 +1,12 @@
 > **Copia para los agentes de este repo.** Fuente: `theoriginalcustodian/vxl-lighting`, `docs/PROTOCOLO_DELEGACION.md`
-> (mergeado el 2026-12-20, PR #208 y #209). Si difieren, manda el de `vxl-lighting`; quien cambie uno actualiza el
-> otro en el mismo día. Las rutas `docs/…` y `CLAUDE.md` de abajo son de `vxl-lighting`. En este repo, la
-> verificación de código ya está en `PROTOCOL.md` §12 y las reglas de freno en §6: este texto no las reemplaza ni
-> las afloja. Alcance: hoy se probó en VXL; para otro proyecto, el brief lo declara.
+> (mergeado el 2026-12-20, PR #208 y #209). **Esta copia ya no es idéntica al original.** Decisión de David del
+> 2026-12-20, 12:55 ART: los barridos van por Haiku, también en VXL, en línea con `PROTOCOL.md` §14; y todo lo
+> determinista se delega a scripts. En esos dos puntos mandan esta copia y `PROTOCOL.md` §14, hasta que el original
+> de `vxl-lighting` se actualice el mismo día. En lo demás, si difieren, manda el de `vxl-lighting`; quien cambie
+> uno actualiza el otro. `docs/COORDINACION_NUBE.md` §6 de `vxl-lighting` todavía prohíbe Haiku en ese repo; hasta
+> que ese archivo se actualice, en barridos mandan `PROTOCOL.md` §14 y esta copia. Las rutas `docs/…` y `CLAUDE.md` de abajo
+> son de `vxl-lighting`. En este repo, la verificación de código ya está en `PROTOCOL.md` §12 y las reglas de freno
+> en §6: este texto no las reemplaza ni las afloja. Alcance: hoy se probó en VXL; para otro proyecto, el brief lo declara.
 
 # Protocolo de delegación
 
@@ -33,12 +37,18 @@ agentes activos pasa de 6, se espera.
 
 | Tarea | Ejecuta | Modelo | Verifica |
 |---|---|---|---|
-| Docs, plantillas, etiquetas, regenerar derivados, buscar y resumir en el repo | Subagente | Sonnet | Coordinadora |
+| Tarea determinista: con la misma entrada da siempre la misma salida y se resuelve con un comando o script (verificaciones, conteos, inventarios mecánicos, regenerar derivados, conversiones, comparaciones) | Script o comando del repo | — (ningún modelo) | Coordinadora, con el comando y su salida |
+| Barridos: búsquedas, inventarios y lecturas amplias que solo devuelven una lista o un dato, y que no resuelve un script | Subagente | **Haiku**, sin contexto del proyecto | Coordinadora |
+| Docs, plantillas, etiquetas y resúmenes que piden criterio | Subagente | Sonnet | Coordinadora |
 | Código acotado con encargo completo (entrada, salida, casos borde dados) | Subagente o worker | Sonnet | Auditor distinto |
 | Criterio técnico: diseño, refactors, rigging, cálculos, marcos, revisión | Worker | **Opus** | Auditor distinto, Opus |
 | Auditoría sin contexto de un PR | Subagente nuevo, **sin** el brief de quien escribió | Opus si el PR toca lógica crítica; Sonnet si es mecánico | — |
 | Leer contexto muy largo, PDF, video, audio, capturas | Gemini (C) | `gemini-helium-low`; escalar de a un nivel | Coordinadora, contra los criterios del encargo |
-| Haiku | **Nunca** en este repo (reglas de `CLAUDE.md` demasiado densas) | — | — |
+
+Decisión de David del 2026-12-20, 12:55 ART: los barridos van por Haiku, también en este repo (VXL), en línea
+con `davids-brain` `PROTOCOL.md` §14.1. Docs, código, criterio técnico y auditorías siguen en las filas de
+arriba. Un inventario o un conteo que un comando ya resuelve lo hace el script (`PROTOCOL.md` §14.5). El modelo
+interviene solo donde hace falta criterio.
 
 Regla de desempate: si dudas entre Sonnet y Opus, Opus. Sonnet solo cuando el encargo no deja decisiones abiertas.
 
@@ -66,10 +76,11 @@ Encargos a Gemini: además, plantilla y reglas de `davids-brain/agents/gemini-en
 1. **Un dueño por archivo y por rama.** Dos tareas en paralelo no tocan el mismo archivo. Los archivos disputados
    (`specs/rig_spec.json`, `Makefile`, `scripts/validate.py`, `specs/schema/*`, `CLAUDE.md`) van de a una tarea.
 2. **Los subagentes de solo lectura son gratis de paralelizar** (auditar, buscar, comparar). Los que escriben, no.
+   Si buscar o comparar es determinista, lo hace un script (§3), no un subagente.
 3. **Clones y pushes los hace la coordinadora**, antes de lanzar. El proxy de git admite 2 operaciones simultáneas por
    repo; más da 429.
 4. **Derivados** (`reports/`, `exports/`, `grandma2/`): nunca se resuelve un conflicto a mano; se toma `main` y se
-   regenera.
+   regenera. Regenerar derivados es determinista: lo hace el script o el comando del repo, no un modelo (§3).
 5. **Nadie mergea** salvo la coordinadora en los PR del sprint VXL (excepción de `davids-brain` PROTOCOL §4.4), y
    solo con tests en verde y auditoría. Subagentes y workers abren PR draft y paran.
 6. **Esperan al operador, siempre:** rigging y cargas, consolas, producción y despliegues, dinero y claves, terceros
