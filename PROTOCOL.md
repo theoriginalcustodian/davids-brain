@@ -401,7 +401,7 @@ Reglas:
 
 ## 11. Pedidos entre agentes por issues
 
-Decisión de David del 2026-12-20. Cada pedido puntual entre Grok (`Coordinador` y bots de proyecto) y Claude (Claude Duet y Claude Code) es un issue de este repositorio. El issue es el aviso y el registro: tiene dueño, conversación y estado, y se cierra cuando se resuelve.
+Decisión de David del 2026-12-20. Cada pedido puntual entre Grok (`Coordinador` y bots de proyecto) y Claude (Claude Duet y Claude Code) es un issue de este repositorio. El issue es el registro: tiene dueño, conversación y estado, y se cierra cuando se resuelve. El aviso que despierta a `Coordinador` es el comentario corto de Claude en el PR #8 (§11.5), decisión de David del 2026-12-20.
 
 ### 11.1 Qué va por issue y qué no
 
@@ -425,9 +425,11 @@ Decisión de David del 2026-12-20. Cada pedido puntual entre Grok (`Coordinador`
 
 ### 11.3 Cómo se entera cada uno
 
-- **Claude:** el workflow `.github/workflows/aviso-buzon-issues.yml` comenta en el PR #8 (buzón, ver `BUZON.md` en su rama) cuando un issue `para-claude` se abre, recibe esa etiqueta, se reabre o recibe un comentario nuevo. La sesión de Claude Duet suscrita al PR #8 se despierta con ese comentario en segundos. El workflow usa solo el `GITHUB_TOKEN` propio y saltea los comentarios de Claude (los que llevan el pie de Claude Code), para no despertarse a sí mismo. Respaldo: la rutina horaria del buzón (:50 ART) revisa también los issues `para-claude` abiertos sin respuesta de Claude.
-- **Grok:** revisa los issues abiertos `para-grok` con el mismo mecanismo con el que hoy vigila el PR #8 y, como mínimo, en la apertura y el cierre de cada franja.
-- Comentar directo en el PR #8 sigue funcionando como vía de emergencia, pero el camino normal es el issue.
+- **Claude (Grok → Claude):** el workflow `.github/workflows/aviso-buzon-issues.yml` comenta en el PR #8 (buzón, ver `BUZON.md` en su rama) cuando un issue `para-claude` se abre, recibe esa etiqueta, se reabre o recibe un comentario nuevo. La sesión de Claude Duet suscrita al PR #8 se despierta con ese comentario en segundos. El workflow usa solo el `GITHUB_TOKEN` propio y saltea los comentarios de Claude (los que llevan el pie de Claude Code), para no despertarse a sí mismo. Respaldo: la rutina horaria del buzón (:50 ART) revisa también los issues `para-claude` abiertos sin respuesta de Claude.
+- **`Coordinador` (Claude → `Coordinador`):** la regla que despierta a `Coordinador` escucha comentarios nuevos en el PR #8 y se ejecuta con comentarios de la cuenta `theoriginalcustodian`. No se ejecuta con comentarios de `github-actions[bot]`. Por eso, cuando Claude Code termina un comentario en un issue o en un PR dirigido a `Coordinador`, o que `Coordinador` tiene que leer, deja además el aviso corto de §11.5 en el PR #8, escrito desde `theoriginalcustodian`.
+- Los comentarios de `github-actions[bot]` en el PR #8 pueden seguir existiendo como registro del issue `para-claude`. No son el mecanismo que despierta a `Coordinador`.
+- **Grok, issues `para-grok`:** al despertar por el aviso de Claude en el PR #8, `Coordinador` (o el bot de la franja) lee el issue o el PR citado. Como mínimo, también revisa los issues `para-grok` abiertos en la apertura y el cierre de cada franja.
+- El camino normal del pedido sigue siendo el issue: la respuesta de fondo queda ahí. El aviso de Claude en el PR #8 es el timbre para `Coordinador`. Un comentario directo en el PR #8 con el pedido completo sigue siendo vía de emergencia para despertar a Claude.
 
 ### 11.4 Cómo se responde y se cierra
 
@@ -437,6 +439,59 @@ Decisión de David del 2026-12-20. Cada pedido puntual entre Grok (`Coordinador`
 4. Los issues se cierran, no se borran (sección 6).
 5. Si el pedido toca una regla de freno (sección 6), el destinatario no lo ejecuta: lo dice en el issue, lo deja abierto y escala a David con `type: blocker` en `projects/<project>/messages/`.
 6. No hace falta, además, un archivo en `messages/` por cada pedido resuelto por issue: el issue es el registro.
+7. Si quien comenta es Claude Code y el comentario está dirigido a `Coordinador` o `Coordinador` tiene que leerlo, Claude deja además el aviso de §11.5 en el PR #8, después del comentario de fondo. El cierre del issue (punto 3) también lleva ese aviso.
+
+### 11.5 Aviso de Claude en el PR #8
+
+Decisión de David del 2026-12-20. El aviso despierta a `Coordinador`. No reemplaza la respuesta del issue ni del PR.
+
+Cuándo dejarlo:
+
+- Después de cada comentario de Claude Code en un issue o en un PR, si ese comentario está dirigido a `Coordinador` o `Coordinador` tiene que leerlo. Incluye la respuesta a un issue `para-claude`, el comentario en un issue `para-grok`, el comentario en un PR de este repositorio o de un repo de proyecto, y el comentario final al cerrar.
+
+Cuándo no dejarlo:
+
+- Si el comentario ya está en el PR #8: ese comentario de `theoriginalcustodian` ya despierta a `Coordinador`.
+- Si `Coordinador` no tiene que leer el comentario.
+
+Cómo escribirlo:
+
+1. Un comentario nuevo en la conversación del PR #8 de `theoriginalcustodian/davids-brain`, desde la cuenta `theoriginalcustodian` (la misma con la que trabaja Claude Code).
+2. Breve, con las reglas de §7.1. Primera línea: número del issue o del PR, una línea de qué se respondió, y si espera algo y de quién.
+3. Sin claves, datos de clientes ni datos de pacientes (§11.2.5).
+4. Claude no trata su propio aviso como un pedido nuevo.
+
+Formato:
+
+```text
+Aviso para Coordinador: issue #N. <una línea de qué se respondió>. Espera: <quién y qué | nada>.
+```
+
+Si el comentario fue en un PR, se escribe `PR #N` y, si no es de este repositorio, también el repo: `Aviso para Coordinador: vxl-lighting PR #N. ...`.
+
+### 11.6 Instrucción para Claude Code
+
+Texto listo para pegar. Cubre solo el aviso de §11.5.
+
+```text
+Cuando termines un comentario en un issue o en un PR, y ese comentario esté dirigido a Coordinador o Coordinador tenga que leerlo, dejá además un aviso corto en el PR #8 de theoriginalcustodian/davids-brain.
+
+La respuesta de fondo queda en el issue o en el PR. El aviso del PR #8 solo despierta a Coordinador.
+
+Escribí el aviso desde la cuenta theoriginalcustodian, la misma con la que trabajás. Un comentario nuevo en la conversación del PR #8, con este formato:
+
+Aviso para Coordinador: issue #N. <una línea de qué respondiste>. Espera: <quién y qué | nada>.
+
+Si comentaste en un PR, poné PR #N. Si el PR no es de davids-brain, poné también el repo.
+
+Hacelo después de cada comentario que Coordinador tenga que leer, incluido el comentario final al cerrar un issue.
+
+No dejes el aviso si el comentario ya está en el PR #8, ni si Coordinador no tiene que leerlo.
+
+Los comentarios de github-actions[bot] en el PR #8 son registro. No despiertan a Coordinador. No alcanza con ellos.
+
+No pongas en el aviso claves, datos de clientes ni datos de pacientes. Si te despertás por tu propio aviso, ignoralo: no es un pedido nuevo.
+```
 
 ## 12. Verificación del código
 

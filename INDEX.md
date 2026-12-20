@@ -19,7 +19,7 @@ Regla de mantenimiento: quien agrega, mueve o borra un archivo o carpeta listado
 - `PROTOCOL.md` §6: reglas de freno (qué espera a David). Antes de cualquier acción externa, irreversible, de dinero o de seguridad.
 - `PROTOCOL.md` §7: formato de mensajes y reglas de redacción. Antes de escribir un mensaje, issue o handoff.
 - `PROTOCOL.md` §10 y `reports/TEMPLATE.md`: informe de cierre de franja. Al cerrar una franja.
-- `PROTOCOL.md` §11: pedidos entre agentes por issues. Antes de pedirle algo a otro agente.
+- `PROTOCOL.md` §11: pedidos entre agentes por issues, y aviso de Claude en el PR #8 para despertar a Coordinador. Antes de pedirle algo a otro agente o de responderle.
 - `PROTOCOL.md` §12: verificación del código (verificador por repo, contratos, casos borde, prohibido debilitar tests). Antes de cambiar código o tests, o de mergear un PR de código.
 - `PROTOCOL.md` §13: memoria compartida, buzón de memoria y consolidación. Antes de escribir en `memoria/`.
 
