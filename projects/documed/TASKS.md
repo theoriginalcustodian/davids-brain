@@ -1,5 +1,7 @@
 # Tareas: DocuMed
 
+> **Historial, sin actualizar desde el 2026-12-23.** El estado vivo está en theoriginalcustodian/documed-ops#2 ([dónde se coordina cada proyecto](../README.md)).
+
 Franja: 12:00 - 18:00 ART
 Bot: `Gestión Documed`
 

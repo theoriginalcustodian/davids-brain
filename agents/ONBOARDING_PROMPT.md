@@ -1,5 +1,7 @@
 # Prompt de onboarding
 
+> **Historial.** Estos textos son de la etapa de franjas y tres pilares, que terminó el 2026-12-23. No pegarlos. Un hilo nuevo arranca con las instrucciones de su proyecto de Claude y el contrato de `METODO-NUBE.md`.
+
 David puede copiar el bloque que corresponda y pegarlo en Claude Ultra o en Gemini.
 
 La sesión central de coordinación se llama `Coordinador`. Los 3 pilares y la matriz de ruteo están en `PROTOCOL.md`.

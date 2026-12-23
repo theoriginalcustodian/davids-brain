@@ -20,6 +20,23 @@ Acá vive el original de cómo trabaja Claude en los cuatro proyectos. Cada repo
 
 Lo propio de cada proyecto (roles, carpetas, modelos, pruebas, qué va en la PC, excepciones) **no está acá**: está en el `PROYECTO.md` de su repo, con las mismas 13 secciones en los cuatro.
 
+## Qué hereda cada repo de `PROTOCOL.md`
+
+| Regla de `PROTOCOL.md` | Dónde está en los cuatro repos |
+| --- | --- |
+| §4.4 quién mergea | `METODO-NUBE.md` §«Merge» |
+| §6 qué espera a David | `METODO-NUBE.md` §«Merge» y `PROYECTO.md` §10 |
+| §7.1 cómo se escribe | `BUZON.md` §«Cómo se escribe» |
+| §10 cierre de sprint, handoff y mejora continua | `METODO-NUBE.md` §«Cierre de sprint» y las plantillas `handoff-sprint` e `informe-sprint` |
+| §11 pedidos entre proyectos y sesiones de la PC | `METODO-NUBE.md` §«Relación con davids-brain» |
+| §12 verificación del código | `METODO-NUBE.md` §«Verificación del código» |
+| §13 memoria compartida | `METODO-NUBE.md` §«Relación con davids-brain» |
+| §14 trabajo en paralelo | `METODO-NUBE.md` §«Los tres niveles» y `PROYECTO.md` §4, que mandan si difieren |
+| §1, §2, §3, §8 y §9: roles generales, niveles, ruteo, perfiles y estado de todos | No se copian: son de la coordinación entre proyectos. Dentro de cada uno, los roles y modelos están en `PROYECTO.md` §3 y §4 |
+| §5 ciclo de trabajo | `METODO-NUBE.md`, del contrato al cierre |
+
+Quien cambia una de esas reglas en `PROTOCOL.md` actualiza el tronco en el mismo PR, y al revés.
+
 ## Cómo se detecta que una copia se desvió
 
 ```bash
@@ -46,3 +63,5 @@ Nunca se edita una copia directamente: el próximo cambio la pisaría.
 - 2026-12-23: las instrucciones y los protocolos quedan iguales y coherentes en los cuatro repos, y `davids-brain` coordina a todos.
 - 2026-12-23: cada hilo de Claude mergea lo suyo, con las pruebas en verde y la auditoría aprobada cuando el cambio la lleva. Producción, seguridad, dinero, clientes y rigging esperan su sí.
 - 2026-12-23: Copiloto y DocuMed despliegan sin preguntarle. Está en el §10 de su `PROYECTO.md`, con las condiciones. VXL y Alquimistas siguen esperando su sí.
+- 2026-12-23: los cuatro heredan los protocolos de `davids-brain`, y el informe de cierre es por sprint, con un handoff que cualquier agente pueda retomar sin conocer el repo. Reemplaza al informe por franja.
+- 2026-12-23, 10:45 ART: `davids-brain` queda en coherencia con los cuatro repos y solo con la capa general. Los merges los hace Claude, también en `davids-brain`. Grok queda fuera de estos desarrollos. Lo particular de cada repo se ve en cada repo.

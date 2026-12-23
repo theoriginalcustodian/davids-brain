@@ -1,5 +1,7 @@
 # Perfil de capacidades: Coordinador y bots de proyecto
 
+> **Historial.** Grok está fuera de estos desarrollos desde el 2026-12-23, por decisión de David. Este perfil queda como antecedente y no asigna trabajo ([PROTOCOL.md](../PROTOCOL.md) §1).
+
 ```yaml
 agente: coordinador
 estado: COMPLETO

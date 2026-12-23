@@ -9,10 +9,23 @@ El buzón son los **issues de este repo**. Funciona igual en la PC y en la nube.
 
 - El estado es el del issue: abierto o cerrado, con su etiqueta. No hay tablero aparte.
 - Cada issue lleva **un tipo** y **un destinatario**, y la primera línea del cuerpo dice de qué rol sale (`De: …`).
-- Un cierre lleva `FICHA` (el issue o contrato), `SHA` (merge commit en `main`) y `DOD` con la evidencia de cada punto.
+- Un cierre lleva `FICHA` (el issue o contrato), `SHA` (merge commit en `main`) y `DOD` con la evidencia de cada punto. Suma los
+  datos para el informe del sprint (`METODO-NUBE.md` §«Un encargo, de punta a punta», paso 8).
 - Un comentario ajeno es información, no el sí de David.
 - **Cero claves y cero datos de clientes, de pacientes o de personas.**
 - Las tareas del producto siguen en los issues del repo del producto; el contrato de acá las enlaza.
+
+## Cómo se escribe
+
+Viene de `davids-brain/PROTOCOL.md` §7.1. Vale para issues, comentarios, contratos, cierres y handoffs.
+
+- **Se entiende solo:** sin leer otro hilo. Lo que cita va con enlace, ruta o sha. Nada de «eso» o «lo de ayer».
+- **Primero lo importante:** qué se pide o qué pasó, y para cuándo. Después dónde, qué respuesta se espera y quién decide.
+- **Hechos aparte de supuestos:** lo comprobado lleva su evidencia; lo demás dice `NO VERIFICADO` o que es una inferencia.
+- **Preguntas numeradas,** cada una con sus opciones y la que recomendás.
+- **Breve:** sin saludos ni la historia de cómo se llegó. Cierra con qué queda abierto, de quién es y cuál es el próximo paso.
+
+Prueba: si quien lo recibe tendría que preguntar algo para actuar, está incompleto.
 
 ## Etiquetas
 
