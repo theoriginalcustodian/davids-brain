@@ -11,5 +11,5 @@ Desde el 2026-12-22 cada proyecto guarda su coordinación en GitHub, cerca de su
 
 - Los handoffs de franja siguen acá, en `messages/` ([PROTOCOL.md](../PROTOCOL.md) §4.2 y §5).
 - `copiloto-emprendedor` es público: nada de los repos privados se copia ahí.
-- **Quién mergea:** cada hilo de Claude, lo suyo, con las pruebas en verde y la auditoría aprobada cuando el cambio la lleva. Producción, seguridad, dinero, clientes y rigging esperan a David (decisión del 2026-12-23, `PROTOCOL.md` §4.4).
+- **Quién mergea:** cada hilo de Claude, lo suyo, con las pruebas en verde y la auditoría aprobada cuando el cambio la lleva. Producción, seguridad, dinero, clientes y rigging esperan a David (decisión del 2026-12-23, `PROTOCOL.md` §4.4). Copiloto y DocuMed despliegan sin preguntarle (`PROYECTO.md` §10 de cada uno).
 - Los cuatro repos de coordinación comparten un **tronco común idéntico**. La versión maestra y el control de copias están en [`metodo-nube/`](../metodo-nube/README.md); lo propio de cada proyecto, en su `PROYECTO.md`.

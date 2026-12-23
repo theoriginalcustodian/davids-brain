@@ -173,7 +173,7 @@ Reglas de ruteo:
    Después se abre un PR. Regla de merge (decisión de David del 2026-12-23, "deja la 1"; reemplaza la del 2026-12-19):
 
    - **En los repos de producto y de coordinación de los cuatro proyectos, cada hilo o sesión de Claude Code mergea lo suyo**, sin preguntar, con las pruebas en verde y la auditoría aprobada cuando el cambio la lleva. "Lo suyo" es el PR que abrió ese hilo. En un PR de código, la evidencia es la lista de §12.5.
-   - **Producción, seguridad, dinero, clientes y rigging esperan el sí de David**, igual que el resto de las reglas de freno (sección 6). Que un bot apruebe no es ese sí.
+   - **Producción, seguridad, dinero, clientes y rigging esperan el sí de David**, igual que el resto de las reglas de freno (sección 6). Que un bot apruebe no es ese sí. Excepción de David del mismo día: Copiloto y DocuMed despliegan sin preguntarle, con las condiciones del §10 de su `PROYECTO.md`.
    - **Los bots de Grok y Gemini no mergean PR de esos repos.** Siguen abriendo la franja, revisando y avisando. Un PR de un bot o de dependencias lo toma un hilo de Claude con su contrato, y lo mergea con esta misma regla.
    - **En `davids-brain` no cambia:** `Coordinador` mergea la documentación no crítica, con la evidencia declarada en el PR.
    - Sigue vigente, de la decisión del 2026-12-19 para VXL: en un sprint, la sesión coordinadora de Claude puede desplegar en el VPS de pruebas. Producción, no.
@@ -233,7 +233,7 @@ El bot de proyecto:
 
 Los agentes deben pausar y escalar a David antes de:
 
-- Hacer merge a producción o deploy, salvo el VPS de pruebas en un sprint de VXL (sección 4.4).
+- Hacer merge a producción o deploy, salvo el VPS de pruebas en un sprint de VXL y los deploys de Copiloto y DocuMed hechos por un hilo de Claude (sección 4.4). Los bots y las corridas programadas no despliegan.
 - Mergear un PR que toca cualquiera de estas reglas de freno: cambio de la arquitectura central del producto, credenciales o seguridad, datos sensibles, seguridad de consolas o de rigging en VXL, datos de pacientes o clínicos en DocuMed (Ley 25.326), o borrados irreversibles.
 
 Un PR no crítico con tests o evidencia declarada que pasan no es una acción de freno: lo mergea el hilo de Claude que lo abrió, o `Coordinador` en `davids-brain`, según la sección 4.4.

@@ -117,7 +117,7 @@ Pausa y escala a David antes de:
 
 Frenos propios:
 
-- Ningún deploy a producción, y ninguna credencial en repos, mensajes o este repositorio.
+- Ningún deploy a producción sin el sí de David, salvo Copiloto y DocuMed (§10 de su `PROYECTO.md`), y ninguna credencial en repos, mensajes o este repositorio.
 - VXL: ningún comando a una consola sin confirmación humana; ninguna carga de rigging se certifica.
 - DocuMed: ningún dato de pacientes ni grabación clínica en commits, mensajes o este repositorio (Ley 25.326).
 - No se saltean, apagan ni marcan como pendientes tests para que algo pase.
