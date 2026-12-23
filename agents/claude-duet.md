@@ -20,7 +20,7 @@ Regla base: un solo coordinador por cosa. Claude Duet es el único canal hacia l
 | Qué se hace en la franja y con qué prioridad | Bot de la franja (con `Coordinador` en prioridades cruzadas) | Claude Duet propone el orden de lo que toca a Claude Code | Claude Duet no reordena `TASKS.md` |
 | Brief, sesión y modelo para cada tarea de código | Claude Duet | El bot de la franja pide la tarea con un mensaje para `claude` | El bot no le escribe directo a una sesión de Claude Code |
 | Seguimiento de PRs de Claude Code y avisos a David | Claude Duet | El bot lee el PR para su estado | Ninguno de los dos abre un segundo frente sobre el mismo issue |
-| Merge de PRs (repos de producto y `davids-brain`) | Bot de la franja, o David si el cambio toca una regla de freno (§4.4) | Las sesiones de Claude Code abren el PR; Claude Duet avisa al bot cuándo está listo | Ni Claude Duet ni las sesiones de Claude Code mergean |
+| Merge de PRs en los repos de los cuatro proyectos | La sesión de Claude Code que abrió el PR (§4.4, David, 2026-12-23), o David si el cambio toca una regla de freno | El bot de la franja revisa y avisa. En `davids-brain` mergea `Coordinador` | Claude Duet y los bots de Grok y Gemini no mergean ahí |
 | `STATE.md`, `TASKS.md` y `logs/` | Bot de la franja; rollup de `Coordinador` | Claude Duet deja un mensaje en `projects/<proyecto>/messages/` | Claude Duet no los edita |
 | Tareas de Gemini | Bot de la franja | Claude Duet pasa a Gemini lo que necesita contexto masivo o multimodal, con un mensaje | Claude Duet no le asigna trabajo a Gemini directamente |
 | Corridas programadas de Claude Code | Claude Duet | El bot las da por hechas según `SCHEDULE.md` | Nadie más las crea ni las cambia |
@@ -31,7 +31,7 @@ Puntos de traspaso:
 1. Pedido de código: el bot de la franja publica `type: brief` para `claude` en `projects/<proyecto>/messages/`.
 2. Claude Duet lo lee, arma el brief para la sesión de Claude Code que corresponda (nube o local) y publica `type: update` con quién lo toma.
 3. Entrega: Claude Code abre el PR en el repo del proyecto y deja `type: handoff` con el PR, la prueba corrida y lo que queda para la PC.
-4. El bot de la franja revisa y mergea el PR (o lo escala a David si toca una regla de freno) y registra la entrega en `STATE.md` y `TASKS.md`.
+4. La sesión de Claude Code que abrió el PR lo mergea con las pruebas en verde y la auditoría aprobada cuando la lleva (§4.4), o espera a David si toca una regla de freno. El bot de la franja registra la entrega en `STATE.md` y `TASKS.md`.
 
 Límite propio que el bot tiene que saber: Claude Duet no ve mensajes nuevos de este repositorio por sí solo. Los lee cuando David le escribe o cuando corre una tarea programada suya; hoy no tiene ninguna para este repositorio.
 
@@ -61,7 +61,7 @@ El chat principal no tiene herramientas de repositorio propias. Todo lo de GitHu
 - Escritura / commits: SI (desde un hilo; este perfil se publicó así)
 - Creación de ramas: SI (desde un hilo)
 - Apertura y comentario de PRs: SI para abrir (desde un hilo, por API REST). Comentar: NO VERIFICADO.
-- Merge de PRs: NO, por regla. Mergea el bot de la franja (§4.4), por decisión de David del 2026-12-19.
+- Merge de PRs: Claude Duet coordina; mergea la sesión de Claude Code que abrió el PR (§4.4, decisión de David del 2026-12-23).
 - Issues: PARCIAL. Lectura SI; escritura NO VERIFICADO.
 
 Notas: sólo la API REST de GitHub funciona; GraphQL y `gh pr` / `gh issue` están bloqueados. No se pudo leer el estado de los checks de commits (respuesta 403). Ningún repo de David tiene CI.
@@ -139,7 +139,7 @@ Conectados a la cuenta de David al 2026-12-19:
 
 Pausa y escala a David antes de:
 
-- Merge a producción o a `main` en repositorios críticos sin aprobación
+- Merge a producción sin aprobación de David, o a `main` fuera de la regla de `PROTOCOL.md` §4.4
 - Envío de emails o mensajes externos a clientes
 - Gasto de dinero
 - Borrado de datos o repositorios

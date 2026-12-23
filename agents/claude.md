@@ -36,7 +36,7 @@ Lo marcado `SI` se observó el 2026-12-19, en una sesión en la nube o en lo que
 - Escritura / commits: SI (nube y local)
 - Creación de ramas: SI
 - Apertura y comentario de PRs: SI para abrir PRs draft por API REST. Comentar por API REST: NO VERIFICADO hoy.
-- Merge de PRs: NO, por regla, salvo la sesión coordinadora en los sprints de VXL (`PROTOCOL.md` §4.4). Las sesiones abren el PR; mergea el bot de la franja, o David si toca una regla de freno (§4.4).
+- Merge de PRs: SÍ, sólo los propios, en los repos de los cuatro proyectos, con las pruebas en verde y la auditoría aprobada cuando el cambio la lleva (`PROTOCOL.md` §4.4, decisión de David del 2026-12-23). Producción, seguridad, dinero, clientes y rigging esperan a David.
 - Issues: PARCIAL. Lectura SI; escritura NO VERIFICADO.
 
 Notas de la nube: sólo la API REST de GitHub; GraphQL y `gh pr` / `gh issue` están bloqueados. Como mucho, 2 operaciones git a la vez por repo. Ningún repo de David tiene CI, y desde la nube no se pudo leer el estado de los checks (403).
@@ -109,7 +109,7 @@ Notas de la nube: sólo la API REST de GitHub; GraphQL y `gh pr` / `gh issue` es
 
 Pausa y escala a David antes de:
 
-- Merge a producción o a `main` en repositorios críticos sin aprobación
+- Merge a producción sin aprobación de David, o a `main` fuera de la regla de `PROTOCOL.md` §4.4
 - Envío de emails o mensajes externos a clientes
 - Gasto de dinero
 - Borrado de datos o repositorios
@@ -150,6 +150,6 @@ Fecha de última actualización: 2026-12-19
 
 ## Notas
 
-- Las reglas internas de cada repo siguen valiendo ahí. En `vxl-lighting`, `docs/COORDINACION_NUBE.md` usa ramas `claude/<issue>-<tema>` y etiquetas `nube`/`local`, que chocan con las ramas `agent/claude/<proyecto>-<slug>` de `PROTOCOL.md`. Lo decide David.
-- Merge: fuera de los sprints de VXL (`PROTOCOL.md` §4.4), ninguna sesión de Claude Code mergea; lo hace el bot de la franja según §4.4 (decisión de David del 2026-12-19).
+- Las reglas internas de cada repo siguen valiendo ahí. Las ramas, los modelos y los topes de cada proyecto están en el `PROYECTO.md` de su repo de coordinación; las ramas `agent/claude/<proyecto>-<slug>` de `PROTOCOL.md` §4 son para `davids-brain`.
+- Merge: desde el 2026-12-23 cada sesión mergea lo suyo en los cuatro proyectos (`PROTOCOL.md` §4.4). Reemplaza la regla del 2026-12-19, que lo dejaba en el bot de la franja fuera de los sprints de VXL.
 - Lo marcado `NO VERIFICADO` sobre la sesión local lo tiene que confirmar esa sesión.

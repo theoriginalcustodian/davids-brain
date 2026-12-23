@@ -1,0 +1,24 @@
+# Frases que delatan una decisión diferida o sin ejecutar. Una expresión regular por línea
+# (sin distinguir mayúsculas). Las usa ~/.claude/scripts/barrido_decisiones_sin_ejecutar.py.
+# Editar este archivo para ajustar el barrido; no tocar el script.
+# TODO va en mayúsculas exactas («todo» es una palabra común). «queda fuera» se quitó: marca exclusiones
+# de alcance decididas, no decisiones diferidas (dio 14 falsos candidatos sobre 147 en la primera corrida).
+en su propio PR
+en (un|otro) PR (aparte|propio|posterior|futuro|separado)
+PR (aparte|separado|posterior|futuro)
+diferid[oa]s?
+se difiere
+queda(n)? (pendiente|para)
+pendiente de (implement|cablear|constru|codific)
+no (está|esta|están|estan) (implementad|cablead|construid)
+sin (implementar|cablear|construir)
+nunca se (cable|implement|constru)
+diseñad[oa],? no implementad[oa]
+más adelante
+a futuro
+en una (fase|etapa|iteración|versión) (posterior|futura|siguiente)
+fuera del? alcance de este (ADR|PR|sprint)
+follow-?up
+(?-i:\bTODO\b)
+(construid[oa]|hech[oa]) sin cablear
+no existe(n)? (todavía|aún)

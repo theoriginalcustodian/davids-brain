@@ -1,0 +1,29 @@
+# Plantilla: despacho de una tarea o de una auditoría
+
+Cuándo: antes de encargar cualquier trabajo a otra sesión o a un subagente (construir, auditar, re-auditar). El control se elige por lo que el cambio puede romper, no por costumbre. Patrón P-18 del registro.
+
+El nivel lo calcula `~/.claude/scripts/nivel_riesgo.py` a partir de los archivos que toca el cambio:
+
+| Nivel | Qué toca | Control que corresponde | Suite admitida |
+|---|---|---|---|
+| 0 | Documentación o sólo comentarios | Comprobación por código, sin auditor | `ninguna` o `afectados` |
+| 1 | Tests, experimentos, herramientas | Un auditor, alcance cerrado | `ninguna` o `afectados` |
+| 2 | Código o configuración que corre | Protocolo completo | cualquiera |
+
+En una re-auditoría, la base del cambio es el sha ya auditado: el nivel y lo que se mira salen del delta, no del PR entero.
+
+Se valida con `python -I -X utf8 ~/.claude/scripts/validar_despacho.py <archivo> [--repo DIR]`. Con `--repo`, el validador recalcula el nivel y rechaza si no coincide con el declarado. Pedir más control que el del nivel exige escribir el motivo en «Excepción al nivel».
+
+Al cerrar la tarea se informa el tiempo gastado contra el presupuesto. Al llegar a 1,5 veces el presupuesto: parada y una línea a quien decide.
+
+<!-- plantilla: despacho -->
+- **Tarea:** el id y una línea con lo que se pide.
+- **Cambio:** `<sha base>..<sha head>`; en una re-auditoría, la base es el sha ya auditado. Si todavía no hay commits: los archivos que se prevé tocar.
+- **Nivel de riesgo:** la primera línea que imprime `nivel_riesgo.py` sobre ese cambio («NIVEL n · …»).
+- **Presupuesto:** el tiempo en minutos u horas, y la decisión o el valor que lo justifica.
+- **Qué comprobar:** la lista cerrada de lo que se mira; nada fuera de ella.
+- **Qué queda fuera:** lo que no se mira, y que lo que aparezca fuera de la lista va a un issue y no a otra vuelta.
+- **Suite:** `ninguna`, `afectados` o `completa`, y qué la reemplaza si no es completa.
+- **Excepción al nivel:** `ninguna`, o el motivo escrito de pedir más control que el del nivel.
+- **Entrega:** un solo mensaje al terminar el lote, con qué trae; antes, sólo por un bloqueo o por algo que tenga que decidir quien encarga.
+<!-- fin plantilla -->

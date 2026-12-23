@@ -106,7 +106,8 @@ El bot de proyecto:
 - Claude Ultra abre PRs técnicos en el repositorio del proyecto. Claude Ultra es Claude Code, y lo coordina Claude Duet (`agents/claude-duet.md`), único canal hacia sus sesiones en la nube o locales. Los bots de proyecto no le escriben directo a una sesión de Claude Code: publican un `type: brief` para `claude` en `projects/<proyecto>/messages/`, Claude Duet coordina la sesión, y Claude Code entrega un PR draft con la prueba declarada y un `type: handoff`.
 - Gemini corre en la computadora en la nube compartida vía Antigravity CLI (`agy`). `Coordinador` y los bots de proyecto lo invocan directo con `agy -p` y pueden dejarle en disco archivos de conectores externos, porque `agy` no tiene conectores propios (ver `agents/gemini.md`).
 - Gemini entrega el resultado de encargos puntuales ya diseñados, incluida la lectura de contexto muy largo o el análisis multimodal, en mensajes o PRs de documentación, con el formato que fija el encargo (decisión de David del 2026-12-20).
-- Ni Claude Code, ni Claude Duet, ni Gemini mergean PRs, salvo la excepción de VXL de la sección 4.4.
+- **Cómo trabaja Claude Code dentro de un proyecto lo fija ese proyecto:** el método común (`metodo-nube/tronco/METODO-NUBE.md`, idéntico en los cuatro repos de coordinación) y su `PROYECTO.md` (roles, ramas, modelos, topes, pruebas y excepciones). Si este protocolo dice otra cosa sobre eso, mandan esos dos. David también puede abrir y dirigir ese trabajo directo desde el proyecto de Claude. Este protocolo manda en `davids-brain`, en las franjas y en los pedidos entre agentes.
+- Cada sesión de Claude Code mergea sus propios PR en los repos de los cuatro proyectos, según la sección 4.4. Ni Claude Duet ni Gemini mergean ahí.
 - Completan su perfil de capacidades en la primera corrida, usando `agents/CAPABILITIES_TEMPLATE.md`.
 - Si reciben una tarea fuera de su pilar, la devuelven al bot de proyecto con `type: question` y el dueño correcto.
 - Cierran su última corrida de cada franja con un mensaje `type: handoff` para el informe (sección 10.4).
@@ -167,11 +168,16 @@ Reglas de ruteo:
 
    Ejemplo: `agent/claude/vxl-fix-login`
 
-   Después se abre un PR. Regla de merge (decisión de David del 2026-12-19):
+   Esa forma es para `davids-brain`. En los repos de los cuatro proyectos valen las ramas de la sección 3 de su `PROYECTO.md`.
 
-   - El bot de la franja, o `Coordinador` en `davids-brain`, puede mergear un PR **no crítico** cuando los tests o checks pasaron y la evidencia está declarada en el PR o en el handoff. Como hoy ningún repo tiene CI, declarar la suite o los checks corridos y su resultado es obligatorio antes de mergear. En un PR de código, esa evidencia es la lista de verificación de §12.5. Si falta esa evidencia o los tests fallan, no se mergea.
-   - Si el PR toca una regla de freno humano (sección 6), el bot de la franja no lo mergea: lo escala a David con `type: blocker` y espera su aprobación explícita.
-   - **Excepción de VXL (decisión de David del 2026-12-19, en la sesión local de Claude Code):** en los sprints de VXL, la sesión coordinadora de Claude Code mergea los PR del sprint y despliega en el VPS de pruebas, con tests en verde y auditoría según el riesgo. El bot de la franja no mergea PR de un sprint. Producción, consolas, rigging, dinero, terceros y clientes siguen esperando a David.
+   Después se abre un PR. Regla de merge (decisión de David del 2026-12-23, "deja la 1"; reemplaza la del 2026-12-19):
+
+   - **En los repos de producto y de coordinación de los cuatro proyectos, cada hilo o sesión de Claude Code mergea lo suyo**, sin preguntar, con las pruebas en verde y la auditoría aprobada cuando el cambio la lleva. "Lo suyo" es el PR que abrió ese hilo. En un PR de código, la evidencia es la lista de §12.5.
+   - **Producción, seguridad, dinero, clientes y rigging esperan el sí de David**, igual que el resto de las reglas de freno (sección 6). Que un bot apruebe no es ese sí.
+   - **Los bots de Grok y Gemini no mergean PR de esos repos.** Siguen abriendo la franja, revisando y avisando. Un PR de un bot o de dependencias lo toma un hilo de Claude con su contrato, y lo mergea con esta misma regla.
+   - **En `davids-brain` no cambia:** `Coordinador` mergea la documentación no crítica, con la evidencia declarada en el PR.
+   - Sigue vigente, de la decisión del 2026-12-19 para VXL: en un sprint, la sesión coordinadora de Claude puede desplegar en el VPS de pruebas. Producción, no.
+   - El detalle (qué auditoría lleva cada cambio, comandos, qué suma cada proyecto) está en `metodo-nube/tronco/METODO-NUBE.md`, "Merge", y en el `PROYECTO.md` de cada repo de coordinación.
 
 5. Solo el bot de la franja (o un merge de PR ya revisado) actualiza:
 
@@ -230,7 +236,7 @@ Los agentes deben pausar y escalar a David antes de:
 - Hacer merge a producción o deploy, salvo el VPS de pruebas en un sprint de VXL (sección 4.4).
 - Mergear un PR que toca cualquiera de estas reglas de freno: cambio de la arquitectura central del producto, credenciales o seguridad, datos sensibles, seguridad de consolas o de rigging en VXL, datos de pacientes o clínicos en DocuMed (Ley 25.326), o borrados irreversibles.
 
-Un PR no crítico con tests o evidencia declarada que pasan no es una acción de freno: lo puede mergear el bot de la franja, o `Coordinador` en `davids-brain`, según la sección 4.4.
+Un PR no crítico con tests o evidencia declarada que pasan no es una acción de freno: lo mergea el hilo de Claude que lo abrió, o `Coordinador` en `davids-brain`, según la sección 4.4.
 - Enviar emails o mensajes externos a clientes u otras personas.
 - Gastar dinero, contratar servicios o cambiar planes pagos.
 - Borrar datos, ramas protegidas, issues, PRs o repositorios.
@@ -690,6 +696,8 @@ Quién consolida (decisión de David del 2026-12-20): `Coordinador`, junto con e
 
 Decisión de David del 2026-12-20, 12:30 ART: la forma de paralelizar que se usó en el sprint de VXL (nota `projects/vxl/checkpoint-2026-12-19/memoria/project_paralelizacion_sprint.md`, aprobada el 2026-12-19) es regla para todos los proyectos. Vale para el pilar de código (Claude Ultra, §1) cuando una tarea se reparte entre varias sesiones o subagentes de Claude Code. Un subagente es una sesión hija lanzada desde la sesión coordinadora: con la herramienta de agentes de Claude Code o como sesión sin pantalla (`claude -p`).
 
+En los cuatro proyectos, los modelos, los topes y las ramas los fija el `PROYECTO.md` de su repo de coordinación, y si difieren de esta sección manda ese archivo. Por ejemplo: en VXL no se usa Haiku, y DocuMed, Copiloto y Alquimistas trabajan con dos hilos a la vez.
+
 ### 14.1 Roles
 
 1. **Coordinadora:** una sola sesión con el modelo más capaz disponible (hoy Opus). Diseña, escribe los contratos, reparte, controla y lleva el estado compartido de la tarea. No implementa la carga pesada.
@@ -703,7 +711,7 @@ Es el principio del 2026-12-20 de §3 aplicado a Claude Code: diseñar con un mo
 
 1. **Contratos primero y en serie.** La coordinadora escribe y deja en el repo, antes de lanzar a nadie, el contrato de cada pieza: archivos que toca, interfaces, criterio de aceptación y verificador (§12.2). Las implementadoras arrancan cuando el contrato ya está en una rama o en `main`.
 2. **Un worktree, una rama y archivos propios por implementadora.** Rama `agent/claude/<proyecto>-<slug>` (§4.4). Dos implementadoras nunca tocan el mismo archivo (§4.1). Si una necesita un archivo ajeno, se lo pide a la coordinadora y no lo edita.
-3. **Un solo dueño del estado compartido:** la coordinadora. Solo ella integra ramas, corre migraciones, toca el servidor de pruebas, escribe la memoria del proyecto y numera los ADR. Los merges a `main` siguen §4.4: esta sección no da permiso de merge a nadie.
+3. **Un solo dueño del estado compartido:** la coordinadora. Solo ella corre migraciones, toca el servidor de pruebas, escribe la memoria del proyecto y numera los ADR. Los merges a `main` siguen §4.4: cada hilo mergea lo suyo y un subagente nunca mergea.
 4. **Brief autosuficiente.** Cada encargo a una implementadora cumple §7.1: contrato, archivos permitidos, verificador a correr, qué entrega y qué no hace.
 5. **Entrega con evidencia.** Cada implementadora entrega su rama con la lista de §12.5. La coordinadora vuelve a correr el verificador antes de dar algo por hecho: un «listo» de otra sesión no es evidencia.
 6. **Las reglas de freno (§6) siguen valiendo para cada sesión hija.** Una implementadora que encuentra una acción de freno la deja escrita y frena esa pieza.

@@ -25,6 +25,10 @@ Regla de mantenimiento: quien agrega, mueve o borra un archivo o carpeta listado
 - `PROTOCOL.md` §13: memoria compartida, buzón de memoria y consolidación. Antes de escribir en `memoria/`.
 - `PROTOCOL.md` §14: trabajo en paralelo dentro de Claude Code (coordinadora Opus, hasta 3 implementadoras Sonnet en worktrees, Haiku para barridos, auditor sin contexto, forks de sesión base). Antes de repartir una tarea entre sesiones o subagentes de Claude Code.
 
+## Método de trabajo en la nube
+
+- `metodo-nube/README.md`: versión maestra del método común a los cuatro repos de coordinación, plantilla de las instrucciones de cada proyecto y script que detecta si una copia se desvió. Antes de cambiar cómo se trabaja en cualquier proyecto.
+
 ## Agentes
 
 - `agents/claude.md`: Claude Code (pilar de código), accesos y límites.
