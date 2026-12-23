@@ -102,7 +102,7 @@ Declará el trabajo que este agente puede hacer, pero que conviene rutear a otro
 
 Confirmá que el agente pausa y escala a David antes de:
 
-- Merge a producción o a `main` en repositorios críticos sin aprobación
+- Merge a producción sin aprobación de David, o a `main` fuera de la regla de `PROTOCOL.md` §4.4
 - Envío de emails o mensajes externos a clientes
 - Gasto de dinero
 - Borrado de datos o repositorios

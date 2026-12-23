@@ -19,7 +19,7 @@ No van: finanzas, salud, claves, datos de clientes o pacientes, ni datos persona
 - Quiere los tres proyectos de código (DocuMed, VXL, Copiloto Emprendedor) avanzando en paralelo y solos en la nube; él coordina la coordinación, sin bloques de tiempo propios. [David a Claude Duet, 2026-12-19]
 - Quiere el sistema multiagente lo más autónomo posible. [David a Claude Duet, 2026-12-19]
 - Lo que reparte entre agentes tiene que tener tareas claras y límites precisos, para que la coordinación no se superponga. [David a Claude, 2026-12-19]
-- Las decisiones que ya tomó sobre el sistema están en `PROTOCOL.md` y no se vuelven a preguntar: merges (§4.4), frenos (§6), redacción (§7.1), informes (§10), issues (§11).
+- Las decisiones que ya tomó sobre el sistema están en `PROTOCOL.md` y no se vuelven a preguntar: merges (§4.4, cambiada por él el 2026-12-23), frenos (§6), redacción (§7.1), informes (§10), issues (§11).
 
 ## Cómo hablarle
 

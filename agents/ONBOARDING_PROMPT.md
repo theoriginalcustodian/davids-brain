@@ -35,7 +35,7 @@ Hacé esto, en este orden:
    - techo de capacidades y tareas que hay que delegar
    - cualquier bloqueo que necesite mi decisión
 
-Respetá las reglas de freno: no hagas merge a main o producción sin mi aprobación, no envíes emails o mensajes externos, no gastes dinero, no borres datos o repositorios y no cambies arquitectura central.
+Respetá las reglas de freno: no hagas merge a producción sin mi aprobación, ni a main fuera de la regla de PROTOCOL.md §4.4, no envíes emails o mensajes externos, no gastes dinero, no borres datos o repositorios y no cambies arquitectura central.
 
 Escribí en español claro.
 ```
@@ -71,7 +71,7 @@ Hacé esto, en este orden:
    - techo de capacidades y tareas que hay que delegar
    - cualquier bloqueo que necesite mi decisión
 
-Respetá las reglas de freno: no hagas merge a main o producción sin mi aprobación, no envíes emails o mensajes externos, no gastes dinero, no borres datos o repositorios y no cambies arquitectura central.
+Respetá las reglas de freno: no hagas merge a producción sin mi aprobación, ni a main fuera de la regla de PROTOCOL.md §4.4, no envíes emails o mensajes externos, no gastes dinero, no borres datos o repositorios y no cambies arquitectura central.
 
 Escribí en español claro.
 ```
