@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23.4",
+  "version": "2026-12-23.5",
   "owner": "theoriginalcustodian",
   "proyectos": {
     "copiloto": {"repo": "copiloto-coordinacion", "productos": ["copiloto-emprendedor"], "excepciones": {}},
@@ -23,7 +23,7 @@
   "secciones": {
     "PROYECTO.md": [
       "1. Repos y punto de retomada", "2. Estado y frenos vigentes", "3. Roles, archivos y etiquetas", "4. Modelos y topes",
-      "5. Contratos: lo propio", "6. Pruebas", "7. Merge: lo propio", "8. Qué va en la PC", "9. Qué no se toca nunca",
+      "5. Contratos: lo propio", "6. Pruebas", "7. Merge: lo propio", "8. Qué va en la nube y qué en la PC", "9. Qué no se toca nunca",
       "10. Qué decide David", "11. Dónde vive lo que tiene que durar",
       "12. Diferencias con los otros proyectos y quién las decidió", "13. Límites conocidos"
     ],

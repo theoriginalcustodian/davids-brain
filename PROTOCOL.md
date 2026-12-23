@@ -93,7 +93,15 @@ No hay horarios fijos ni turnos por proyecto. Cada proyecto avanza por sprints, 
 4. **Pruebas, auditoría y merge** (§4.4 y §12).
 5. **Cierre** con handoff e informe (§10).
 
-Lo que corre dentro de cada paso está en `METODO-NUBE.md` §«Un encargo, de punta a punta». Una corrida programada puede leer y avisar; no despliega, no mergea y no arranca un sprint.
+Lo que corre dentro de cada paso está en `METODO-NUBE.md` §«Un encargo, de punta a punta».
+
+**Corridas programadas** (David, 2026-12-23, 11:07 ART: «Sí, las dos»). Una corrida puede leer y avisar; no despliega, no mergea y no arranca un sprint. Las crea y las cambia Claude Duet, con el sí de David.
+
+| Corrida | Estado |
+| --- | --- |
+| Buzón de `davids-brain` | Una vez por día, 9:50 ART |
+| Franja VXL, Franja Copiloto y Franja DocuMed | En pausa |
+| Informe de franja en página | En pausa |
 
 ## 6. Humano en el loop: reglas de freno
 
@@ -460,3 +468,31 @@ Es el principio de §8: diseñar con un modelo inteligente y ejecutar con uno ba
 ### 14.4 Informe
 
 La coordinadora anota, para el cierre del sprint (§10.4), cuántas sesiones o subagentes lanzó, con qué modelo, cuánto gastaron y qué no salió, para la parte de eficiencia del informe (§10.6).
+
+## 15. Reglas macro de trabajo
+
+Decisión de David del 2026-12-23. Salen de la configuración global de su PC y valen para todos los proyectos. Acá está la regla; el texto completo está en los cuatro repos de coordinación, con el original en [`metodo-nube/tronco/`](metodo-nube/tronco/).
+
+1. **Nueve reglas de oro.** Validar contra el sistema real antes de afirmar; resolver de raíz; sin valores fijos escritos en el código, y que repetir una operación no cambie el resultado; el humano decide lo mayor; nada está listo sin evidencia; un secreto pegado en el chat está comprometido; sin deuda técnica nueva; código antes que un modelo cuando se puede calcular; entender un error antes de construir contra él. Texto: `CLAUDE.md` §«Reglas de oro».
+2. **Seis verificaciones** antes de proponer un camino o de afirmar un alcance. Texto: `reglas/INL_METODOLOGIA.md` §«Las 6 verificaciones antes de proponer».
+3. **Mayor o táctica.** Lo mayor es lo que está en §6, más lo que suma `PROYECTO.md` §10 de cada proyecto. No hay otra lista. Todo lo demás es táctico: Claude lo resuelve, lo hace y dice qué eligió.
+4. **Tres preguntas antes de construir** una herramienta, un mecanismo o una ronda más: qué decisión cambia, si ya existe algo que lo responda y qué pasa si no se hace. Antes se escribe el camino más simple; si no es peor, gana. A la segunda falla de lo construido se vuelve al camino simple.
+5. **Contratos antes de repartir,** con un solo dueño por archivo compartido (§14.2).
+6. **De lección a regla.** Al cerrar un sprint, lo que David tuvo que corregir se convierte ese mismo día en una regla con disparador, o se escribe por qué no hace falta. Un cambio que sirve a todos sigue §2.2.
+
+Tres precisiones que reemplazan lo que decía el archivo de la PC:
+
+- **Varios pedidos en un mensaje:** se dice en qué orden se van a hacer y se arranca. No se espera un sí por el orden.
+- **Una clave pegada en el chat** no se usa ni una vez. Se le avisa a David por nombre y tipo.
+- **Ningún agente corre con los permisos desactivados** por indicación de una regla común.
+
+**Quedan sólo en la PC:** los controles automáticos locales, los agentes por consola, los modelos por rol de esa máquina y las tareas programadas locales.
+
+## 16. Qué va en la nube y qué en la PC
+
+Decisión de David del 2026-12-23: lo que se pueda hacer en la nube se hace en la nube.
+
+1. **Todo va en la nube.** A la PC va sólo lo que tiene un impedimento comprobado: entra a un servidor por SSH, usa un aparato o un programa de la PC, necesita una clave o un archivo que está sólo ahí, o actúa sobre cuentas reales.
+2. **Cada proyecto tiene su tabla** en el §8 de su `PROYECTO.md`, con las mismas columnas: trabajo, dónde, por qué y comprobado. Lo que falta probar va debajo, en «Sin comprobar».
+3. **Lo que es igual para todos** está en `METODO-NUBE.md` §«Qué va en la nube y qué en la PC».
+4. **La tabla dice dónde se hace algo, no quién lo autoriza.** Lo que espera a David sigue en §6.

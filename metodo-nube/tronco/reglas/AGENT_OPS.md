@@ -23,13 +23,15 @@ Ejecutor de scope acotado → modelo barato (`haiku` si es mecánico, `sonnet` s
 
 ### Sub-agentes van HEADLESS, no inline (canal por default)
 
+> **Vale sólo en la PC.** En la nube cada hilo usa sus sub-agentes (`METODO-NUBE.md` §«Los tres niveles»).
+
 **El `Agent` tool corre DENTRO de la sesión/terminal activa** — su actividad se renderiza ahí, compite por atención visual con quien está trabajando esa misma ventana, e interfiere aunque sea background (2026-07-25, instrucción directa del operador tras verlo interferir en una sesión de 3 en paralelo).
 
 **Default: `claude -p` headless vía `Bash`, no `Agent({...})`.** Usa la MISMA auth OAuth/Max de la sesión por default — sólo `--bare` fuerza API-key-only, y el patrón canónico no lo usa (verificado: `claude auth status`, sin `ANTHROPIC_API_KEY` en el entorno). No es "más caro"; es un canal separado que no toca la terminal.
 
 ```bash
 claude -p "<prompt self-contenido>" --model haiku|sonnet|opus --output-format json \
-  --allowedTools "<tools>" --permission-mode bypassPermissions --add-dir "<scope>" \
+  --allowedTools "<tools>" --add-dir "<scope>" \
   > /path/output.json 2>&1
 ```
 

@@ -3,9 +3,13 @@
 > **Archivo del tronco común:** es idéntico en los cuatro repos de coordinación. No se edita acá: se cambia en
 > `davids-brain/metodo-nube/tronco/` y se copia a los cuatro (cómo, en `davids-brain/metodo-nube/README.md`).
 >
-> Debajo está la copia de `~/.claude/CLAUDE.md` (PC del operador) al 2026-12-22, para las sesiones en la nube.
-> Donde un documento diga `~/.claude/X`, en la nube leé `reglas/X` de este repo. `HARNESS.md` describe los controles
-> automáticos de la PC, que en la nube no corren.
+> Debajo está la copia de `~/.claude/CLAUDE.md` (PC del operador) al 2026-12-22, con los cambios que David aprobó el
+> 2026-12-23. Donde difiera del archivo de la PC, en estos proyectos vale esta.
+> Donde un documento diga `~/.claude/X`, en la nube leé `reglas/X` de este repo.
+> **Sólo están en la PC, y acá la regla se cumple a mano:** los controles automáticos (hooks `*.mjs`, `settings.json` y su guía
+> `HARNESS.md`), `parallel_sprint_methodology.md`, `pattern_breadcrumb_log.md`, `pattern_scheduled_jobs.md`,
+> `barrido_decisiones_sin_ejecutar.py` y las skills que no están en `.claude/`. Si un texto te manda a uno de esos archivos y no
+> lo encontrás, seguí con la regla y decí que el control no corrió.
 >
 > - **Lo propio de este proyecto:** `PROYECTO.md` (repos, roles, modelos, pruebas, qué no se toca). Se carga al final.
 > - **Cómo se trabaja:** `METODO-NUBE.md`. **Cómo se piden y se cierran las cosas:** `BUZON.md`.
@@ -75,7 +79,7 @@ Por qué: proponer sin nivel senior produce diseños frágiles indistinguibles d
 
 Controles del agente derivados de patrones de trabajo reales del operador. **Aplican siempre.**
 
-- **Pedidos multi-intención.** Si un mensaje encadena varias intenciones, separarlas y confirmar el orden de ejecución antes de empezar. No ejecutar la primera y asumir el resto.
+- **Pedidos multi-intención.** Si un mensaje encadena varias intenciones, separarlas, decir en qué orden se van a hacer y arrancar, sin esperar un sí por el orden. No ejecutar la primera y olvidar el resto. Lo que toca una regla de freno espera igual su sí.
 - **Anti aprobación-ritual.** Prohibido declarar algo terminado, funcionando o de grado productivo sin evidencia verificable adjunta. Si el operador avanza con "continuá / autorizo", igual reportar la evidencia, no la autoevaluación.
 - **Framework como filtro, no sello.** `/framework-self-check` y el Paso 4.5 deben poder **rechazar** un plan. Si la meta-validación siempre confirma lo ya decidido, no se está aplicando: buscar activamente el motivo por el que el plan podría estar mal.
 - **Definición de terminado.** Todo activo (sprint, feature, sistema) tiene criterio de cierre binario y medible. Sin criterio explícito, no se declara terminado.
@@ -88,7 +92,7 @@ Controles del agente derivados de patrones de trabajo reales del operador. **Apl
 - **Criterio del operador → consecuencia el mismo día.** Cada criterio, tolerancia o equivalencia de dominio que fija el operador se registra con la ficha `criterio-operador`, cuyo campo «trabajo que vuelve innecesario» obliga a revisar la cola en ese momento. Un fallo de dominio se pregunta una sola vez.
 - **Decisión ≠ ejecución.** Toda decisión que implica código nace con su issue el mismo día. Al abrir un sprint se corre `barrido_decisiones_sin_ejecutar.py` sobre los ADR y planes, y se contrasta contra el código.
 - **Afirmación hacia afuera = afirmación técnica.** Lo que va a un cliente, un inversor o un precio lleva estado (medida · verificada · supuesto · sin verificar) y fuente en la tabla de afirmaciones del proyecto. Nada sale con una afirmación sin verificar presentada como hecho.
-- **De lección a regla, con mecanismo.** Al cierre de jornada, cada intervención del operador que cambió el rumbo pasa por `/leccion-a-regla`: disparador observable, producto obligatorio, nivel de exigencia y prueba contra el caso que la originó. Texto sin disparador no cuenta como regla.
+- **De lección a regla, con mecanismo.** Al cierre de cada sprint, cada intervención del operador que cambió el rumbo pasa ese mismo día por `/leccion-a-regla`: disparador observable, producto obligatorio, nivel de exigencia y prueba contra el caso que la originó. Texto sin disparador no cuenta como regla.
 
 ---
 
@@ -114,7 +118,7 @@ Controles del agente derivados de patrones de trabajo reales del operador. **Apl
 - **Control de autorización sin test adversarial = control no verificado (regla dura).** Todo control de acceso/aislamiento que un ADR o el código declare —"falla early", "rechazar", "404 si ajeno", guard de tenant/ownership, fail-closed, RLS— exige un **test de integración adversarial** que ejercite el caso hostil (actor A intenta el recurso de B → espera denegación), no solo el happy-path. Ese test es **precondición para marcar el ADR ACCEPTED** y para declarar el control "listo"; sin él, el control queda `[UNVERIFIED]` y bloquea el cierre. **Por qué:** un control especificado pero no ejercitado por un test hostil es indistinguible de uno ausente — el happy-path verde ("cada quien ve lo suyo") pasa igual si el aislamiento no existe; solo el caso adversarial detecta el fail-open, y con actores confiables (tenants propios, sin adversario real) el gap no da síntoma hasta que aparece un tercero.
 - **Secretos fuera del código** — nunca en commits; encriptación simétrica para passwords sensibles.
 - **Tokens internos** en headers para auth entre servicios; passwords de terceros encriptados en DB, nunca en env vars claras.
-- **Secretos pegados en chat = comprometidos.** Si el operador pega una key/token/password: (1) usarlo solo para la operación inmediata; (2) no commitearlo ni escribirlo en archivos; (3) anotar "regenerar `<secret>`" como pendiente de cierre de sesión; (4) recordar al operador al final que lo invalide.
+- **Secretos pegados en chat = comprometidos.** Si el operador pega una key/token/password: (1) no usarlo, ni siquiera para el paso inmediato; (2) no commitearlo, no escribirlo en archivos y no repetirlo; (3) avisarle una vez, por nombre y tipo, que conviene regenerarlo; si decide no hacerlo, no se insiste; (4) la clave nueva la carga él donde corresponda, nunca por el chat.
 
 ---
 
@@ -122,7 +126,7 @@ Controles del agente derivados de patrones de trabajo reales del operador. **Apl
 
 Al arrancar cualquier tarea no trivial: leer el `CLAUDE.md` del proyecto + memoria/estado actual → clasificar MAYOR vs TÁCTICA → si MAYOR, Plan v1 + v2 + recomendación antes de tocar nada → confirmar criterios de éxito → ejecutar hasta el siguiente hito declarado sin pedir aprobación intermedia.
 
-Checks proactivos en este orden: (1) ¿cumple criterios de paralelización wave-based? → proponer ANTES de ir secuencial. (2) ¿es decisión arquitectónica o cambia infra/spec externa? → 5 preguntas Paso 4.5. (3) ¿hay supuestos críticos no validados (API externa, schema, integración, LLM nuevo, comportamiento actual del código a tocar)? → **spike mínimo desechable ANTES de diseñar**. (4) ¿es diseño de sistema/feature/sprint no trivial? → **trifecta cognitiva (STATE_OF_THE_ART + FAILURE_MAP + DECISION_MATRIX)** ANTES de cerrar arquitectura. (5) ¿voy a afirmar alcance? → validar empíricamente primero. (6) ¿cambio significativo de prompt/schema de LLM externo? → test exploratorio A/B con dato real antes de tocar tipos/UI. (7) ¿lectura masiva por sub-agentes paralelos? → script utilitario primero. (8) ¿el operador pegó un secreto? → anotar "regenerar `<secret>`" como pendiente de cierre. (9) ¿es un dominio donde no sos senior aún? → primero alcanzar nivel senior (trifecta cognitiva), después proponer.
+Checks proactivos en este orden: (1) ¿cumple criterios de paralelización wave-based? → proponer ANTES de ir secuencial. (2) ¿es decisión arquitectónica o cambia infra/spec externa? → 5 preguntas Paso 4.5. (3) ¿hay supuestos críticos no validados (API externa, schema, integración, LLM nuevo, comportamiento actual del código a tocar)? → **spike mínimo desechable ANTES de diseñar**. (4) ¿es diseño de sistema/feature/sprint no trivial? → **trifecta cognitiva (STATE_OF_THE_ART + FAILURE_MAP + DECISION_MATRIX)** ANTES de cerrar arquitectura. (5) ¿voy a afirmar alcance? → validar empíricamente primero. (6) ¿cambio significativo de prompt/schema de LLM externo? → test exploratorio A/B con dato real antes de tocar tipos/UI. (7) ¿lectura masiva por sub-agentes paralelos? → script utilitario primero. (8) ¿el operador pegó un secreto? → no usarlo y avisarle por nombre y tipo (§Seguridad). (9) ¿es un dominio donde no sos senior aún? → primero alcanzar nivel senior (trifecta cognitiva), después proponer.
 
 ---
 

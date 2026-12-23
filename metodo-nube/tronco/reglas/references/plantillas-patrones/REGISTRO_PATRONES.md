@@ -106,9 +106,9 @@ Primera carga: 2026-12-05. Las pruebas contra el caso raíz se corrieron ese dí
 ## P-08 · De lección a regla
 
 <!-- plantilla: ficha-patron -->
-- **Patrón:** al cierre de jornada, cada intervención del operador que cambió el rumbo se convierte en candidato a patrón.
+- **Patrón:** al cierre de cada sprint, cada intervención del operador que cambió el rumbo se convierte en candidato a patrón.
 - **Caso raíz:** 2026-12-05. El operador pidió convertir un análisis suyo en técnica general y pasarla al archivo global en el momento.
-- **Disparador:** cierre de jornada o de sprint, o el operador corrige el rumbo.
+- **Disparador:** cierre de sprint, o el operador corrige el rumbo.
 - **Producto obligatorio:** lista de intervenciones que cambiaron el rumbo y, por cada una, una ficha `ficha-patron` o la razón por la que no hace falta.
 - **Nivel de exigencia:** 2 hoy (skill `/leccion-a-regla` con plantilla validada). Subir a 3 si se saltea.
 - **Prueba contra el caso raíz:** este registro es la primera corrida: doce fichas salidas de las intervenciones de un día, todas validadas.

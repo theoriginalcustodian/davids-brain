@@ -1,6 +1,6 @@
 ---
 name: leccion-a-regla
-description: Convierte una intervención del operador, una lección o un error repetido en un patrón ejecutable (disparador observable + producto obligatorio + nivel de exigencia + prueba contra el caso raíz) y lo da de alta en el registro de patrones. Triggers - "/leccion-a-regla", "convertí esto en regla", "que esto no dependa de mí", "hacelo patrón", "que el sistema lo haga solo", "cierre de jornada con lecciones", "qué intervenciones mías cambiaron el rumbo". Aplicar también al CIERRE de una jornada o de un sprint en que el operador corrigió el rumbo al menos una vez. NO usar para preferencias de estilo ni para hechos de un solo proyecto que no se repiten (eso va a la memoria del proyecto).
+description: Convierte una intervención del operador, una lección o un error repetido en un patrón ejecutable (disparador observable + producto obligatorio + nivel de exigencia + prueba contra el caso raíz) y lo da de alta en el registro de patrones. Triggers - "/leccion-a-regla", "convertí esto en regla", "que esto no dependa de mí", "hacelo patrón", "que el sistema lo haga solo", "cierre de sprint con lecciones", "qué intervenciones mías cambiaron el rumbo". Aplicar también al CIERRE de un sprint en que el operador corrigió el rumbo al menos una vez. NO usar para preferencias de estilo ni para hechos de un solo proyecto que no se repiten (eso va a la memoria del proyecto).
 ---
 
 # /leccion-a-regla — De intervención a patrón ejecutable
@@ -11,7 +11,7 @@ No llama a ningún modelo ni lanza sub-agentes: es trabajo de la sesión que lo 
 
 ## Pasos
 
-1. **Listar las intervenciones.** Releer la jornada (o el sprint) y anotar cada vez que el operador cambió el rumbo: una pregunta que achicó el problema, un criterio nuevo, un «esto no se hace», una corrección de método. Una línea por intervención, con su frase textual.
+1. **Listar las intervenciones.** Releer el sprint y anotar cada vez que el operador cambió el rumbo: una pregunta que achicó el problema, un criterio nuevo, un «esto no se hace», una corrección de método. Una línea por intervención, con su frase textual.
 2. **Filtrar.** Para cada una: ¿se puede repetir en otro contexto? Si es un hecho de un solo proyecto, va a la memoria del proyecto o a su archivo de criterios (`criterio-operador`), no al registro.
 3. **Buscar si ya existe.** Leer `REGISTRO_PATRONES.md`. Si un patrón existente la cubre y no se disparó, el problema es su nivel de exigencia: subirlo un nivel, no crear otro patrón.
 4. **Escribir la ficha** con la plantilla `ficha-patron`. El disparador tiene que ser un evento que un script o una sesión detecten sin juicio propio. Si no se encuentra un disparador observable, decirlo: queda como texto y se anota como límite.
