@@ -45,3 +45,4 @@ Nunca se edita una copia directamente: el próximo cambio la pisaría.
 
 - 2026-12-23: las instrucciones y los protocolos quedan iguales y coherentes en los cuatro repos, y `davids-brain` coordina a todos.
 - 2026-12-23: cada hilo de Claude mergea lo suyo, con las pruebas en verde y la auditoría aprobada cuando el cambio la lleva. Producción, seguridad, dinero, clientes y rigging esperan su sí.
+- 2026-12-23: Copiloto y DocuMed despliegan sin preguntarle. Está en el §10 de su `PROYECTO.md`, con las condiciones. VXL y Alquimistas siguen esperando su sí.

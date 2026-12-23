@@ -1,6 +1,6 @@
 # Método de trabajo en la nube: coordinación, hilos y sub-agentes
 
-> **Versión del método: 2026-12-23.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
+> **Versión del método: 2026-12-23.2.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
 > (`copiloto-coordinacion`, `documed-ops`, `alquimistas-coordinacion`, `vxl-coordinacion`). **No se edita acá:** se cambia en
 > `davids-brain/metodo-nube/tronco/` y se copia a los cuatro. Lo que cambia de un proyecto a otro está en
 > [`PROYECTO.md`](PROYECTO.md), con las mismas secciones en todos.
@@ -153,7 +153,8 @@ gh api "$R/pulls/<N>" --jq '.base.ref, .head.sha, .mergeable'
 gh api -X PUT "$R/pulls/<N>/merge" -f merge_method=merge -f sha=<sha completo auditado>
 ```
 
-**Esperan siempre el sí de David,** en esa conversación y para ese paso: publicar o desplegar a producción; seguridad y
+**Esperan siempre el sí de David,** en esa conversación y para ese paso: publicar o desplegar a producción, salvo en el
+proyecto donde David dio permiso permanente (figura en `PROYECTO.md` §10, con su fecha y sus condiciones); seguridad y
 claves; gastar o mover dinero; todo lo que llegue a clientes o use sus datos; rigging; borrar datos; textos legales y precios;
 cambios de alcance o de arquitectura. `PROYECTO.md` §10 suma lo propio.
 
