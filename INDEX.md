@@ -37,8 +37,9 @@ Regla de mantenimiento: quien agrega, mueve o borra un archivo o carpeta listado
 
 ## Proyectos
 
-Cada carpeta tiene `STATE.md` (estado vigente), `TASKS.md` (pendientes) y `messages/` (briefs, updates y handoffs, un archivo por mensaje). Para retomar un proyecto, leé primero su último informe en `reports/`.
+Cada carpeta tiene `STATE.md` (estado vigente), `TASKS.md` (pendientes) y `messages/` (briefs, updates y handoffs, un archivo por mensaje). Para retomar un proyecto, leé primero `projects/README.md` y después su último informe en `reports/`.
 
+- `projects/README.md`: dónde se coordina hoy cada proyecto, por dónde retomar y cómo se trabaja en la nube. Antes de retomar cualquiera.
 - `projects/vxl/`: VXL, franja 00:00-06:00 ART. `checkpoint-2026-12-19/README.md` es el handoff completo del sprint MVP (entorno, comandos, decisiones).
 - `projects/copiloto-emprendedor/`: Copiloto Emprendedor, franja 06:00-12:00 ART.
 - `projects/documed/`: DocuMed, franja 12:00-18:00 ART. Datos clínicos: Ley 25.326, nunca en este repo.
