@@ -1,3 +1,5 @@
+> **Historial.** En los cuatro proyectos manda `METODO-NUBE.md` §«Los tres niveles» y el `PROYECTO.md` §4 de cada uno. El nivel C (Gemini disparado por Grok) no existe desde el 2026-12-23.
+>
 > **Copia para los agentes de este repo.** Fuente: `theoriginalcustodian/vxl-lighting`, `docs/PROTOCOLO_DELEGACION.md`
 > (mergeado el 2026-12-20, PR #208 y #209). Si difieren, manda el de `vxl-lighting`; quien cambie uno actualiza el
 > otro en el mismo día. Las rutas `docs/…` y `CLAUDE.md` de abajo son de `vxl-lighting`. En este repo, la

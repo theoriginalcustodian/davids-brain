@@ -1,5 +1,7 @@
 # Estado: Copiloto Emprendedor
 
+> **Historial, sin actualizar desde el 2026-12-23.** El estado vivo está en theoriginalcustodian/copiloto-coordinacion#3 ([dónde se coordina cada proyecto](../README.md)).
+
 - Proyecto: Copiloto Emprendedor
 - Bot de proyecto: `Copiloto emprendedor`
 - Franja: 06:00 - 12:00 ART

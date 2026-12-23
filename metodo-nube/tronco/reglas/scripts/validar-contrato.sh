@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Valida un contrato antes de enviarlo. Uso: validar-contrato.sh implementacion|mecanica|auditoria <archivo.md> [--repo DIR]
+# Valida un contrato o un cierre. Uso: validar-contrato.sh implementacion|mecanica|auditoria|handoff-sprint|cierre-sprint <archivo.md> [--repo DIR]
 # Usa las plantillas de este repo, así funciona igual en la nube y en la PC.
 set -euo pipefail
 aqui="$(cd "$(dirname "$0")" && pwd)"
@@ -15,5 +15,7 @@ case "$tipo" in
   implementacion) plantilla encargo-construccion; despacho "$@" ;;
   mecanica)       plantilla tarea-mecanica ;;
   auditoria)      despacho "$@" ;;
+  handoff-sprint) plantilla handoff-sprint ;;
+  cierre-sprint)  plantilla handoff-sprint; plantilla informe-sprint ;;
   *) sed -n 2p "$0"; exit 2 ;;
 esac

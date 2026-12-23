@@ -1,6 +1,6 @@
 # Plantilla de capacidades
 
-Cada agente completa este formulario con datos reales y verificables. El objetivo es delegar con criterio objetivo y respetar los 3 pilares de `PROTOCOL.md`.
+Cada agente completa este formulario con datos reales y verificables. El objetivo es delegar con criterio objetivo y respetar los roles de `PROTOCOL.md` §1.
 
 Copiá la estructura a `agents/<agente>.md` y reemplazá cada sección. Si un dato no está confirmado, escribí `NO VERIFICADO` y explicá qué falta comprobar.
 
@@ -11,19 +11,19 @@ Estado final esperado: `COMPLETO`.
 agente: <nombre>
 estado: PENDIENTE DE COMPLETAR | COMPLETO
 ultima_actualizacion: YYYY-MM-DD
-pilar: coordinacion | codigo | arquitectura
+rol: coordinacion | codigo | soporte
 ```
 
-Pilares:
+Roles:
 
-- `coordinacion`: `Coordinador` y bots de proyecto
-- `codigo`: Claude Ultra
-- `arquitectura`: Gemini (nombre histórico del pilar; desde la decisión de David del 2026-12-20, Gemini es brazo de soporte que ejecuta tareas ya diseñadas)
+- `coordinacion`: Claude Duet, entre proyectos; el hilo de coordinación, dentro de cada uno
+- `codigo`: hilos de Claude Code
+- `soporte`: Gemini, solo si David lo pide
 
 ## 1. Identidad, modelo/plan y entorno de ejecución
 
 - Nombre del agente o sesión:
-- Pilar:
+- Rol:
 - Proveedor y modelo:
 - Plan o nivel de uso:
 - Entorno: nube, local o mixto
@@ -87,15 +87,15 @@ Declará el trabajo donde este agente rinde al máximo y debe ser owner principa
 - Evidencia o ejemplo verificable:
 - Qué necesita en el brief para llegar a ese techo:
 
-Repetí el bloque para cada capacidad pico. Alinealo con la matriz de `PROTOCOL.md`.
+Repetí el bloque para cada capacidad pico. Alinealo con `PROTOCOL.md` §1 y §3.
 
 ## 6. Qué tareas te queman cuota al pedo (Delegar a otro)
 
-Declará el trabajo que este agente puede hacer, pero que conviene rutear a otro pilar porque consume cuota, tiempo o contexto sin devolver el mejor valor.
+Declará el trabajo que este agente puede hacer, pero que conviene rutear a otro porque consume cuota, tiempo o contexto sin devolver el mejor valor.
 
 - Tipo de tarea:
 - Por qué quema cuota:
-- A quién hay que delegarla (`Coordinador`, bot de proyecto, Claude Ultra o Gemini):
+- A quién hay que delegarla (`PROTOCOL.md` §3):
 - Qué sí puede hacer este agente como apoyo corto, si aplica:
 
 ## 7. Reglas de freno y aprobación humana

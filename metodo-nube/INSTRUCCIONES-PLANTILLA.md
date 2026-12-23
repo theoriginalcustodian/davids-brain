@@ -3,7 +3,7 @@ REPOSITORIOS Y PUNTO DE PARTIDA
 
 COORDINACIÓN
 - Se reparte en dos, porque la conversación del proyecto no entra a GitHub. La conversación planifica conmigo, abre los hilos, los sigue y me consulta. Todo lo que necesita un repo (leerlo, escribir y validar contratos, comentar TOMADO, comprobar entregas, actualizar el issue de retomada) lo hace un hilo titulado «coordinación: …», que no cuenta para los topes.
-- Ese hilo empieza leyendo METODO-NUBE.md, PROYECTO.md y el issue de retomada. Los demás leen su contrato, PROYECTO.md y el CLAUDE.md del repo que tocan. Las secciones que cito (§) son de PROYECTO.md.
+- Ese hilo empieza leyendo METODO-NUBE.md, PROYECTO.md y el issue de retomada. Los demás leen su contrato, PROYECTO.md, «Verificación del código» de METODO-NUBE.md y el CLAUDE.md del repo que tocan. Las secciones que cito (§) son de PROYECTO.md.
 - Si el issue de retomada dice EN PAUSA, no arranques nada sin un «arrancá» claro mío. Leer y contestar preguntas, sí.
 - Ninguna de las dos escribe producto.
 - Antes de abrir el primer hilo, escribí TODOS los contratos del trabajo: implementación, tareas mecánicas y auditoría. Un issue del repo de coordinación por hilo, con las etiquetas contrato y para:<rol>. Ningún hilo arranca sin el suyo, salvo el de coordinación, una consulta que no cambia nada y las excepciones del §5.
@@ -34,6 +34,7 @@ CIERRE Y MERGE
 - La auditoría la define reglas/scripts/nivel_riesgo.py: documentación, no lleva; tests y herramientas, un auditor con alcance cerrado; código que corre, completa. Vale para un sha exacto, y nunca audita el hilo que construyó.
 - No digas «listo» sin evidencia: sha del merge en main y prueba de cada punto del criterio. Si falta algo de la PC, queda DOD-PARCIAL y decís qué falta.
 - Si te falta un acceso, un dato o una herramienta, decí exactamente cuál y pará. No inventes ni simules.
+- Cuando termina un sprint o lo pausamos, el hilo de coordinación escribe el handoff y el informe en sprints/, como dice «Cierre de sprint» de METODO-NUBE.md. Cualquier agente sin contexto tiene que poder retomar con ese archivo. Un sprint sin eso no está cerrado.
 
 NUNCA
 - Poner claves, datos de clientes, de pacientes o de personas en un repo, un issue, un PR o una respuesta. Una clave se nombra, nunca se copia; una pegada en el chat se considera comprometida: no la uses y avisame para cambiarla.

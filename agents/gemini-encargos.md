@@ -1,5 +1,7 @@
 # Cómo encargarle trabajos a Gemini
 
+> **Desde el 2026-12-23** se usa solo si David lo pide para algo puntual. Claude escribe el encargo y revisa lo que vuelve ([PROTOCOL.md](../PROTOCOL.md) §1).
+
 Guía para asignarle tareas a Gemini (vía Antigravity CLI `agy`) de forma eficiente, efectiva y lo más económica posible.
 
 Pedido de David del 2026-12-20 (12:05 ART), vigente cuando él apruebe el merge de este documento. Se apoya en dos decisiones suyas del mismo día y en la evaluación de modelos del 2026-12-20 (sección 7).
@@ -48,7 +50,7 @@ Reglas de modelo:
 
 ## 4. Qué debe incluir todo encargo
 
-Quién lo diseña: **Claude Code**. Quien lo dispara (`Coordinador` o el bot de la franja) puede completarlo, pero no recorta estos puntos.
+Quién lo diseña: **Claude Code**. Quien lo dispara puede completarlo, pero no recorta estos puntos.
 
 | Punto | Qué poner |
 | --- | --- |

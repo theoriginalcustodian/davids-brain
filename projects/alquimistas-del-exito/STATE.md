@@ -1,5 +1,7 @@
 # Estado: Alquimistas del Éxito
 
+> **Historial, sin actualizar desde el 2026-12-23.** El estado vivo está en theoriginalcustodian/alquimistas-coordinacion#1 ([dónde se coordina cada proyecto](../README.md)).
+
 - Proyecto: Alquimistas del Éxito
 - Bot de proyecto: `Alquimistas del Éxito` (`grok-alquimistas`)
 - Franja: 18:00 - 24:00 ART

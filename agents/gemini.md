@@ -1,5 +1,7 @@
 # Perfil de capacidades: Gemini
 
+> **Desde el 2026-12-23** Gemini no tiene un lugar fijo en el circuito: entra solo si David lo pide para algo puntual ([PROTOCOL.md](../PROTOCOL.md) §1). Donde este perfil habla de pilares, franjas, `Coordinador` o bots de proyecto, es historial.
+
 ```yaml
 agente: gemini
 estado: COMPLETO

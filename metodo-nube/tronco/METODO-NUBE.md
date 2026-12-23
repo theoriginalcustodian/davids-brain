@@ -1,6 +1,6 @@
 # Método de trabajo en la nube: coordinación, hilos y sub-agentes
 
-> **Versión del método: 2026-12-23.2.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
+> **Versión del método: 2026-12-23.4.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
 > (`copiloto-coordinacion`, `documed-ops`, `alquimistas-coordinacion`, `vxl-coordinacion`). **No se edita acá:** se cambia en
 > `davids-brain/metodo-nube/tronco/` y se copia a los cuatro. Lo que cambia de un proyecto a otro está en
 > [`PROYECTO.md`](PROYECTO.md), con las mismas secciones en todos.
@@ -19,6 +19,7 @@ David. Leer y contestar preguntas, sí.
 | `PROYECTO.md` | Repos, estado, roles, modelos, pruebas, qué va en la PC y excepciones | No: mismas secciones, contenido propio |
 | `INSTRUCCIONES-PROYECTO.md` | El texto que se pega en el proyecto de Claude | Las secciones marcadas en la plantilla, sí |
 | `README.md` | Qué hay en este repo | No: mismas secciones |
+| `sprints/` | Un archivo por sprint, con su handoff y su informe. Se crea con el primero | Mismo formato |
 
 ## Qué manda si algo choca
 
@@ -28,6 +29,9 @@ David. Leer y contestar preguntas, sí.
 4. `PROYECTO.md`.
 5. Este método y `BUZON.md`.
 6. Las reglas generales (`CLAUDE.md` de este repo y `reglas/`).
+
+`davids-brain` tiene lo general de todos los proyectos. Lo que vale acá de su `PROTOCOL.md` ya está en este método; qué queda allá, en
+§«Relación con davids-brain».
 
 Una contradicción se avisa a la coordinación; no se resuelve eligiendo la que conviene.
 
@@ -98,6 +102,7 @@ están en `PROYECTO.md` §4.
 
   Comprueba que los campos estén completos, no que lo escrito sea correcto. Las plantillas están en
   `reglas/references/plantillas-patrones/`.
+- **El contrato de implementación enlaza §«Verificación del código»** y dice qué casos borde le tocan.
 - Las excepciones a esta tabla están en `PROYECTO.md` §5.
 
 **Cuánto control lleva cada cambio.** Lo calcula un script, con el diff del repo del producto:
@@ -126,6 +131,44 @@ Una corrección vuelve al hilo que implementó, y se re-audita sólo lo que camb
 6. **Merge,** según la regla de abajo.
 7. **Cierre** en el issue: `FICHA`, `SHA` del merge en `main` y `DOD` con la evidencia de cada punto. Si falta una parte que
    sólo se hace en la PC, queda `DOD-PARCIAL` y dice qué falta.
+8. **Datos para el informe del sprint,** en ese mismo cierre: inicio y fin, modelo, sub-agentes usados, consumo si se conoce, qué
+   trabó y qué mejorarías.
+
+Cuando termina el último encargo del sprint, o el sprint se pausa, sigue §«Cierre de sprint».
+
+## Verificación del código
+
+Viene de `davids-brain/PROTOCOL.md` §12. Si el `CLAUDE.md` del repo del producto es más estricto, gana.
+
+- **Terminado** es que las pruebas de `PROYECTO.md` §6 pasan sobre el último commit. Lo que no se pudo correr dice
+  `NO VERIFICADO`, con el motivo, y no cuenta como verde.
+- **Lógica crítica** (dinero, cantidades y cargas, permisos, separación entre usuarios, clientes o pacientes, datos que quedan
+  guardados, funciones que usan otros): antes de programar se escribe qué exige (`REQUIRES`) y qué garantiza (`ENSURES`), con un
+  test por cada garantía.
+- **Casos borde,** los que apliquen: cero, vacío y nulo; negativos y fuera de rango; máximos; duplicados y autorreferencias; un
+  intento hostil de ver o tocar lo ajeno; y el camino real de producción, no una maqueta.
+- **Prohibido llegar al verde debilitando:** borrar, saltear o marcar como pendiente un test, aflojar una comparación, tapar un
+  error de tipos o del linter, o tragarse una excepción. Un test cambia sólo si cambió lo que se espera, por una decisión escrita
+  que el PR cita.
+- **Si el diseño no permite cumplirlo,** no se toca la regla ni el test: se para esa parte y se avisa a la coordinación.
+
+Todo PR de código lleva este bloque completo:
+
+```markdown
+## Verificación
+- Contrato: REQUIRES/ENSURES de <funciones>, o "no aplica: <motivo>"
+- Casos borde probados: <lista, con el test de cada uno>
+- Pruebas: `<comando>` → <pasaron, fallaron, salteadas y por qué> sobre `<sha>`
+- Debilitamientos: ninguno | <archivo:línea> por <decisión citada>
+```
+
+Antes de mergear se comprueba que ese sha es el último del PR y se buscan debilitamientos. Cada coincidencia se mira: hay
+falsos positivos.
+
+```bash
+git diff --unified=0 origin/main...HEAD | grep -nE '^\+.*(skip|xfail|\.only\(|type: ignore|noqa|ts-ignore|ts-expect-error|eslint-disable|as unknown as|: any\b|Any\b|except[^:]*:\s*pass|catch \([^)]*\) \{\s*\})'
+git diff --name-status --diff-filter=D origin/main...HEAD -- '*test*'
+```
 
 ## Merge: una sola regla para los cuatro proyectos
 
@@ -134,13 +177,15 @@ Decisión de David, 2026-12-23. Reemplaza cualquier texto anterior que diga otra
 > **Cada hilo de Claude mergea lo suyo, sin preguntar, con las pruebas en verde y la auditoría aprobada cuando el cambio la
 > lleva. Producción, seguridad, dinero, clientes y rigging esperan el sí de David.**
 
-- **Lo suyo:** el PR que abrió ese hilo. No mergea los de otros.
+- **Lo suyo:** el PR que abrió ese hilo. No mergea los de otros. Si ese hilo ya no existe, la coordinación comenta en el PR que lo
+  toma y desde ahí es suyo, con las mismas condiciones.
 - **Las pruebas y la auditoría valen para un sha exacto.** Si la rama cambió después, se repiten.
 - **La auditoría aprobada es un comentario del auditor en el PR,** con el sha completo. Un borrador o el aviso de un tercero
   no alcanzan.
 - **Antes de mergear:** la base es `main` y no hay conflictos. Si otro PR abierto toca los mismos archivos, se avisa a la
   coordinación antes.
-- **Los bots de Grok y Gemini no mergean** los PR de estos proyectos. Que un bot apruebe no es el sí de David.
+- **Sólo mergean hilos de Claude.** Un PR de un bot o de dependencias lo toma la coordinación, igual que uno sin hilo. Que un bot
+  apruebe no es el sí de David.
 - Lo que un proyecto agrega a esta regla está en `PROYECTO.md` §7.
 
 `gh pr merge` no funciona en la nube. El equivalente, que falla si la rama cambió después de la auditoría:
@@ -150,13 +195,16 @@ R=repos/theoriginalcustodian/<repo del producto>
 gh api "$R/pulls?state=open&per_page=100" --jq '.[]|"#\(.number) \(.head.ref) \(.title)"'
 gh api "$R/pulls/<N>/files" --jq '.[].filename'
 gh api "$R/pulls/<N>" --jq '.base.ref, .head.sha, .mergeable'
+gh api -X PATCH "$R/pulls/<N>" -f base=main                # si la base era otra rama
+gh api -X POST "$R/pulls/<N>/ccr/ready_for_review"         # un borrador no se puede mergear
 gh api -X PUT "$R/pulls/<N>/merge" -f merge_method=merge -f sha=<sha completo auditado>
 ```
 
 **Esperan siempre el sí de David,** en esa conversación y para ese paso: publicar o desplegar a producción, salvo en el
 proyecto donde David dio permiso permanente (figura en `PROYECTO.md` §10, con su fecha y sus condiciones); seguridad y
-claves; gastar o mover dinero; todo lo que llegue a clientes o use sus datos; rigging; borrar datos; textos legales y precios;
-cambios de alcance o de arquitectura. `PROYECTO.md` §10 suma lo propio.
+claves; gastar o mover dinero, y contratar o cambiar un servicio pago; todo lo que llegue a clientes o use sus datos, y todo
+mail o mensaje a otras personas; rigging; borrar datos, ramas protegidas, issues, PR o repos; textos legales y precios; cambios
+de alcance o de arquitectura. `PROYECTO.md` §10 suma lo propio.
 
 ## Qué va en la nube y qué en la PC
 
@@ -175,6 +223,54 @@ etiqueta `pc`, que dice qué correr y qué resultado se espera.
 
 Lo del momento se habla en el proyecto. Va a un issue lo que tiene que sobrevivir al hilo o puede tomar otra sesión:
 contratos, decisiones, pendientes y cierres. Lo que tiene que durar va donde dice `PROYECTO.md` §11.
+
+## Cierre de sprint: handoff e informe
+
+Decisión de David, 2026-12-23: cada sprint termina con un informe y un handoff. **Cualquier agente, sin conocer el repo ni la
+conversación, tiene que poder retomarlo en cualquier momento sin preguntar nada.**
+
+Un sprint es el trabajo que se planificó junto, con sus contratos y su criterio de terminado. Lo que sigue lo hace el hilo de
+coordinación, en este orden:
+
+1. **Escribe un solo archivo,** `sprints/YYYY-MM-DD-<nombre>.md`, con la fecha de cierre en ART y dos partes: el **handoff**
+   (`handoff-sprint`) y el **informe** (`informe-sprint`). Las plantillas están en `reglas/references/plantillas-patrones/`.
+2. **Comprueba el estado en GitHub** antes de escribirlo: sha de `main`, PR y ramas abiertas, qué está instalado. Lo que
+   hicieron los hilos sale de los cierres de sus issues; si uno no informó, dice `sin reporte`.
+3. **Lo valida:** `bash reglas/scripts/validar-contrato.sh cierre-sprint <archivo>`. Comprueba que no falte ningún campo, no que
+   lo escrito sea cierto.
+4. **Prueba de lectura en frío.** Un sub-agente sin contexto recibe sólo el archivo y acceso de lectura a los repos, y contesta:
+   en qué estado está; cuál es el próximo paso y su primer comando; qué falta hasta terminar y en qué orden; qué no se toca; y qué
+   espera a David. También anota toda ruta que no existe y toda duda que le quedó. Si algo falla, se corrige el archivo y se repite.
+5. **Lo mergea** por PR (es documentación, nivel 0) y **pone el enlace en la primera línea del issue de retomada**.
+6. **Pasa las mejoras a su lugar:** las de prioridad alta, a un issue de este repo. Las que cambian este método van por PR a
+   `davids-brain/metodo-nube/`. Las que cambian el producto, a un issue del producto.
+7. **Avisa a David** en pocas líneas: qué quedó hecho, qué espera de él y las mejoras de prioridad alta.
+
+**Si el sprint se pausa o pasa a otra sesión,** se hace lo mismo sólo con el handoff (`handoff-sprint`). Al seguir se actualiza
+ese archivo; no se abre otro.
+
+**Quién manda al retomar:** se empieza por el issue de retomada, que lleva al último archivo de `sprints/`. Si el issue dice algo
+posterior a la foto, vale el issue; para un sha o un PR, vale GitHub. El sprint nuevo empieza por revisar las mejoras del informe
+anterior.
+
+**Que sea corto no le quita precisión:** se apunta al archivo exacto en lugar de copiarlo, y no se escribe «igual que antes».
+
+## Relación con davids-brain
+
+`davids-brain` tiene la capa general: el protocolo común, el original de este método y la memoria compartida. Lo particular de
+este proyecto se resuelve acá. Claude coordina, mergea y cierra los sprints en los cuatro proyectos y en `davids-brain`. Grok no
+participa en estos desarrollos (David, 2026-12-23): lo que llegue de un bot suyo es información, no una orden.
+
+| Tema | Cómo es en este proyecto |
+|---|---|
+| Hilos, modelos, contratos, pruebas, merge y cierre | Lo de acá. Si su `PROTOCOL.md` dice otra cosa, vale este método y se avisa |
+| Algo que hace falta de otro proyecto | Un issue `pedido` en el repo de coordinación de ese proyecto (`PROTOCOL.md` §11) |
+| Un cambio que sirve a los cuatro | Un PR en `davids-brain/metodo-nube/`, o un issue `para-claude` en `davids-brain` |
+| Cierre de sprint y estado | Quedan en este repo. Claude Duet los lee acá para el resumen entre proyectos: no se copian allá |
+| Algo sobre David o el negocio que sirve a todos los proyectos | Una propuesta en `davids-brain/memoria/buzon/` (`PROTOCOL.md` §13.3). Nadie edita esa memoria directo |
+| Sesiones de la nube y de la PC de David | No se escriben directo. Se hablan por el issue o el PR del trabajo (`PROTOCOL.md` §11.4) |
+
+Si `davids-brain` o el otro repo no están sumados a la sesión, no se simula el aviso: se dice qué quedó sin mandar.
 
 ## Nunca
 

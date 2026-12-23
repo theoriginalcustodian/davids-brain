@@ -1,5 +1,7 @@
 # Tareas: VXL
 
+> **Historial, sin actualizar desde el 2026-12-23.** El estado vivo está en theoriginalcustodian/vxl-coordinacion#1 ([dónde se coordina cada proyecto](../README.md)).
+
 Franja: 00:00 - 06:00 ART
 Bot: `VXL`
 
