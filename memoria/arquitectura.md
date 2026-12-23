@@ -12,8 +12,10 @@ Según David, todo lo que desarrolla tiene estos cuatro. [David, 2026-12-23]
 | --- | --- | --- |
 | Base de datos | Un Supabase self-hosted | [supabase-self-host-blueprint](https://github.com/theoriginalcustodian/supabase-self-host-blueprint) |
 | Backend | Uno, con Temporal | [Temporal](https://github.com/theoriginalcustodian/Temporal) |
-| Graph RAG | Uno. **Motor por defecto sin confirmar:** Graphity o Zep | [graphity-memory](https://github.com/theoriginalcustodian/graphity-memory), si es Graphity |
-| Frontend | Uno | Sin identificar |
+| Graph RAG | Uno, con Graphity | [graphity-memory](https://github.com/theoriginalcustodian/graphity-memory) |
+| Frontend | El de cada app: web, app móvil o ambos | No hay: cada app arma el suyo |
+
+Una app puede ser solo móvil y no tener frontend web. No se agrega uno por defecto. [David, 2026-12-23]
 
 ## Infraestructura
 
@@ -30,8 +32,6 @@ Según David, todo lo que desarrolla tiene estos cuatro. [David, 2026-12-23]
 
 ## Sin confirmar por David
 
-- Si el motor de graph RAG por defecto es Graphity o Zep. `memoria/negocio.md` nombra a Zep para la memoria de agentes; `metodo-nube/tronco/reglas/STACK.md` pone a Graphity como estándar.
-- Cuál es el blueprint de frontend, si existe.
-- Que los cuatro repos enlazados sean los que considera sus blueprints. Se identificaron por su contenido y por lo que ya citaba este repo.
+- Que `supabase-self-host-blueprint`, `Temporal` y `fleet-platform` sean los que considera sus blueprints. Se identificaron por su contenido y por lo que ya citaba este repo.
 
-Fuente de las líneas marcadas «David, 2026-12-23»: mensaje suyo en el proyecto David Brain, 19:07 ART.
+Fuente de las líneas marcadas «David, 2026-12-23»: mensajes suyos en el proyecto David Brain, 19:07 ART (pilares, servidores y backups) y 19:27 ART (Graphity y frontend).
