@@ -4,4 +4,4 @@ Una línea por propuesta del buzón procesada, la más nueva arriba. La agrega q
 
 Formato: `- YYYY-MM-DD · memoria/buzon/<archivo> · aplicada | descartada | espera a David · <archivo de memoria tocado o motivo>`
 
-Todavía no hubo consolidaciones.
+- 2026-12-23 · memoria/buzon/2026-12-23-1105-claude-duet.md · aplicada · memoria/negocio.md

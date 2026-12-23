@@ -25,4 +25,4 @@ Misma regla que `memoria/david.md`: solo lo dicho o confirmado por David, con fu
 
 - Las tres prioridades de código (diciembre de 2026): DocuMed, VXL y Copiloto Emprendedor. [David a Claude Duet, 2026-12-19]
 - Pasar la operación a la nube de a poco, delegando la coordinación en Claude Duet, empezando por esos tres. [David a Claude Duet, 2026-12-19]
-- Trabajo conjunto con Grok y Gemini a través de este repositorio. [David a Claude Duet, 2026-12-19]
+- Claude coordina y mergea en los cuatro proyectos y en `davids-brain`. Grok queda fuera de estos desarrollos. [David a Claude, 2026-12-23]
