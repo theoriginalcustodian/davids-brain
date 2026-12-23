@@ -87,6 +87,8 @@ La matriz de ruteo está en [PROTOCOL.md](PROTOCOL.md).
 | 12:00 - 18:00 | DocuMed | [documed](https://github.com/theoriginalcustodian/documed) | `Gestión Documed` |
 | 18:00 - 24:00 | Alquimistas del Éxito | [alquimistas-del-exito](https://github.com/theoriginalcustodian/alquimistas-del-exito) | `Alquimistas del Éxito` |
 
+La coordinación del día a día de cada uno vive en su propio repo: [projects/README.md](projects/README.md) dice dónde y por dónde retomar.
+
 ## Inicio rápido
 
 0. Empezá por el índice: [INDEX.md](INDEX.md). Abrí solo lo que tu tarea necesita.
