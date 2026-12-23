@@ -4,7 +4,7 @@ Acá vive el original de cómo trabaja Claude en los cuatro proyectos. Cada repo
 
 | Proyecto | Repo de coordinación (privado) | Producto |
 | --- | --- | --- |
-| Copiloto del Emprendedor | `copiloto-coordinacion` | `copiloto-emprendedor` (público) |
+| Copiloto del Emprendedor | `copiloto-coordinacion` | `copiloto-emprendedor` |
 | DocuMed | `documed-ops` | `documed` |
 | Alquimistas del Éxito | `alquimistas-coordinacion` | `alquimistas-del-exito` |
 | VXL Lighting | `vxl-coordinacion` | `vxl-lighting`, `vxl-plataforma` |
