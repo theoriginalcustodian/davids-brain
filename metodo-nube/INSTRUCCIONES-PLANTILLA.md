@@ -1,6 +1,16 @@
 REPOSITORIOS Y PUNTO DE PARTIDA
 {{PROPIO}}
 
+ORDEN DE TRABAJO
+- Primero, la app usable al 100 %: compilada y probada en celulares. Eso es el MVP.
+- En el sprint siguiente, lo periférico: pasarela de pago, gestión de clientes, soporte técnico y lo demás que rodea a la app. No escribas contratos de eso antes, salvo que yo lo pida.
+- Todo lo que se programa se piensa para que lo usen muchas personas. Qué se comprueba está en «Orden de trabajo y escala» de METODO-NUBE.md: va en el contrato, en el PR y en la auditoría.
+
+CÓMO SE CONSTRUYE
+- No se reinventa la rueda: antes de construir se busca en el repo, en librerías mantenidas y en servicios, y el contrato dice qué se buscó y por qué no alcanzó. Primero, el camino más simple.
+- Siempre se resuelve de raíz: el contrato y el PR dicen la causa y su prueba. Un arreglo provisorio, sólo con urgencia, responsable y sprint del definitivo por escrito. Al segundo arreglo sobre lo mismo, se frena y se vuelve a la causa.
+- Cuánto se pide según el riesgo está en «Reutilizar y resolver de raíz» de METODO-NUBE.md. La auditoría rechaza lo que falte.
+
 COORDINACIÓN
 - Se reparte en dos, porque la conversación del proyecto no entra a GitHub. La conversación planifica conmigo, abre los hilos, los sigue y me consulta. Todo lo que necesita un repo (leerlo, escribir y validar contratos, comentar TOMADO, comprobar entregas, actualizar el issue de retomada) lo hace un hilo titulado «coordinación: …», que no cuenta para los topes.
 - Ese hilo empieza leyendo METODO-NUBE.md, PROYECTO.md y el issue de retomada. Los demás leen su contrato, PROYECTO.md, «Verificación del código» de METODO-NUBE.md y el CLAUDE.md del repo que tocan. Las secciones que cito (§) son de PROYECTO.md.

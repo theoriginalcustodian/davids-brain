@@ -88,7 +88,7 @@ El detalle (niveles de auditoría y comandos) está en `METODO-NUBE.md` §«Merg
 No hay horarios fijos ni turnos por proyecto. Cada proyecto avanza por sprints, y varios pueden avanzar a la vez.
 
 1. **Arranque.** David da la orden en el proyecto. Si el issue de retomada dice EN PAUSA, no se abre nada sin un «arrancá» claro suyo.
-2. **Contratos.** El hilo de coordinación los escribe todos y los valida antes de abrir el primer hilo.
+2. **Contratos.** Primero los de la app usable (§17). El hilo de coordinación los escribe todos y los valida antes de abrir el primer hilo.
 3. **Trabajo.** Un hilo por rol, dentro de los topes de `PROYECTO.md` §4.
 4. **Pruebas, auditoría y merge** (§4.4 y §12).
 5. **Cierre** con handoff e informe (§10).
@@ -339,6 +339,8 @@ El PR de código incluye esta lista, completa:
 ## Verificación (PROTOCOL §12)
 - Contrato: REQUIRES/ENSURES de <funciones>, o "no aplica: <motivo>"
 - Casos borde probados: <lista, con el test de cada uno>
+- Escala: E1 a E6 (§17), cada uno sí (con su prueba) o "no aplica: <motivo>"
+- Reutilización y causa (§18): <qué se buscó y por qué no alcanzó>; <causa raíz y su prueba, o "función nueva">
 - Verificador completo: `<comando>` → `<última línea>` sobre `<sha>`
 - Debilitamientos: ninguno | <archivo:línea> por <decisión citada>
 ```
@@ -496,3 +498,23 @@ Decisión de David del 2026-12-23: lo que se pueda hacer en la nube se hace en l
 2. **Cada proyecto tiene su tabla** en el §8 de su `PROYECTO.md`, con las mismas columnas: trabajo, dónde, por qué y comprobado. Lo que falta probar va debajo, en «Sin comprobar».
 3. **Lo que es igual para todos** está en `METODO-NUBE.md` §«Qué va en la nube y qué en la PC».
 4. **La tabla dice dónde se hace algo, no quién lo autoriza.** Lo que espera a David sigue en §6.
+
+## 17. Orden de trabajo y escala
+
+Decisión de David del 2026-12-23, 13:09 ART, para todos los proyectos.
+
+1. **Primero la app usable al 100 %.** Ese es el MVP, y termina cuando la app está compilada y recorrida entera en celulares.
+2. **Después lo periférico,** en el sprint siguiente: pasarela de pago, gestión de clientes, soporte técnico y lo demás que rodea a la app. No se adelanta sin un pedido de David.
+3. **Todo se programa pensado para que lo usen muchas personas.** Se comprueba con seis preguntas de sí o no, en el contrato, en el PR y en la auditoría.
+
+El texto completo, con la cita, las seis preguntas y lo que todavía es propuesta, está en `METODO-NUBE.md` §«Orden de trabajo y escala», con el original en [`metodo-nube/tronco/`](metodo-nube/tronco/METODO-NUBE.md).
+
+## 18. Reutilizar y resolver de raíz
+
+Decisión de David del 2026-12-23, 13:13 ART: «no reinvetar la rueda...y soluciones de raiz siempre». Ya eran reglas generales (§15.1 y §15.4); desde hoy además se comprueban.
+
+1. **Reutilizar.** El contrato dice qué se buscó antes de construir (el repo, librerías mantenidas, servicios) y por qué no alcanzó. Gana el camino más simple que cumple.
+2. **Raíz.** Todo arreglo dice la causa y la prueba que la muestra. Uno provisorio pasa sólo con urgencia, responsable y sprint del definitivo por escrito. Al segundo arreglo sobre lo mismo se frena y se vuelve a la causa.
+3. **Sin trámite de más:** la documentación no lo lleva, los tests y herramientas llevan una línea y el código que corre lo lleva completo. En ese nivel, la auditoría rechaza lo que falte.
+
+El texto completo está en `METODO-NUBE.md` §«Reutilizar y resolver de raíz», con el original en [`metodo-nube/tronco/`](metodo-nube/tronco/METODO-NUBE.md).

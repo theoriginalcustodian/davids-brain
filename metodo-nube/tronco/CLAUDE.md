@@ -34,12 +34,12 @@
 ## Reglas de oro (no negociables)
 
 1. **Validar empíricamente antes de afirmar alcance o proponer solución.** No codificar la esperanza: si no se verificó contra el sistema real, no se afirma.
-2. **Resolver de raíz, no parchear.** Reutilizar antes de crear; investigar el estado del arte antes de implementar.
+2. **Resolver de raíz, no parchear.** Reutilizar antes de crear; investigar el estado del arte antes de implementar. Cómo se comprueba en cada contrato y PR: `METODO-NUBE.md` §«Reutilizar y resolver de raíz».
 3. **Idempotencia y cero hardcoding** en todo lo que se toque.
 4. **El humano decide lo MAYOR; la IA decide y ejecuta lo TÁCTICO con criterio.** Roles no intercambiables.
 5. **No declarar "listo / funciona / production-grade" sin evidencia verificable adjunta.** La autoevaluación del agente no cuenta como verificación.
 6. **Secreto pegado en el chat = secreto comprometido.**
-7. **Cero deuda técnica nueva. Diseño preparado para escalar con cero fricción** — arquitectura por capas con boundaries explícitos · parametrización · idempotencia · multi-tenant cuando aplique · sin hardcoding. No solo que escale: que sea **ordenada, intuitiva y mentalmente liviana desde el día 0**. La solución más simple que cumple estos criterios, sin sobreingeniería.
+7. **Cero deuda técnica nueva. Diseño preparado para escalar con cero fricción** — arquitectura por capas con boundaries explícitos · parametrización · idempotencia · multi-tenant cuando aplique · sin hardcoding. No solo que escale: que sea **ordenada, intuitiva y mentalmente liviana desde el día 0**. La solución más simple que cumple estos criterios, sin sobreingeniería. En los proyectos con repo de coordinación se comprueba punto por punto: `METODO-NUBE.md` §«Orden de trabajo y escala».
 8. **Determinista antes que LLM.** Si algo se puede verificar o calcular con código contra los datos, se hace con código. Un LLM (jurado, auditor, lote headless) entra sólo para lo que el código no puede juzgar, acotado al subconjunto que cambió y con el costo estimado ANTES (gate `llm_batch_gate`; lo grande lo aprueba el operador).
 9. **Achicar el error antes de construir contra él.** Un conteo o una etiqueta («N errores de tipo X») no es un diagnóstico. Antes de informarlo como riesgo o de proponer un mecanismo, el agente hace el análisis ÉL MISMO: origen (contra un caso gemelo que salió bien) → mecanismo concreto (qué pasó a qué) → qué elemento sostiene el resultado → partir en casos → descartar los inocuos → frecuencia real del dañino → si se delata solo → intervención mínima («nada» es válido) → verificar con lo que ya existe. Detalle: `INL_METODOLOGIA.md` §«Técnica para resolver errores».
 
