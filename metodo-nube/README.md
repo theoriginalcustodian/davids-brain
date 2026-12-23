@@ -34,6 +34,8 @@ Lo propio de cada proyecto (roles, carpetas, modelos, pruebas, qué va en la nub
 | §14 trabajo en paralelo | `METODO-NUBE.md` §«Los tres niveles» y `PROYECTO.md` §4, que mandan si difieren |
 | §15 reglas macro | `METODO-NUBE.md` §«Reglas macro», `CLAUDE.md` y `reglas/INL_METODOLOGIA.md` |
 | §16 nube y PC | `METODO-NUBE.md` §«Qué va en la nube y qué en la PC» y `PROYECTO.md` §8 |
+| §17 orden de trabajo y escala | `METODO-NUBE.md` §«Orden de trabajo y escala», los campos «Etapa» y «Escala» de `encargo-construccion` y el bloque «Orden de trabajo» de las instrucciones |
+| §18 reutilizar y resolver de raíz | `METODO-NUBE.md` §«Reutilizar y resolver de raíz», los campos «Qué se buscó antes» y «Causa raíz» de `encargo-construccion` y el bloque «Cómo se construye» de las instrucciones |
 | §1, §2, §3, §8 y §9: roles generales, niveles, ruteo, perfiles y estado de todos | No se copian: son de la coordinación entre proyectos. Dentro de cada uno, los roles y modelos están en `PROYECTO.md` §3 y §4 |
 | §5 ciclo de trabajo | `METODO-NUBE.md`, del contrato al cierre |
 
@@ -68,3 +70,5 @@ Nunca se edita una copia directamente: el próximo cambio la pisaría.
 - 2026-12-23: los cuatro heredan los protocolos de `davids-brain`, y el informe de cierre es por sprint, con un handoff que cualquier agente pueda retomar sin conocer el repo. Reemplaza al informe por franja.
 - 2026-12-23, 10:45 ART: `davids-brain` queda en coherencia con los cuatro repos y solo con la capa general. Los merges los hace Claude, también en `davids-brain`. Grok queda fuera de estos desarrollos. Lo particular de cada repo se ve en cada repo.
 - 2026-12-23, 11:07 ART: se suman las reglas macro de la configuración global de la PC y la tabla de nube y PC, y quedan en pausa las franjas y el informe en página. Lo que se pueda hacer en la nube se hace en la nube.
+- 2026-12-23, 13:09 ART: en todos los repos, primero la app usable al 100 %, compilada y probada en celulares; lo periférico (pagos, gestión de clientes, soporte técnico) pasa al sprint siguiente, y todo se programa pensado para escalar. Reemplaza lo que había dicho a las 13:03, con pagos y gestión de clientes dentro del MVP.
+- 2026-12-23, 13:13 ART: no reinventar la rueda y resolver siempre de raíz pasan a los protocolos y a las instrucciones. Ya estaban como regla general, traídas de la configuración de la PC, pero nada las comprobaba: ahora van en el contrato, en el PR y en la auditoría.

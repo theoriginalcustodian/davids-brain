@@ -1,6 +1,6 @@
 # Método de trabajo en la nube: coordinación, hilos y sub-agentes
 
-> **Versión del método: 2026-12-23.5.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
+> **Versión del método: 2026-12-23.6.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
 > (`copiloto-coordinacion`, `documed-ops`, `alquimistas-coordinacion`, `vxl-coordinacion`). **No se edita acá:** se cambia en
 > `davids-brain/metodo-nube/tronco/` y se copia a los cuatro. Lo que cambia de un proyecto a otro está en
 > [`PROYECTO.md`](PROYECTO.md), con las mismas secciones en todos.
@@ -34,6 +34,77 @@ David. Leer y contestar preguntas, sí.
 §«Relación con davids-brain».
 
 Una contradicción se avisa a la coordinación; no se resuelve eligiendo la que conviene.
+
+## Orden de trabajo y escala
+
+Decisión de David, 2026-12-23, 13:09 ART, para los cuatro proyectos:
+
+> «primero se termina el mvp [...] para que podamos compilar la app y probarla en celulares [...] el mvp es solo la app usable 100% sin
+> todo el resto - lo periferico a la app gestion clientes...soporte techico...pasarela de pago etc pasa al siguiente sprint [...] todo lo
+> que programemos debe estar pensado para escalar»
+
+| Etapa | Qué entra | Cuándo está terminada |
+|---|---|---|
+| 1. **App usable** (el MVP) | Lo que una persona hace dentro de la app, de punta a punta | Compilada, instalada y recorrida entera en celulares, sin ayuda ni scripts, con evidencia de cada criterio del roadmap. Si es una web, abierta en el navegador del celular |
+| 2. **Lo periférico** (el sprint siguiente) | Lo que sirve para vender, administrar y atender la app: pasarela de pago, gestión de clientes, soporte técnico y demás | La define su propio roadmap |
+
+- **Mientras la etapa 1 no cierre, no se escriben contratos de la 2,** salvo que David lo pida. Lo periférico que ya está hecho queda como está.
+- **Abrir la app a usuarios reales** no es parte de la etapa 1: lo decide David.
+- **Lectura de Claude, sin confirmar:** si el producto trae como función propia cobrarles a los clientes del usuario o llevar su lista, eso
+  es la app. Lo periférico es cobrarle, administrarlo y atenderlo a él. El roadmap de cada proyecto dice qué cae de cada lado.
+
+**Propuesta de la coordinación, que David todavía no contestó.** Se trabaja así hasta que diga otra cosa:
+
+1. El ingreso, los permisos y la separación de datos entre usuarios son parte de la etapa 1.
+2. Escalar es diseño de base y de código. No se contrata ni se agranda infraestructura antes de necesitarla.
+
+### Pensado para escalar: se contesta con sí o no
+
+Vale para lo que el cambio agrega o toca. Lo viejo que no cumple va a un issue, no a este PR.
+
+| # | Pregunta | Cómo se prueba |
+|---|---|---|
+| E1 | ¿Cada consulta, archivo y tarea se limita al usuario de la sesión? | Un test en el que otro usuario lo intenta y no puede |
+| E2 | ¿Toda lista que crece tiene límite o paginado, y un índice para su filtro? | Un test con más filas que el límite, y el índice en la migración |
+| E3 | ¿Funciona igual con dos copias del servicio a la vez? Nada que deba durar vive en la memoria ni en el disco de una | Se señala dónde se guarda cada dato |
+| E4 | ¿Repetir el pedido no duplica nada? Reintento, doble toque o aviso repetido | Un test que lo manda dos veces |
+| E5 | ¿Lo lento o caro corre fuera del pedido, con tiempo máximo y tope por usuario? | Un test del tope y otro del corte |
+| E6 | ¿Clientes, direcciones, límites y precios salen de configuración o de la base? | Una búsqueda en el diff |
+
+- **En el contrato:** los campos «Etapa» y «Escala» de `encargo-construccion`. El validador rechaza el contrato que no los trae. Uno
+  escrito antes de esta versión suma los campos nuevos si todavía no se mandó.
+- **En el PR:** la línea «Escala» del bloque «Verificación».
+- **En la auditoría de nivel 2:** «Qué comprobar» incluye los puntos del contrato y los que el auditor vea que faltan. Un «no» es
+  RECHAZAR.
+- `no aplica` lleva siempre su motivo. Si cumplir un punto pide contratar algo o cambiar la arquitectura, se para esa parte y se le
+  pregunta a David.
+
+## Reutilizar y resolver de raíz
+
+Decisión de David, 2026-12-23, 13:13 ART, para los protocolos y las instrucciones:
+
+> «no reinvetar la rueda...y soluciones de raiz siempre»
+
+Las dos reglas ya estaban, y su texto completo sigue ahí: `CLAUDE.md` §«Reglas de oro», punto 2, y `reglas/INL_METODOLOGIA.md` §«Las 6
+verificaciones antes de proponer» y §«Camino simple primero». Acá va cómo se comprueban.
+
+| Regla | Qué se contesta | No pasa si |
+|---|---|---|
+| **Reutilizar** | Qué se buscó antes de construir y por qué no alcanzó, en este orden: el propio repo, librerías mantenidas y servicios. Y el camino más simple que se descartó, con su motivo | No hay búsqueda, o ya existía algo que servía |
+| **Raíz** | En un arreglo: la causa, con la prueba que la muestra, y los arreglos anteriores sobre lo mismo | Tapa el síntoma, o la causa es una suposición |
+
+- **Un arreglo provisorio** pasa sólo con las tres cosas escritas en un issue: la urgencia, el responsable y el sprint del definitivo.
+- **Al segundo arreglo sobre lo mismo se frena** y se vuelve a la causa antes de tocar código (`reglas/AGENT_OPS.md` §«Tactical drift»).
+- **Una dependencia nueva** lleva su ADR, con licencia y mantenimiento, y cumple las reglas de instalación del repo del producto. Si es
+  un servicio pago, espera el sí de David.
+
+**Cuánto se pide,** según el nivel de riesgo (§«Contratos»), para que no sea un trámite:
+
+| Nivel | Qué lleva |
+|---|---|
+| 0 | Nada |
+| 1 | Una línea en cada campo del contrato y en el PR |
+| 2 | Los campos «Qué se buscó antes» y «Causa raíz» de `encargo-construccion`, que el validador exige; la línea del PR; y los dos puntos en la auditoría. Lo que falte o no se sostenga es RECHAZAR |
 
 ## Reglas macro
 
@@ -99,7 +170,7 @@ están en `PROYECTO.md` §4.
 |---|---|
 | Hilo de implementación | `encargo-construccion` + `despacho` |
 | Agente `mecanico`, dentro de una implementación | una `tarea-mecanica` por tarea |
-| Hilo de auditoría | `despacho`, con la lista cerrada de qué comprobar |
+| Hilo de auditoría | `despacho`, con la lista cerrada de qué comprobar. En nivel 2 incluye escala, reutilización y causa raíz |
 
 - **Dónde van:** un issue de este repo por hilo, con las etiquetas `contrato` y `para:<rol>`. Las tareas mecánicas van dentro
   del issue de su implementación. El de auditoría es aparte y se escribe **al mismo tiempo**, no después de ver el resultado.
@@ -115,7 +186,9 @@ están en `PROYECTO.md` §4.
 
   Comprueba que los campos estén completos, no que lo escrito sea correcto. Las plantillas están en
   `reglas/references/plantillas-patrones/`.
-- **El contrato de implementación enlaza §«Verificación del código»** y dice qué casos borde le tocan.
+- **El contrato de implementación enlaza §«Verificación del código»** y dice qué casos borde le tocan. También su etapa
+  y qué puntos de escala se comprueban (§«Orden de trabajo y escala»), qué se buscó antes de construir y, si es un arreglo, su causa
+  (§«Reutilizar y resolver de raíz»).
 - Las excepciones a esta tabla están en `PROYECTO.md` §5.
 
 **Cuánto control lleva cada cambio.** Lo calcula un script, con el diff del repo del producto:
@@ -171,6 +244,8 @@ Todo PR de código lleva este bloque completo:
 ## Verificación
 - Contrato: REQUIRES/ENSURES de <funciones>, o "no aplica: <motivo>"
 - Casos borde probados: <lista, con el test de cada uno>
+- Escala: E1 a E6, cada uno sí (con su prueba) o "no aplica: <motivo>"
+- Reutilización y causa: <qué se buscó y por qué no alcanzó>; <causa raíz y su prueba, o "función nueva">
 - Pruebas: `<comando>` → <pasaron, fallaron, salteadas y por qué> sobre `<sha>`
 - Debilitamientos: ninguno | <archivo:línea> por <decisión citada>
 ```
@@ -236,6 +311,7 @@ Igual en los cuatro proyectos:
 | Mergear a `main` | Nube |
 | Cerrar el sprint, con informe y handoff | Nube |
 | Entrar a un servidor por SSH | PC: la nube no trae SSH |
+| Probar la app en celulares | PC, o David con su teléfono: hace falta el aparato |
 
 Lo de cada proyecto está en la tabla de `PROYECTO.md` §8, con cuatro columnas: trabajo, dónde, por qué y comprobado. «Comprobado»
 dice cómo se supo: se probó, o se leyó en el repo. Lo que falta probar va debajo, en «Sin comprobar».
