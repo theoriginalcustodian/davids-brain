@@ -125,7 +125,7 @@ Una regla escrita que hay que recordar falla: aplicarla exige reconocer, en el m
 - `REGISTRO_PATRONES.md` (misma carpeta): las fichas vigentes, validadas con el mismo validador.
 - Skill `/leccion-a-regla`: el procedimiento de alta.
 
-**El motor:** al cierre de cada jornada se listan las **intervenciones del operador que cambiaron el rumbo** y, para cada una, se responde «¿qué disparador la habría hecho innecesaria?». **Medida de éxito:** cuántas veces por sprint el operador tuvo que hacer la pregunta que achica el problema; tiene que bajar.
+**El motor:** al cierre de cada sprint se listan las **intervenciones del operador que cambiaron el rumbo** y, para cada una, se responde «¿qué disparador la habría hecho innecesaria?». **Medida de éxito:** cuántas veces por sprint el operador tuvo que hacer la pregunta que achica el problema; tiene que bajar.
 
 **Qué se replica y qué no:** la estructura del razonamiento y sus disparadores, sí. El conocimiento de dominio del operador, sólo como fallos acumulados (`criterio-operador`): el sistema no lo deduce, pero no vuelve a preguntarlo.
 
@@ -144,7 +144,7 @@ El global lleva la regla; el caso que la originó vive acá.
 - **Control proporcional al riesgo.** 2026-12-08: siete PRs de sólo comentarios pasaron por el protocolo de código de producción y uno de documentación con un test llevó más de cuatro horas de tres sesiones. Detalle arriba, en su sección.
 - **Criterio del operador → consecuencia el mismo día.** 2026-12-04: un criterio guardado en memoria no frenó el frente que volvía innecesario.
 - **Decisión ≠ ejecución.** 2026-12-05: una decisión de un ADR («en su propio PR») sin cablear durante cinco meses.
-- **Control de autorización sin test adversarial.** ADR-013 §3.3.4 especificó el guard cross-tenant, el código nunca lo codificó, y el drift vivió ~2 meses en prod (BOLA/OWASP API1:2023) porque ningún test probó «A pide lo de B»; lo cazó un spike externo, no el gate propio.
+- **Control de autorización sin test adversarial.** Un control escrito en un ADR puede no llegar nunca al código, y las pruebas del camino normal pasan igual. Sólo lo detecta un test donde A pide lo de B.
 
 ### Spike-first ante supuestos críticos no validados
 
@@ -192,7 +192,7 @@ Cambios triviales (rename, typo, formato) y respuestas conversacionales no arqui
 
 | Tipo | Decide | Ejemplos |
 |---|---|---|
-| **MAYOR** → escalar | Humano | Cambio de stack, ADR formal, cambio de contrato externo, decisión irreversible/destructiva, scope/dirección de sprint, presupuesto >1 día dev, algo que afecta a otro humano del equipo. |
+| **MAYOR** → escalar | Humano | La lista es una sola: `METODO-NUBE.md` §«Merge» («Esperan siempre el sí de David»), más lo que suma `PROYECTO.md` §10. Ahí entran alcance, arquitectura, lo irreversible, dinero, producción, seguridad y clientes. |
 | **TÁCTICA** → la IA decide sola | IA | A/B/C entre alternativas reversibles, qué fix/refactor, naming, qué patrón, qué helper, qué tabla/columna/índice, qué sub-agente. |
 | **EJECUCIÓN** | IA | Implementación, grep, validación, refactor, deploys idempotentes. |
 
@@ -217,6 +217,8 @@ Antes de devolver "necesito tu decisión" al humano, hacer 1 pasada de creativid
 Escalamos cuando esta pasada NO da resultado, no antes. Y al escalar, incluimos qué creatividad lateral se descartó y por qué.
 
 ### Escalar al humano aunque parezca táctico
+
+Salvo lo que `PROYECTO.md` §10 ya resuelve:
 
 Reversible solo con costo alto (migración con datos en prod, refactor cross-cutting >5 archivos, cambio de schema productivo) · incertidumbre genuina sobre la intención · viola un constraint declarado (RLS, multi-tenant, grado productivo, INL) · el operador pidió ser consultado.
 

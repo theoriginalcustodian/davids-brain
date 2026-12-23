@@ -24,6 +24,8 @@ Esta skill **NO duplica** los pattern docs existentes — los referencia. Cuando
 
 ## Pilar 0 — Headless (`claude -p`), no inline (`Agent`)
 
+> **Vale sólo en la PC.** En la nube cada hilo usa sus sub-agentes (`METODO-NUBE.md` §«Los tres niveles»).
+
 > Instrucción directa del operador, 2026-07-25: *«los subagentes toman control de la sesión y
 > empiezan a escribir en la terminal esta… para todo lo que sea sub agentes usaremos headless, no
 > inline.»* El `Agent` tool corre DENTRO de esta sesión y su actividad se renderiza en la misma
@@ -44,7 +46,6 @@ claude -p "<prompt self-contenido, igual que le darías a un Agent>" \
   --model haiku \                            # haiku|sonnet|opus — Pilar 5 decide cuál
   --output-format json \                     # parseable; --json-schema si necesitás schema forzado
   --allowedTools "Read,Grep,Glob" \          # el equivalente headless del glob exclusivo
-  --permission-mode bypassPermissions \      # -p no tiene AskUserQuestion mid-flight — sin esto, cuelga
   --add-dir "<scope>" \
   > /path/al/output.json 2>&1
 ```

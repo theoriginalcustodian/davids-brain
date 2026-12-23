@@ -18,7 +18,7 @@ Acá vive el original de cómo trabaja Claude en los cuatro proyectos. Cada repo
 | `proyectos.json` | Los cuatro repos, las etiquetas comunes, las secciones obligatorias y las excepciones declaradas |
 | `comparar.py` | Compara los cuatro repos con esta versión |
 
-Lo propio de cada proyecto (roles, carpetas, modelos, pruebas, qué va en la PC, excepciones) **no está acá**: está en el `PROYECTO.md` de su repo, con las mismas 13 secciones en los cuatro.
+Lo propio de cada proyecto (roles, carpetas, modelos, pruebas, qué va en la nube y qué en la PC, excepciones) **no está acá**: está en el `PROYECTO.md` de su repo, con las mismas 13 secciones en los cuatro.
 
 ## Qué hereda cada repo de `PROTOCOL.md`
 
@@ -32,6 +32,8 @@ Lo propio de cada proyecto (roles, carpetas, modelos, pruebas, qué va en la PC,
 | §12 verificación del código | `METODO-NUBE.md` §«Verificación del código» |
 | §13 memoria compartida | `METODO-NUBE.md` §«Relación con davids-brain» |
 | §14 trabajo en paralelo | `METODO-NUBE.md` §«Los tres niveles» y `PROYECTO.md` §4, que mandan si difieren |
+| §15 reglas macro | `METODO-NUBE.md` §«Reglas macro», `CLAUDE.md` y `reglas/INL_METODOLOGIA.md` |
+| §16 nube y PC | `METODO-NUBE.md` §«Qué va en la nube y qué en la PC» y `PROYECTO.md` §8 |
 | §1, §2, §3, §8 y §9: roles generales, niveles, ruteo, perfiles y estado de todos | No se copian: son de la coordinación entre proyectos. Dentro de cada uno, los roles y modelos están en `PROYECTO.md` §3 y §4 |
 | §5 ciclo de trabajo | `METODO-NUBE.md`, del contrato al cierre |
 
@@ -65,3 +67,4 @@ Nunca se edita una copia directamente: el próximo cambio la pisaría.
 - 2026-12-23: Copiloto y DocuMed despliegan sin preguntarle. Está en el §10 de su `PROYECTO.md`, con las condiciones. VXL y Alquimistas siguen esperando su sí.
 - 2026-12-23: los cuatro heredan los protocolos de `davids-brain`, y el informe de cierre es por sprint, con un handoff que cualquier agente pueda retomar sin conocer el repo. Reemplaza al informe por franja.
 - 2026-12-23, 10:45 ART: `davids-brain` queda en coherencia con los cuatro repos y solo con la capa general. Los merges los hace Claude, también en `davids-brain`. Grok queda fuera de estos desarrollos. Lo particular de cada repo se ve en cada repo.
+- 2026-12-23, 11:07 ART: se suman las reglas macro de la configuración global de la PC y la tabla de nube y PC, y quedan en pausa las franjas y el informe en página. Lo que se pueda hacer en la nube se hace en la nube.

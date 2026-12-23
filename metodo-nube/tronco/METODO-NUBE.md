@@ -1,6 +1,6 @@
 # Método de trabajo en la nube: coordinación, hilos y sub-agentes
 
-> **Versión del método: 2026-12-23.4.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
+> **Versión del método: 2026-12-23.5.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
 > (`copiloto-coordinacion`, `documed-ops`, `alquimistas-coordinacion`, `vxl-coordinacion`). **No se edita acá:** se cambia en
 > `davids-brain/metodo-nube/tronco/` y se copia a los cuatro. Lo que cambia de un proyecto a otro está en
 > [`PROYECTO.md`](PROYECTO.md), con las mismas secciones en todos.
@@ -16,7 +16,7 @@ David. Leer y contestar preguntas, sí.
 | `METODO-NUBE.md` | Cómo se reparte, se contrata, se prueba, se mergea y se cierra | Sí |
 | `BUZON.md` | Cómo se manda, se toma y se cierra un pedido; comandos que andan en la nube | Sí |
 | `CLAUDE.md`, `reglas/`, `.claude/` | Reglas generales, plantillas de contrato, validadores, comandos y agentes | Sí |
-| `PROYECTO.md` | Repos, estado, roles, modelos, pruebas, qué va en la PC y excepciones | No: mismas secciones, contenido propio |
+| `PROYECTO.md` | Repos, estado, roles, modelos, pruebas, qué va en la nube y qué en la PC, y excepciones | No: mismas secciones, contenido propio |
 | `INSTRUCCIONES-PROYECTO.md` | El texto que se pega en el proyecto de Claude | Las secciones marcadas en la plantilla, sí |
 | `README.md` | Qué hay en este repo | No: mismas secciones |
 | `sprints/` | Un archivo por sprint, con su handoff y su informe. Se crea con el primero | Mismo formato |
@@ -35,6 +35,19 @@ David. Leer y contestar preguntas, sí.
 
 Una contradicción se avisa a la coordinación; no se resuelve eligiendo la que conviene.
 
+## Reglas macro
+
+Las generales de David valen en los cuatro proyectos (`davids-brain/PROTOCOL.md` §15). El texto completo está en este repo:
+
+| Regla | Cuándo se usa | Dónde está |
+|---|---|---|
+| Las nueve reglas de oro | Siempre | `CLAUDE.md` §«Reglas de oro» |
+| Las seis verificaciones | Antes de proponer un camino o afirmar un alcance | `reglas/INL_METODOLOGIA.md` §«Las 6 verificaciones antes de proponer» |
+| Mayor o táctica | Al tomar una decisión: lo mayor espera a David; lo táctico lo resuelve Claude y lo cuenta | §«Merge», «Esperan siempre el sí de David», y `PROYECTO.md` §10 |
+| Tres preguntas, y primero el camino más simple | Antes de construir una herramienta, un mecanismo o una ronda más | `CLAUDE.md` §«Guardarraíles de colaboración» |
+| Contratos antes de repartir | Antes de abrir el primer hilo; cada archivo compartido tiene un solo dueño | §«Contratos» |
+| De lección a regla | Al cerrar el sprint, ese mismo día | `/leccion-a-regla` y §«Cierre de sprint», paso 6 |
+
 ## Equivalencias
 
 | En la PC | En la nube |
@@ -44,7 +57,7 @@ Una contradicción se avisa a la coordinación; no se resuelve eligiendo la que 
 | Sub-agentes y scripts de cada sesión | Igual: cada hilo usa los suyos |
 | Mensajes entre sesiones | Issues de este repo (`BUZON.md`) |
 | `~/.claude/` (reglas, comandos, agentes, validadores) | `CLAUDE.md`, `reglas/` y `.claude/` de este repo |
-| Hooks | **No corren en la nube.** Los controles se ejecutan a mano, y se dice que fue a mano |
+| Controles automáticos (hooks) | **No corren en la nube.** Los controles se ejecutan a mano, y se dice que fue a mano |
 | Memoria local | Lo que tiene que durar va al repo o a un issue (`PROYECTO.md` §11) |
 | Crones de vigilancia | No hacen falta: el hilo avisa al terminar |
 | Worktrees y checkout compartido | No aplican: cada hilo tiene su clon |
@@ -208,13 +221,27 @@ de alcance o de arquitectura. `PROYECTO.md` §10 suma lo propio.
 
 ## Qué va en la nube y qué en la PC
 
-**Por defecto, en la nube.** Va a la PC sólo lo que cumple al menos una de estas condiciones; la lista de cada proyecto está
-en `PROYECTO.md` §8:
+**Todo va en la nube.** A la PC va sólo lo que tiene un impedimento **comprobado** (David, 2026-12-23). Hay cuatro:
 
 1. **Entra al servidor** (SSH): desplegar, base de producción, logs.
 2. **Usa un aparato o un programa de la PC:** teléfono, consola, Blender.
 3. **Usa una credencial o un archivo que sólo está en la PC.** No se copian a la nube sin que lo decida David.
 4. **Actúa sobre cuentas reales.**
+
+Igual en los cuatro proyectos:
+
+| Trabajo | Dónde |
+|---|---|
+| Planificar, escribir contratos, programar, documentar y auditar | Nube |
+| Mergear a `main` | Nube |
+| Cerrar el sprint, con informe y handoff | Nube |
+| Entrar a un servidor por SSH | PC: la nube no trae SSH |
+
+Lo de cada proyecto está en la tabla de `PROYECTO.md` §8, con cuatro columnas: trabajo, dónde, por qué y comprobado. «Comprobado»
+dice cómo se supo: se probó, o se leyó en el repo. Lo que falta probar va debajo, en «Sin comprobar».
+
+- **Si algo figura en la PC sin un motivo comprobado,** se prueba primero en la nube y se corrige la tabla en el mismo PR.
+- **Si un impedimento desaparece,** ese trabajo pasa a la nube.
 
 **Una tarea mixta se parte en dos.** La nube programa, prueba y mergea; lo de la PC va en un issue de este repo con la
 etiqueta `pc`, que dice qué correr y qué resultado se espera.
