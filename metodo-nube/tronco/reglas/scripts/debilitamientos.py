@@ -3,13 +3,16 @@
 
   python3 debilitamientos.py --repo DIR --base SHA --head SHA
 
-Mira lo agregado desde la base común, menos la documentación:
-  - excepciones tragadas, aunque ocupen varias líneas (Python por árbol de sintaxis; JS y TS por texto);
+Mira el cambio desde la base común, menos la documentación:
+  - excepciones tragadas, aunque ocupen varias líneas (Python por árbol de sintaxis; JS y TS por texto; el resto, sólo
+    si entran en una línea);
   - pruebas salteadas o marcadas como pendientes, y avisos de tipos o del linter silenciados;
-  - pruebas borradas: el archivo entero, o una prueba con nombre que ya no está en ningún archivo del cambio.
+  - pruebas borradas: el archivo entero, o una prueba con nombre que ya no está en ningún archivo de pruebas del cambio.
 
-Salida 0 = nada; 1 = hay candidatos; 2 = no se pudo revisar. Un candidato se mira: puede ser un falso positivo.
-Límite declarado: no detecta una comparación aflojada ni una prueba vaciada. Eso lo mira quien audita.
+Salida 0 = nada; 1 = hay candidatos; 2 = algo no se pudo revisar (los candidatos encontrados se muestran igual).
+Un candidato se mira: puede ser un falso positivo.
+Límite declarado: no detecta una comparación aflojada, una prueba vaciada ni un error que se traga con `return` o
+`continue`. Eso lo mira quien audita.
 """
 from __future__ import annotations
 
@@ -18,16 +21,24 @@ import ast
 import re
 import subprocess
 import sys
+from collections import Counter
 
 DOC = (".md", ".rst")
 JS = (".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts", ".vue", ".svelte")
-RX_PRUEBA = re.compile(r"(^|/)(tests?|__tests__|e2e)/|(^|/)test_[^/]*$|_test\.[^/]+$|\.(test|spec)\.[^/]+$")
-RX_LINEA = re.compile(r"skip|xfail|\.only\(|\.todo\(|\bx(?:it|test|describe)\(|type: ignore|noqa|ts-ignore|ts-nocheck"
-                      r"|ts-expect-error|eslint-disable|as unknown as|: any\b|\bas any\b|\bAny\b|suppress\(")
-_VACIO = r"\{(?:\s|//[^\n]*|/\*.*?\*/)*\}"
+RX_PRUEBA = re.compile(r"test|(^|/)e2e/|\.spec\.", re.I)
+RX_LINEA = re.compile(r"skip|xfail|expectedFailure|\.only\(|\.todo\(|\.fixme\(|\.fails\(|\.failing\("
+                      r"|\bx(?:it|test|describe)\(|(?<![\w.])f(?:it|describe)\("
+                      r"|type: ignore|noqa|nosec|pyright: ?ignore|pylint: ?disable|mypy: ?ignore|suppress\("
+                      r"|ts-ignore|ts-nocheck|ts-expect-error|eslint-disable|biome-ignore"
+                      r"|as unknown as|: any\b|\bas any\b|<any\b|Any\b")
+RX_TRAGADA_EN_LINEA = re.compile(r"except[^:]*:\s*pass|catch\s*(?:\([^)]*\)\s*)?\{\s*\}")
+_VACIO = r"\{(?:\s|;|//[^\n]*\n|/\*(?:[^*]|\*(?!/))*\*/)*\}"
 RX_CATCH = re.compile(r"\bcatch\s*(?:\([^)]*\)\s*)?" + _VACIO
-                      + r"|\.catch\(\s*(?:\([^)]*\)|\w+)\s*=>\s*" + _VACIO + r"\s*\)", re.S)
-RX_NOMBRE = re.compile(r"^\s*(?:async\s+)?def\s+(test_\w+)|\b(?:it|test)(?:\.\w+)*\(\s*(['\"`])(.+?)\2")
+                      + r"|\.catch\(\s*(?:noop|(?:async\s*)?(?:\([^)]*\)(?:\s*:[^={]+)?|\w+)\s*=>\s*(?:"
+                      + _VACIO + r"|null|undefined))\s*\)")
+RX_DEF = re.compile(r"^[ \t]*(?:async[ \t]+)?def[ \t]+(test_\w+)", re.M)
+RX_IT = re.compile(r"\b(?:it|test)(?:\.\w+)*(?:\([^()]*\)|`[^`]*`)?\(\s*(['\"`])(.+?)\1")
+RX_COMENTADA = re.compile(r"^\s*(?://|\*|/\*).*$", re.M)
 
 
 class NoSePudo(Exception):
@@ -43,11 +54,9 @@ def git(repo: str, *args: str) -> str:
 
 def excepciones_tragadas(ruta: str, fuente: str) -> list[tuple[int, int]]:
     """[(primera línea, última línea)] de cada captura que no hace nada."""
-    if ruta.endswith(JS):
+    if not ruta.lower().endswith(".py"):
         return [(fuente.count("\n", 0, m.start()) + 1, fuente.count("\n", 0, m.end()) + 1)
                 for m in RX_CATCH.finditer(fuente)]
-    if not ruta.endswith(".py"):
-        return []
     try:
         arbol = ast.parse(fuente)
     except (SyntaxError, ValueError) as e:
@@ -57,38 +66,69 @@ def excepciones_tragadas(ruta: str, fuente: str) -> list[tuple[int, int]]:
                     for c in n.body)]
 
 
-def nombres(linea: str) -> list[str]:
-    return [m.group(1) or m.group(3) for m in RX_NOMBRE.finditer(linea)]
+def pruebas(ruta: str, fuente: str) -> Counter:
+    if ruta.lower().endswith(".py"):
+        return Counter(RX_DEF.findall(fuente))
+    return Counter(m.group(2) for m in RX_IT.finditer(RX_COMENTADA.sub("", fuente)))
 
 
-def revisar(repo: str, base: str, head: str) -> list[str]:
+def lineas(repo: str, desde: str, head: str, ruta: str) -> tuple[dict[int, str], list[int]]:
+    """Las líneas agregadas, por número, y la línea anterior a cada tramo que sólo borra."""
+    agregadas, borrados, n = {}, [], 0
+    for linea in git(repo, "diff", "--no-renames", "--text", "--no-color", "--no-ext-diff", "--no-textconv",
+                     "--unified=0", "--inter-hunk-context=0", desde, head, "--", f":(top,literal){ruta}").split("\n"):
+        m = re.match(r"@@ -\S+ \+(\d+)(,0)?", linea)
+        if m:
+            n = int(m.group(1))
+            if m.group(2):
+                borrados.append(n)
+        elif n and linea.startswith("+"):
+            agregadas[n] = linea[1:]
+            n += 1
+    return agregadas, borrados
+
+
+def revisar(repo: str, base: str, head: str) -> tuple[list[str], list[str]]:
+    """(candidatos, lo que no se pudo revisar)"""
     desde = git(repo, "merge-base", base, head).strip()
-    crudo = [p for p in git(repo, "diff", "--name-status", "--no-renames", "-z", desde, head).split("\0") if p]
-    hallazgos, borradas, puestas = [], [], set()
+    crudo = [p for p in git(repo, "diff", "--name-status", "--no-renames", "--no-relative", "-z", desde, head).split("\0")
+             if p]
+    if not crudo:
+        raise NoSePudo(f"{base}...{head} no tiene cambios: ¿los sha están invertidos?")
+    hallazgos, sin_revisar, quitadas, puestas = [], [], {}, Counter()
     for estado, ruta in zip(crudo[::2], crudo[1::2]):
-        if ruta.endswith(DOC):
+        baja = ruta.lower()
+        if baja.endswith(DOC):
             continue
-        agregadas, n = {}, 0
-        for linea in git(repo, "diff", "--no-renames", "--unified=0", desde, head, "--", f":(literal){ruta}").split("\n"):
-            m = re.match(r"@@ -\S+ \+(\d+)", linea)
-            if m:
-                n = int(m.group(1))
-            elif n and linea.startswith("+"):
-                agregadas[n] = linea[1:]
-                puestas.update(nombres(linea[1:]))
-                n += 1
-            elif linea.startswith("-") and RX_PRUEBA.search(ruta):
-                borradas += [(ruta, x) for x in nombres(linea[1:])]
+        es_prueba = bool(RX_PRUEBA.search(ruta))
         if estado == "D":
-            if RX_PRUEBA.search(ruta):
+            if es_prueba:
                 hallazgos.append(f"{ruta}: archivo de pruebas borrado o movido")
             continue
-        hallazgos += [f"{ruta}:{i}: {t.strip()[:120]}" for i, t in agregadas.items() if RX_LINEA.search(t)]
-        if ruta.endswith(JS + (".py",)):
-            hallazgos += [f"{ruta}:{a}: excepción tragada"
-                          for a, b in excepciones_tragadas(ruta, git(repo, "show", f"{head}:{ruta}"))
-                          if any(i in agregadas for i in range(a, b + 1))]
-    return hallazgos + [f"{ruta}: prueba borrada «{x}»" for ruta, x in borradas if x not in puestas]
+        agregadas, borrados = lineas(repo, desde, head, ruta)
+        con_analisis = baja.endswith(JS + (".py",))
+        hallazgos += [f"{ruta}:{i}: {t.strip()[:120]}" for i, t in agregadas.items()
+                      if RX_LINEA.search(t) or (not con_analisis and RX_TRAGADA_EN_LINEA.search(t))]
+        if not con_analisis:
+            continue
+        fuente = git(repo, "show", f"{head}:{ruta}").removeprefix("\ufeff")
+        if es_prueba:
+            antes = pruebas(ruta, git(repo, "show", f"{desde}:{ruta}")) if estado == "M" else Counter()
+            ahora = pruebas(ruta, fuente)
+            quitadas[ruta] = antes - ahora
+            puestas += ahora - antes
+        try:
+            hallazgos += [f"{ruta}:{a}: excepción tragada" for a, b in excepciones_tragadas(ruta, fuente)
+                          if any(a <= i <= b for i in (*agregadas, *borrados))]
+        except NoSePudo as e:
+            sin_revisar.append(str(e))
+    for ruta, nombres in quitadas.items():
+        for nombre in nombres.elements():
+            if puestas[nombre]:
+                puestas[nombre] -= 1
+            else:
+                hallazgos.append(f"{ruta}: prueba borrada «{nombre}»")
+    return hallazgos, sin_revisar
 
 
 def main() -> int:
@@ -98,14 +138,15 @@ def main() -> int:
     p.add_argument("--head", required=True)
     a = p.parse_args()
     try:
-        hallazgos = revisar(a.repo, a.base, a.head)
+        hallazgos, sin_revisar = revisar(a.repo, a.base, a.head)
     except NoSePudo as e:
-        print(f"NO SE PUDO REVISAR · {e}")
-        return 2
+        hallazgos, sin_revisar = [], [str(e)]
     for h in hallazgos:
         print("MIRAR ·", h)
-    print(f"{len(hallazgos)} candidato(s) · {a.head}")
-    return 1 if hallazgos else 0
+    for s in sin_revisar:
+        print("NO SE PUDO REVISAR ·", s)
+    print(f"{len(hallazgos)} candidato(s) · {len(sin_revisar)} sin revisar · {a.head}")
+    return 2 if sin_revisar else 1 if hallazgos else 0
 
 
 if __name__ == "__main__":

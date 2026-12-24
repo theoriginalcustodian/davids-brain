@@ -355,7 +355,7 @@ Antes de mergear (§4.4), quien mergea:
    python3 reglas/scripts/debilitamientos.py --repo <producto> --base origin/main --head <sha>
    ```
 
-3. Mira cada coincidencia: la búsqueda también encuentra falsos positivos (la palabra `skip` en un texto). Si una es un debilitamiento de §12.4 sin decisión citada, o se borró un test sin motivo, no mergea y lo devuelve al hilo que lo escribió, con un comentario en el PR.
+3. Si un script sale con 2, algo quedó sin revisar: se mira a mano. Mira cada coincidencia: la búsqueda también encuentra falsos positivos (la palabra `skip` en un texto). Si una es un debilitamiento de §12.4 sin decisión citada, o se borró un test sin motivo, no mergea y lo devuelve al hilo que lo escribió, con un comentario en el PR.
 
 Un PR sin esta lista no tiene la evidencia que pide §4.4.
 

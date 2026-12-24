@@ -9,7 +9,7 @@ de niveles y de suites admitidas, que vive en su JSON). Sobre cada bloque `despa
      «Excepción al nivel» tiene que traer un motivo y no `ninguna`.
   3. «Presupuesto» trae un tiempo (minutos u horas).
   4. Con --repo, si «Cambio» trae `<base>..<head>`, recalcula el nivel sobre ese diff y rechaza si no coincide
-     con el declarado. Con --repo y sin esos sha también rechaza; sin --repo avisa «NIVEL NO COMPROBADO».
+     con el declarado (si hay varios rangos, cuenta el más alto; uno sin cambios es una falla). Con --repo y sin esos sha también rechaza; sin --repo avisa «NIVEL NO COMPROBADO».
 
 Salida 1 si algo falla, 2 = error de uso. No llama a ningún modelo.
 Límite declarado: no juzga si la lista de «Qué comprobar» es la correcta; sólo que el control sea proporcional.
@@ -62,14 +62,19 @@ def coherencia(ruta: Path, linea: int, campos: dict[str, str], cfg: dict, nr, re
                       f"y «Excepción al nivel» dice «ninguna»")
     if not RX_TIEMPO.search(campos.get("Presupuesto", "")):
         fallas.append(f"{donde} «Presupuesto» no trae un tiempo en minutos u horas")
-    cambio = RX_CAMBIO.search(campos.get("Cambio", ""))
-    if repo and not cambio:
+    rangos = list(RX_CAMBIO.finditer(campos.get("Cambio", "")))
+    if repo and not rangos:
         fallas.append(f"{donde} «Cambio» no trae `<base>..<head>`: con --repo no se puede comprobar el nivel")
-    elif repo and cambio:
-        desde, lista = nr.cambios(repo, cambio.group(1), cambio.group(2))
-        real = nr.clasificar(cfg, lista, repo, desde, cambio.group(2))["nivel"]
-        if str(real) != nivel:
-            fallas.append(f"{donde} declara nivel {nivel} y el diff {cambio.group(0)} da nivel {real}")
+    elif repo:
+        reales = []
+        for r in rangos:
+            desde, lista = nr.cambios(repo, r.group(1), r.group(2))
+            if lista:
+                reales.append(nr.clasificar(cfg, lista, repo, desde, r.group(2))["nivel"])
+            else:
+                fallas.append(f"{donde} {r.group(0)} no tiene cambios: ¿los sha están invertidos?")
+        if reales and str(max(reales)) != nivel:
+            fallas.append(f"{donde} declara nivel {nivel} y «Cambio» da nivel {max(reales)}")
     return fallas
 
 

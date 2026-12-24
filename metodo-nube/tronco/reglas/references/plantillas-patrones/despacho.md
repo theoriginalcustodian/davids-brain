@@ -6,7 +6,7 @@ El nivel lo calcula `~/.claude/scripts/nivel_riesgo.py` a partir de los archivos
 
 | Nivel | Qué toca | Control que corresponde | Suite admitida |
 |---|---|---|---|
-| 0 | Documentación (`docs/`, `README`, `CHANGELOG`) o sólo comentarios | Comprobación por código, sin auditor | `ninguna` o `afectados` |
+| 0 | Documentación (`docs/`, `sprints/`, `README`, `CHANGELOG`) o sólo comentarios | Comprobación por código, sin auditor | `ninguna` o `afectados` |
 | 1 | Tests, experimentos, herramientas y todo otro `.md` | Un auditor, alcance cerrado | `ninguna` o `afectados` |
 | 2 | Código o configuración que corre, y prompts | Protocolo completo | cualquiera |
 

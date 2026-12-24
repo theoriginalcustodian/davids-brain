@@ -200,7 +200,7 @@ python3 reglas/scripts/nivel_riesgo.py --config reglas/references/plantillas-pat
 
 | Nivel | Qué | Auditoría |
 |---|---|---|
-| 0 | Documentación: `docs/`, `README` y `CHANGELOG` | No lleva |
+| 0 | Documentación: `docs/`, `sprints/`, `README` y `CHANGELOG` | No lleva |
 | 1 | Tests, herramientas y todo otro `.md` (`CLAUDE.md`, `.claude/`) | Un auditor, con alcance cerrado |
 | 2 | Código que corre y prompts | Completa |
 
@@ -254,7 +254,7 @@ Todo PR de código lleva este bloque completo:
 ```
 
 Antes de mergear se comprueba que ese sha es el último del PR y se buscan debilitamientos. Cada candidato se mira: hay falsos
-positivos. Si uno es real y no cita su decisión, no se mergea. Si el script sale con 2, el cambio quedó sin revisar.
+positivos. Si uno es real y no cita su decisión, no se mergea. Si el script sale con 2, algo quedó sin revisar: se mira a mano.
 
 ```bash
 python3 reglas/scripts/debilitamientos.py --repo <carpeta del producto> --base origin/main --head <sha del PR>
