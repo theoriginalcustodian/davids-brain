@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-24.1",
+  "version": "2026-12-24.2",
   "owner": "theoriginalcustodian",
   "proyectos": {
     "copiloto": {"repo": "copiloto-coordinacion", "productos": ["copiloto-emprendedor"], "excepciones": {}},
@@ -11,7 +11,7 @@
       "excepciones": {
         ".claude/agents/mecanico.md": {
           "reemplazos": [["model: haiku", "model: sonnet"]],
-          "motivo": "En VXL, Haiku sólo para barridos (David, 2026-12-19 y 2026-12-20); mecanico edita archivos"
+          "motivo": "En VXL, Haiku no se usa (David, 2026-12-24)"
         }
       }
     }
