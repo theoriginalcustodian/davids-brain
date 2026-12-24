@@ -12,7 +12,7 @@ Mira el cambio desde la base común, menos la documentación:
 Salida 0 = nada; 1 = hay candidatos; 2 = algo no se pudo revisar (los candidatos encontrados se muestran igual).
 Un candidato se mira: puede ser un falso positivo.
 Límite declarado: no detecta una comparación aflojada, una prueba vaciada ni un error que se traga con `return` o
-`continue`. Eso lo mira quien audita.
+`continue`, ni una prueba de JS borrada después de un `/*` que abre línea dentro de un texto. Eso lo mira quien audita.
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ RX_LINEA = re.compile(r"skip|xfail|expectedFailure|\.only\(|\.todo\(|\.fixme\(|\
                       r"|type: ignore|noqa|nosec|pyright: ?ignore|pylint: ?disable|mypy: ?ignore|suppress\("
                       r"|ts-ignore|ts-nocheck|ts-expect-error|eslint-disable|biome-ignore"
                       r"|as unknown as|: any\b|\bas any\b|<any\b|Any\b")
-RX_TRAGADA_EN_LINEA = re.compile(r"except[^:]*:\s*pass|catch\s*(?:\([^)]*\)\s*)?\{\s*\}")
+RX_TRAGADA_EN_LINEA = re.compile(r"except[^:]*:\s*pass\b|catch\s*(?:\([^)]*\)\s*)?\{\s*\}")
 _VACIO = r"\{(?:\s|;|//[^\n]*\n|/\*(?:[^*]|\*(?!/))*\*/)*\}"
 RX_CATCH = re.compile(r"\bcatch\s*(?:\([^)]*\)\s*)?" + _VACIO
                       + r"|\.catch\(\s*(?:noop|(?:async\s*)?(?:\([^)]*\)(?:\s*:[^={]+)?|\w+)\s*=>\s*(?:"
@@ -58,7 +58,7 @@ def excepciones_tragadas(ruta: str, fuente: str) -> list[tuple[int, int]]:
         return [(fuente.count("\n", 0, m.start()) + 1, fuente.count("\n", 0, m.end()) + 1)
                 for m in RX_CATCH.finditer(fuente)]
     try:
-        arbol = ast.parse(fuente)
+        arbol = ast.parse(fuente.encode("utf-8", "surrogateescape"))
     except (SyntaxError, ValueError) as e:
         raise NoSePudo(f"no se puede analizar: {e}") from e
     return [(n.lineno, n.end_lineno or n.lineno) for n in ast.walk(arbol) if isinstance(n, ast.ExceptHandler)

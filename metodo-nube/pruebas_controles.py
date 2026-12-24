@@ -140,6 +140,16 @@ class Debilitamientos(Repo):
         codigo, salida = script("debilitamientos.py", "--repo", self.dir, "--base", avanzado, "--head", rama)
         self.assertEqual(codigo, 0, salida)
 
+    def test_codificacion_y_repetidos(self):
+        base = self.commit({"b.ts": "g()\n"})
+        fuente = "# -*- coding: latin-1 -*-\n# año\ntry:\n    f()\nexcept E: pass\ntry:\n    f()\nexcept E:\n    pass\n"
+        with open(os.path.join(os.fsencode(self.dir), b"a\xf1.py"), "wb") as f:
+            f.write(fuente.encode("latin-1"))
+        head = self.commit({})
+        codigo, salida = script("debilitamientos.py", "--repo", self.dir, "--base", base, "--head", head)
+        self.assertEqual(codigo, 1, salida)
+        self.assertEqual(re.findall(r"\.py:(\d+):", salida), ["5", "8"])
+
     def test_no_se_cuelga(self):
         largo = "try { g() } catch (e) {\n  " + "/" * 80 + "\n" + "  // ver https://x.y/a\n" * 40 + "  report(e)\n}\n"
         codigo, salida = self.debilitamientos({"a.ts": "g()\n"}, {"a.ts": largo})
@@ -151,6 +161,7 @@ class Debilitamientos(Repo):
             "excepción manejada": ({"a.py": "f()\n"}, {"a.py": "try:\n    f()\nexcept E:\n    log()\n    raise\n"}),
             "manejada entre comentarios": ({"a.ts": "g()\n"}, {"a.ts": "try { g() } catch (e) { /* a */ r(e) /* b */ }\n"}),
             "python con BOM": ({"a.py": "f()\n"}, {"a.py": "\ufeffg()\n"}),
+            "pass como prefijo": ({"a.py": "f()\n"}, {"a.py": "try:\n    f()\nexcept E: password = 1\n"}),
             "ya estaba": ({"a.py": tragada}, {"a.py": tragada + "g()\n"}),
             "documentación": ({"docs/a.md": "a\n"}, {"docs/a.md": "skip y noqa\n"}),
             "prueba movida": ({"tests/test_a.py": "def test_a():\n    f()\n", "tests/test_b.py": "\n"},
@@ -169,6 +180,16 @@ class Debilitamientos(Repo):
                                               {"a.py": "x = " + "-" * 20000 + "1\n", "b.ts": "x as any\n"})
         self.assertEqual(codigo, 2)
         self.assertIn("b.ts:1", salida)
+        base = self.git("rev-parse", "HEAD")
+        self.git("update-index", "--add", "--cacheinfo", "160000," + "1" * 40 + ",vendor/x.js")
+        self.git("commit", "-q", "-m", "x")
+        (self.dir / "vendor/x.js").mkdir(parents=True)
+        (self.dir / "c.ts").write_text("x as any\n", encoding="utf-8")
+        self.git("add", "c.ts")
+        self.git("commit", "-q", "-m", "x")
+        codigo, salida = script("debilitamientos.py", "--repo", self.dir, "--base", base, "--head", "HEAD")
+        self.assertEqual(codigo, 2, salida)
+        self.assertIn("c.ts:1", salida)
         nivel = ("nivel_riesgo.py", "--config", PLANTILLAS / "niveles_riesgo.json")
         for args in (("debilitamientos.py",), nivel):
             self.assertEqual(script(*args, "--repo", self.dir, "--base", "HEAD", "--head", "HEAD~1")[0], 2)
