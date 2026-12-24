@@ -348,14 +348,14 @@ El PR de código incluye esta lista, completa:
 Antes de mergear (§4.4), quien mergea:
 
 1. Comprueba que el sha declarado es el último del PR. Si no, el verificador se vuelve a correr.
-2. Busca debilitamientos en el diff y en los tests borrados:
+2. Recalcula el nivel de riesgo sobre ese sha y busca debilitamientos. Los dos scripts están en `reglas/scripts/` de cada repo de coordinación, con el original en [`metodo-nube/tronco/`](metodo-nube/tronco/reglas/scripts/):
 
    ```bash
-   git diff --unified=0 origin/main...HEAD | grep -nE '^\+.*(skip|xfail|\.only\(|type: ignore|noqa|ts-ignore|ts-expect-error|eslint-disable|as unknown as|: any\b|Any\b|except[^:]*:\s*pass|catch \([^)]*\) \{\s*\})'
-   git diff --name-status --diff-filter=D origin/main...HEAD -- '*test*'
+   python3 reglas/scripts/nivel_riesgo.py --config reglas/references/plantillas-patrones/niveles_riesgo.json --repo <producto> --base origin/main --head <sha>
+   python3 reglas/scripts/debilitamientos.py --repo <producto> --base origin/main --head <sha>
    ```
 
-3. Mira cada coincidencia: la búsqueda también encuentra falsos positivos (la palabra `skip` en un texto). Si una es un debilitamiento de §12.4 sin decisión citada, o se borró un test sin motivo, no mergea y lo devuelve al hilo que lo escribió, con un comentario en el PR.
+3. Si un script sale con 2, algo quedó sin revisar: se mira a mano. Mira cada coincidencia: la búsqueda también encuentra falsos positivos (la palabra `skip` en un texto). Si una es un debilitamiento de §12.4 sin decisión citada, o se borró un test sin motivo, no mergea y lo devuelve al hilo que lo escribió, con un comentario en el PR.
 
 Un PR sin esta lista no tiene la evidencia que pide §4.4.
 
