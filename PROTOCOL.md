@@ -88,10 +88,10 @@ El detalle (niveles de auditoría y comandos) está en `METODO-NUBE.md` §«Merg
 No hay horarios fijos ni turnos por proyecto. Cada proyecto avanza por sprints, y varios pueden avanzar a la vez.
 
 1. **Arranque.** David da la orden en el proyecto. Si el issue de retomada dice EN PAUSA, no se abre nada sin un «arrancá» claro suyo.
-2. **Contratos.** Primero los de la app usable (§17). El hilo de coordinación los escribe todos y los valida antes de abrir el primer hilo.
-3. **Trabajo.** Un hilo por rol, dentro de los topes de `PROYECTO.md` §4.
+2. **Contratos.** Primero los de la app usable (§17). El hilo de coordinación escribe y valida todos los de la tanda (2 o 3 días) antes de abrir sus hilos.
+3. **Trabajo.** Hilos por rol, dentro del tope de `PROYECTO.md` §4, que los cuenta todos.
 4. **Pruebas, auditoría y merge** (§4.4 y §12).
-5. **Cierre** con handoff e informe (§10).
+5. **Cierre** con handoff e informe (§10), y después el cierre general de Claude Duet. Ningún proyecto abre el sprint siguiente antes de que se aplique lo que David aprobó.
 
 Lo que corre dentro de cada paso está en `METODO-NUBE.md` §«Un encargo, de punta a punta».
 
@@ -434,7 +434,7 @@ En los cuatro proyectos, los modelos, los topes y las ramas los fija el `PROYECT
 
 1. **Coordinadora:** una sola sesión con el modelo más capaz disponible (hoy Opus). Diseña, escribe los contratos, reparte, controla y lleva el estado compartido de la tarea. No implementa la carga pesada.
 2. **Implementadoras:** hasta 3 sesiones o subagentes con un modelo intermedio (hoy Sonnet) trabajando al mismo tiempo. Más de 3 a la vez solo con una decisión de David citada.
-3. **Barridos:** búsquedas, inventarios y lecturas amplias que solo devuelven una lista o un dato van a un modelo chico (hoy Haiku), sin contexto del proyecto, también en VXL; lo que resuelve un script lo hace el script (David, 2026-12-20).
+3. **Barridos:** búsquedas, inventarios y lecturas amplias que solo devuelven una lista o un dato van a un modelo chico (hoy Haiku), sin contexto del proyecto; en VXL, a Sonnet (David, 2026-12-24); lo que resuelve un script lo hace el script (David, 2026-12-20).
 4. **Auditor:** una sesión sin contexto previo, que no escribió el cambio, revisa cada PR de código antes del merge. Su alcance sigue §12 y el control por riesgo del proyecto. Una re-auditoría mira solo lo que cambió.
 
 Es el principio de §8: diseñar con un modelo inteligente y ejecutar con uno barato.

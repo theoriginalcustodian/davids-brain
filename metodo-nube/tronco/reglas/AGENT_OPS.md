@@ -43,7 +43,7 @@ Despachado con `Bash({run_in_background: true})` — misma notificación async, 
 
 ### Contratos antes de paralelizar (orden del operador, 2026-12-22)
 
-**Ningún hilo, sesión o sub-agente arranca sin su contrato, y todos los contratos se escriben en planificación, antes de abrir el primero.** El modelo de mayor capacidad resuelve el diseño una vez; los demás ejecutan sin tener que decidirlo.
+**Ningún hilo, sesión o sub-agente arranca sin su contrato, y los contratos de cada tanda se escriben en planificación, antes de abrirla.** El modelo de mayor capacidad resuelve el diseño una vez; los demás ejecutan sin tener que decidirlo.
 
 | Quién ejecuta | Modelo | Contrato (plantilla) |
 |---|---|---|

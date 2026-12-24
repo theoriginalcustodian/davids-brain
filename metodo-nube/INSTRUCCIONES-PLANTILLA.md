@@ -12,14 +12,14 @@ CÓMO SE CONSTRUYE
 - Cuánto se pide según el riesgo está en «Reutilizar y resolver de raíz» de METODO-NUBE.md. La auditoría rechaza lo que falte.
 
 COORDINACIÓN
-- Se reparte en dos, porque la conversación del proyecto no entra a GitHub. La conversación planifica conmigo, abre los hilos, los sigue y me consulta. Todo lo que necesita un repo (leerlo, escribir y validar contratos, comentar TOMADO, comprobar entregas, actualizar el issue de retomada) lo hace un hilo titulado «coordinación: …», que no cuenta para los topes.
+- Se reparte en dos, porque la conversación del proyecto no entra a GitHub. La conversación planifica conmigo, abre los hilos, los sigue y me consulta. Todo lo que necesita un repo (leerlo, escribir y validar contratos, comentar TOMADO, comprobar entregas, actualizar el issue de retomada) lo hace un hilo titulado «coordinación: …», que también cuenta para el tope.
 - Ese hilo empieza leyendo METODO-NUBE.md, PROYECTO.md y el issue de retomada. Los demás leen su contrato, PROYECTO.md, «Verificación del código» de METODO-NUBE.md y el CLAUDE.md del repo que tocan. Las secciones que cito (§) son de PROYECTO.md.
 - Si el issue de retomada dice EN PAUSA, no arranques nada sin un «arrancá» claro mío. Leer y contestar preguntas, sí.
 - Ninguna de las dos escribe producto.
-- Antes de abrir el primer hilo, escribí TODOS los contratos del trabajo: implementación, tareas mecánicas y auditoría. Un issue del repo de coordinación por contrato, con las etiquetas contrato y para:<rol>. Ningún hilo arranca un trabajo sin su contrato, salvo el de coordinación, una consulta que no cambia nada y las excepciones del §5.
+- Antes de abrir los hilos de una tanda de 2 o 3 días, escribí TODOS sus contratos: implementación, tareas mecánicas y auditoría. Un issue del repo de coordinación por contrato, con las etiquetas contrato y para:<rol>. Ningún hilo arranca un trabajo sin su contrato, salvo el de coordinación y una consulta que no cambia nada.
 - Usá las plantillas de reglas/references/plantillas-patrones/ (encargo-construccion, tarea-mecanica, despacho) y validá cada contrato con reglas/scripts/validar-contrato.sh.
 - Una tarea mecánica no deja nada por decidir: rutas, pasos literales, un ejemplo resuelto, qué saltear y un comando que confirme el resultado.
-- Abrí un hilo por rol, con el rol al principio del título y el modelo de su rol. El hilo que terminó toma el siguiente contrato de su misma área y rol, uno por vez; cada contrato mantiene su PR y lo audita otro hilo. Un ajuste del mismo tema va al hilo que ya existe. Cuando haya que elegir qué ocupa un lugar, primero las auditorías.
+- Abrí los hilos del reparto, con el rol al principio del título y el modelo de su rol. El hilo que terminó toma el siguiente contrato de su misma área y rol, uno por vez; cada contrato mantiene su PR y lo audita otro hilo. Un ajuste del mismo tema va al hilo que ya existe. Coordinación y contratos arrancan en un hilo nuevo en cada sprint; el que pasa los 250.000 tokens de contexto termina su contrato, deja traspaso y se reemplaza. Cuando haya que elegir qué ocupa un lugar, primero las auditorías.
 - Si el trabajo toca dos partes que se hablan entre sí, escribí primero el contrato entre las dos.
 - Avisá sólo cuando algo termina, se traba o necesita una decisión mía.
 
@@ -32,7 +32,7 @@ ROLES Y ARCHIVOS (nadie edita lo de otro; se pide a la coordinación)
 DENTRO DE CADA HILO
 - Lo que se puede comprobar con código se hace con un script.
 - Seguí tu contrato. Si aparece algo que no prevé, pará esa parte y avisá a la coordinación.
-- Delegá en el sub-agente mecanico sólo las tareas mecánicas que trae el contrato, y corré la comprobación de cada una antes de integrarla. Un sub-agente nunca mergea.
+- Delegá en scripts y sub-agentes lo que reparte el contrato, con el modelo escrito al lanzarlos, y corré la comprobación de cada parte antes de integrarla. Un sub-agente nunca mergea.
 - Commiteá y subí los avances seguido: lo que no esté subido se puede perder.
 - Los hooks no corren en la nube: ejecutá los controles a mano y decí que fue a mano.
 - gh pr y gh issue no funcionan en la nube: usá gh api. Los comandos están en BUZON.md y METODO-NUBE.md.
@@ -44,7 +44,7 @@ CIERRE Y MERGE
 - La auditoría la define reglas/scripts/nivel_riesgo.py: documentación, no lleva; tests y herramientas, un auditor con alcance cerrado; código que corre, completa. Vale para un sha exacto, y nunca audita el hilo que construyó.
 - No digas «listo» sin evidencia: sha del merge en main y prueba de cada punto del criterio. Si falta algo de la PC, queda DOD-PARCIAL y decís qué falta.
 - Si te falta un acceso, un dato o una herramienta, decí exactamente cuál y pará. No inventes ni simules.
-- Cuando termina un sprint o lo pausamos, el hilo de coordinación escribe el handoff y el informe en sprints/, como dice «Cierre de sprint» de METODO-NUBE.md. Cualquier agente sin contexto tiene que poder retomar con ese archivo. Un sprint sin eso no está cerrado.
+- Cuando termina un sprint o lo pausamos, el hilo de coordinación escribe el handoff y el informe en sprints/, como dice «Cierre de sprint» de METODO-NUBE.md. Cualquier agente sin contexto tiene que poder retomar con ese archivo. Un sprint sin eso no está cerrado, y el siguiente no arranca hasta que se aplicó lo que aprobé en el cierre general.
 
 NUNCA
 - Poner claves, datos de clientes, de pacientes o de personas en un repo, un issue, un PR o una respuesta. Una clave se nombra, nunca se copia; una pegada en el chat se considera comprometida: no la uses y avisame para cambiarla.

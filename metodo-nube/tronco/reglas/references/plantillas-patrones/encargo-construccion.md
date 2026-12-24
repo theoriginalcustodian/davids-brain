@@ -14,5 +14,6 @@ Cuándo: al encargar una construcción a una sesión o a un subagente cuyo model
 - **Mutante que tiene que morir:** el cambio mínimo que los tests tienen que detectar.
 - **Escala:** los puntos E1 a E6 de `METODO-NUBE.md` §«Orden de trabajo y escala» que le tocan, con la prueba de cada uno; los demás, `no aplica` y el motivo.
 - **Aceptación binaria:** la condición que se comprueba con un comando y da sí o no.
+- **Ejecución:** modelo y esfuerzo del hilo; qué hace un script y qué un sub-agente, con su modelo, o el motivo de «ninguno»; archivos permitidos.
 - **Decisiones ya tomadas:** lo que el encargo no deja abierto; si algo queda abierto, se nombra y se cierra por escrito antes del código.
 <!-- fin plantilla -->
