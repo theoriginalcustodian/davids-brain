@@ -51,7 +51,7 @@ python3 metodo-nube/comparar.py --clones <carpeta> # usa clones locales
 
 Compara archivo por archivo, más las secciones de `PROYECTO.md` y `README.md`, los bloques comunes de `INSTRUCCIONES-PROYECTO.md` y las etiquetas. Sale con 0 si todo es igual, con 1 si algo se desvió (y dice qué) y con 2 si no pudo leer un repo. No corre solo: se usa al cambiar el método y cuando haya una duda.
 
-Una diferencia a propósito se declara en `proyectos.json`, con su motivo. Hoy hay una: en VXL el agente `mecanico` usa Sonnet, porque David no quiere Haiku en ese proyecto.
+Una diferencia a propósito se declara en `proyectos.json`, con su motivo. Hoy hay una: en VXL el agente `mecanico`, que edita archivos, usa Sonnet; ahí Haiku es sólo para barridos.
 
 ## Cómo se cambia el método
 
