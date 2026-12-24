@@ -11,7 +11,7 @@
       "excepciones": {
         ".claude/agents/mecanico.md": {
           "reemplazos": [["model: haiku", "model: sonnet"]],
-          "motivo": "En VXL, Haiku no (David, 2026-12-19)"
+          "motivo": "En VXL, Haiku sólo para barridos (David, 2026-12-19 y 2026-12-20); mecanico edita archivos"
         }
       }
     }

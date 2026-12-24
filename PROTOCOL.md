@@ -434,7 +434,7 @@ En los cuatro proyectos, los modelos, los topes y las ramas los fija el `PROYECT
 
 1. **Coordinadora:** una sola sesión con el modelo más capaz disponible (hoy Opus). Diseña, escribe los contratos, reparte, controla y lleva el estado compartido de la tarea. No implementa la carga pesada.
 2. **Implementadoras:** hasta 3 sesiones o subagentes con un modelo intermedio (hoy Sonnet) trabajando al mismo tiempo. Más de 3 a la vez solo con una decisión de David citada.
-3. **Barridos:** búsquedas, inventarios y lecturas amplias que solo devuelven una lista o un dato van a un modelo chico (hoy Haiku), sin contexto del proyecto.
+3. **Barridos:** búsquedas, inventarios y lecturas amplias que solo devuelven una lista o un dato van a un modelo chico (hoy Haiku), sin contexto del proyecto, también en VXL; lo que resuelve un script lo hace el script (David, 2026-12-20).
 4. **Auditor:** una sesión sin contexto previo, que no escribió el cambio, revisa cada PR de código antes del merge. Su alcance sigue §12 y el control por riesgo del proyecto. Una re-auditoría mira solo lo que cambió.
 
 Es el principio de §8: diseñar con un modelo inteligente y ejecutar con uno barato.
