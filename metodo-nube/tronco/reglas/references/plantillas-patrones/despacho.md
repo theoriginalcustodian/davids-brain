@@ -6,13 +6,13 @@ El nivel lo calcula `~/.claude/scripts/nivel_riesgo.py` a partir de los archivos
 
 | Nivel | Qué toca | Control que corresponde | Suite admitida |
 |---|---|---|---|
-| 0 | Documentación o sólo comentarios | Comprobación por código, sin auditor | `ninguna` o `afectados` |
-| 1 | Tests, experimentos, herramientas | Un auditor, alcance cerrado | `ninguna` o `afectados` |
-| 2 | Código o configuración que corre | Protocolo completo | cualquiera |
+| 0 | Documentación (`docs/`, `README`, `CHANGELOG`) o sólo comentarios | Comprobación por código, sin auditor | `ninguna` o `afectados` |
+| 1 | Tests, experimentos, herramientas y todo otro `.md` | Un auditor, alcance cerrado | `ninguna` o `afectados` |
+| 2 | Código o configuración que corre, y prompts | Protocolo completo | cualquiera |
 
 En una re-auditoría, la base del cambio es el sha ya auditado: el nivel y lo que se mira salen del delta, no del PR entero.
 
-Se valida con `python -I -X utf8 ~/.claude/scripts/validar_despacho.py <archivo> [--repo DIR]`. Con `--repo`, el validador recalcula el nivel y rechaza si no coincide con el declarado. Pedir más control que el del nivel exige escribir el motivo en «Excepción al nivel».
+Se valida con `python -I -X utf8 ~/.claude/scripts/validar_despacho.py <archivo> [--repo DIR]`. Con `--repo`, el validador recalcula el nivel y rechaza si no coincide con el declarado o si «Cambio» no trae los sha. Pedir más control que el del nivel exige escribir el motivo en «Excepción al nivel».
 
 Al cerrar la tarea se informa el tiempo gastado contra el presupuesto. Al llegar a 1,5 veces el presupuesto: parada y una línea a quien decide.
 

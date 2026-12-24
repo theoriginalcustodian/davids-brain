@@ -9,7 +9,7 @@ de niveles y de suites admitidas, que vive en su JSON). Sobre cada bloque `despa
      «Excepción al nivel» tiene que traer un motivo y no `ninguna`.
   3. «Presupuesto» trae un tiempo (minutos u horas).
   4. Con --repo, si «Cambio» trae `<base>..<head>`, recalcula el nivel sobre ese diff y rechaza si no coincide
-     con el declarado.
+     con el declarado. Con --repo y sin esos sha también rechaza; sin --repo avisa «NIVEL NO COMPROBADO».
 
 Salida 1 si algo falla, 2 = error de uso. No llama a ningún modelo.
 Límite declarado: no juzga si la lista de «Qué comprobar» es la correcta; sólo que el control sea proporcional.
@@ -63,7 +63,9 @@ def coherencia(ruta: Path, linea: int, campos: dict[str, str], cfg: dict, nr, re
     if not RX_TIEMPO.search(campos.get("Presupuesto", "")):
         fallas.append(f"{donde} «Presupuesto» no trae un tiempo en minutos u horas")
     cambio = RX_CAMBIO.search(campos.get("Cambio", ""))
-    if repo and cambio:
+    if repo and not cambio:
+        fallas.append(f"{donde} «Cambio» no trae `<base>..<head>`: con --repo no se puede comprobar el nivel")
+    elif repo and cambio:
         desde, lista = nr.cambios(repo, cambio.group(1), cambio.group(2))
         real = nr.clasificar(cfg, lista, repo, desde, cambio.group(2))["nivel"]
         if str(real) != nivel:
@@ -94,6 +96,8 @@ def main() -> int:
     for f in fallas:
         print("FALTA ·", f)
     print(f"{'RECHAZADO' if fallas else 'ok'} · {len(a.archivos)} archivo(s) · {len(fallas)} falla(s)")
+    if not a.repo:
+        print("NIVEL NO COMPROBADO · es el declarado; se recalcula sobre el sha final antes de mergear")
     return 1 if fallas else 0
 
 

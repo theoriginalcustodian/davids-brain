@@ -3,9 +3,20 @@
   "por_defecto": 2,
   "motivo_por_defecto": "código o configuración que corre",
   "reglas": [
-    {"patron": "docs/*", "nivel": 0, "motivo": "documentación"},
     {"patron": "prompts/*", "nivel": 2, "motivo": "texto que puede cargarse en ejecución"},
     {"patron": "templates/*", "nivel": 2, "motivo": "texto que puede cargarse en ejecución"},
+    {"patron": "docs/*.md", "nivel": 0, "motivo": "documentación"},
+    {"patron": "docs/*.rst", "nivel": 0, "motivo": "documentación"},
+    {"patron": "docs/*.txt", "nivel": 0, "motivo": "documentación"},
+    {"patron": "docs/*.png", "nivel": 0, "motivo": "imagen de documentación"},
+    {"patron": "docs/*.jpg", "nivel": 0, "motivo": "imagen de documentación"},
+    {"patron": "docs/*.svg", "nivel": 0, "motivo": "imagen de documentación"},
+    {"patron": "docs/*.pdf", "nivel": 0, "motivo": "documentación"},
+    {"patron": "README*.md", "nivel": 0, "motivo": "documentación"},
+    {"patron": "CHANGELOG*.md", "nivel": 0, "motivo": "documentación"},
+    {"patron": "/memory/*.md", "nivel": 0, "motivo": "notas de trabajo"},
+    {"patron": "*prompt*.md", "nivel": 2, "motivo": "texto que puede cargarse en ejecución"},
+    {"patron": "*PROMPT*.md", "nivel": 2, "motivo": "texto que puede cargarse en ejecución"},
     {"patron": "tests/*", "nivel": 1, "motivo": "tests"},
     {"patron": "__tests__/*", "nivel": 1, "motivo": "tests"},
     {"patron": "test_*.py", "nivel": 1, "motivo": "tests"},
@@ -15,8 +26,8 @@
     {"patron": "*.test.tsx", "nivel": 1, "motivo": "tests"},
     {"patron": "*.spec.ts", "nivel": 1, "motivo": "tests"},
     {"patron": "spikes/*", "nivel": 1, "motivo": "experimentos y herramientas de medición"},
-    {"patron": "*.md", "nivel": 0, "motivo": "documentación"},
-    {"patron": "*.rst", "nivel": 0, "motivo": "documentación"}
+    {"patron": "*.md", "nivel": 1, "motivo": "texto fuera de docs/: puede dar instrucciones a un agente"},
+    {"patron": "*.rst", "nivel": 1, "motivo": "texto fuera de docs/"}
   ],
   "solo_comentarios": {
     "extensiones": [".py"],
