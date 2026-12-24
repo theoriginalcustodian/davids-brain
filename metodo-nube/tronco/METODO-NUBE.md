@@ -214,9 +214,12 @@ python3 reglas/scripts/nivel_riesgo.py --config reglas/references/plantillas-pat
 
 | Nivel | Qué | Auditoría |
 |---|---|---|
-| 0 | Documentación | No lleva |
-| 1 | Tests y herramientas | Un auditor, con alcance cerrado |
-| 2 | Código que corre | Completa |
+| 0 | Documentación: `docs/`, `sprints/`, `README` y `CHANGELOG` | No lleva |
+| 1 | Tests, herramientas y todo otro `.md` (`CLAUDE.md`, `.claude/`) | Un auditor, con alcance cerrado |
+| 2 | Código que corre y prompts | Completa |
+
+**Vale el nivel que da el script sobre el sha final,** no el que declaró el contrato. Se recalcula antes de mergear; si subió, falta
+la auditoría de ese nivel.
 
 Una corrección vuelve al hilo que implementó, y se re-audita sólo lo que cambió.
 
@@ -264,12 +267,11 @@ Todo PR de código lleva este bloque completo:
 - Debilitamientos: ninguno | <archivo:línea> por <decisión citada>
 ```
 
-Antes de mergear se comprueba que ese sha es el último del PR y se buscan debilitamientos. Cada coincidencia se mira: hay
-falsos positivos.
+Antes de mergear se comprueba que ese sha es el último del PR y se buscan debilitamientos. Cada candidato se mira: hay falsos
+positivos. Si uno es real y no cita su decisión, no se mergea. Si el script sale con 2, algo quedó sin revisar: se mira a mano.
 
 ```bash
-git diff --unified=0 origin/main...HEAD | grep -nE '^\+.*(skip|xfail|\.only\(|type: ignore|noqa|ts-ignore|ts-expect-error|eslint-disable|as unknown as|: any\b|Any\b|except[^:]*:\s*pass|catch \([^)]*\) \{\s*\})'
-git diff --name-status --diff-filter=D origin/main...HEAD -- '*test*'
+python3 reglas/scripts/debilitamientos.py --repo <carpeta del producto> --base origin/main --head <sha del PR>
 ```
 
 ## Merge: una sola regla para los cuatro proyectos

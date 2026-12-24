@@ -9,9 +9,12 @@ Misma regla que `memoria/david.md`: solo lo dicho o confirmado por David, con fu
 
 ## Stack
 
+Cómo se combinan estas piezas en una app: `memoria/arquitectura.md`.
+
 - Claude Code como interfaz principal de desarrollo. [David a Claude, al 2026-12-19]
 - n8n para automatizaciones, Supabase como backend principal, Temporal para orquestación de agentes. [David a Claude, al 2026-12-19]
-- Zep para memoria de agentes (Graph RAG) y ElevenLabs para agentes de voz. [David a Claude, al 2026-12-19]
+- Graphity para memoria de agentes (graph RAG). Reemplaza a Zep, que figuraba acá. [David a Claude, 2026-12-23]
+- ElevenLabs para agentes de voz. [David a Claude, al 2026-12-19]
 - Hetzner para infraestructura propia. [David a Claude, al 2026-12-19]
 
 ## Productos

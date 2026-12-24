@@ -17,6 +17,7 @@ Acá vive el original de cómo trabaja Claude en los cuatro proyectos. Cada repo
 | `INSTRUCCIONES-PLANTILLA.md` | Las secciones comunes del texto que David pega en cada proyecto de Claude. Donde dice `{{PROPIO}}` va lo de cada uno |
 | `proyectos.json` | Los cuatro repos, las etiquetas comunes, las secciones obligatorias y las excepciones declaradas |
 | `comparar.py` | Compara los cuatro repos con esta versión |
+| `pruebas_controles.py` | Pruebas de los controles de merge. No se copia. Se corre al cambiar `tronco/reglas/scripts/` o `niveles_riesgo.json` |
 
 Lo propio de cada proyecto (roles, carpetas, modelos, pruebas, qué va en la nube y qué en la PC, excepciones) **no está acá**: está en el `PROYECTO.md` de su repo, con las mismas 13 secciones en los cuatro.
 
