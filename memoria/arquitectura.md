@@ -25,13 +25,9 @@ Una app puede ser solo móvil y no tener frontend web. No se agrega uno por defe
 
 ## Cómo se usa
 
-1. Una app nueva parte de los blueprints; no se arma de cero lo que ya resuelven. David dijo que todos están en GitHub. [David, 2026-12-23]
+1. Una app nueva parte de los blueprints; no se arma de cero lo que ya resuelven. David dijo que todos están en GitHub [David, 2026-12-23] y confirmó que son los enlazados acá. [David, 2026-12-24]
 2. Versiones, comandos y configuración se leen en cada blueprint. No se copian acá, porque cambian allá.
 3. Antes de dar por hecho el backup de una app se comprueba a dónde va. Los blueprints admiten Backblaze, pero no todos sus scripts apuntan ahí: `backup/backup.sh` de `fleet-platform` (versión 1.7.0) sube a Hetzner Storage Box. [Leído el 2026-12-23]
 4. Acá no van claves, direcciones de servidores ni datos de clientes.
-
-## Sin confirmar por David
-
-- Que `supabase-self-host-blueprint`, `Temporal` y `fleet-platform` sean los que considera sus blueprints. Se identificaron por su contenido y por lo que ya citaba este repo.
 
 Fuente de las líneas marcadas «David, 2026-12-23»: mensajes suyos en el proyecto David Brain, 19:07 ART (pilares, servidores y backups) y 19:27 ART (Graphity y frontend).
