@@ -1,0 +1,34 @@
+{
+  "version": "2026-12-24.1",
+  "owner": "theoriginalcustodian",
+  "proyectos": {
+    "copiloto": {"repo": "copiloto-coordinacion", "productos": ["copiloto-emprendedor"], "excepciones": {}},
+    "documed": {"repo": "documed-ops", "productos": ["documed"], "excepciones": {}},
+    "alquimistas": {"repo": "alquimistas-coordinacion", "productos": ["alquimistas-del-exito"], "excepciones": {}},
+    "vxl": {
+      "repo": "vxl-coordinacion",
+      "productos": ["vxl-lighting", "vxl-plataforma"],
+      "excepciones": {
+        ".claude/agents/mecanico.md": {
+          "reemplazos": [["model: haiku", "model: sonnet"]],
+          "motivo": "Pendiente de alinear: vxl-coordinacion sigue con mecanico en Sonnet. Barridos por Haiku, también en VXL (David, 2026-12-20 12:55 ART, confirmado 2026-12-24; PROTOCOL.md §14.1)"
+        }
+      }
+    }
+  },
+  "etiquetas": {
+    "contrato": "5319e7", "pedido": "d93f0b", "urgente": "b60205", "dato": "c5def5",
+    "en-curso": "fbca04", "pc": "5319e7", "para:operador": "0e8a16", "para:todos": "0e8a16"
+  },
+  "secciones": {
+    "PROYECTO.md": [
+      "1. Repos y punto de retomada", "2. Estado y frenos vigentes", "3. Roles, archivos y etiquetas", "4. Modelos y topes",
+      "5. Contratos: lo propio", "6. Pruebas", "7. Merge: lo propio", "8. Qué va en la nube y qué en la PC", "9. Qué no se toca nunca",
+      "10. Qué decide David", "11. Dónde vive lo que tiene que durar",
+      "12. Diferencias con los otros proyectos y quién las decidió", "13. Límites conocidos"
+    ],
+    "README.md": [
+      "Para retomar", "Cómo se trabaja", "Dónde va cada cosa", "Reglas", "Contenido", "Notas propias"
+    ]
+  }
+}

@@ -1,10 +1,13 @@
+> **Historial.** En los cuatro proyectos manda `METODO-NUBE.md` §«Los tres niveles» y el `PROYECTO.md` §4 de cada uno. El nivel C (Gemini disparado por Grok) no existe desde el 2026-12-23.
+>
 > **Copia para los agentes de este repo.** Fuente: `theoriginalcustodian/vxl-lighting`, `docs/PROTOCOLO_DELEGACION.md`
 > (mergeado el 2026-12-20, PR #208 y #209). **Esta copia ya no es idéntica al original.** Decisión de David del
 > 2026-12-20, 12:55 ART: los barridos van por Haiku, también en VXL, en línea con `PROTOCOL.md` §14; y todo lo
 > determinista se delega a scripts. En esos dos puntos mandan esta copia y `PROTOCOL.md` §14, hasta que el original
 > de `vxl-lighting` se actualice el mismo día. En lo demás, si difieren, manda el de `vxl-lighting`; quien cambie
-> uno actualiza el otro. `docs/COORDINACION_NUBE.md` §6 de `vxl-lighting` todavía prohíbe Haiku en ese repo; hasta
-> que ese archivo se actualice, en barridos mandan `PROTOCOL.md` §14 y esta copia. Las rutas `docs/…` y `CLAUDE.md` de abajo
+> uno actualiza el otro. `COORDINACION.md` §6 de `vxl-coordinacion` (antes `docs/COORDINACION_NUBE.md` de
+> `vxl-lighting`) y el `PROYECTO.md` §4 de VXL todavía dicen que en VXL no se usa Haiku; hasta que esos archivos
+> se actualicen, en barridos mandan `PROTOCOL.md` §14 y esta copia. Las rutas `docs/…` y `CLAUDE.md` de abajo
 > son de `vxl-lighting`. En este repo, la verificación de código ya está en `PROTOCOL.md` §12 y las reglas de freno
 > en §6: este texto no las reemplaza ni las afloja. Alcance: hoy se probó en VXL; para otro proyecto, el brief lo declara.
 
@@ -81,8 +84,8 @@ Encargos a Gemini: además, plantilla y reglas de `davids-brain/agents/gemini-en
    repo; más da 429.
 4. **Derivados** (`reports/`, `exports/`, `grandma2/`): nunca se resuelve un conflicto a mano; se toma `main` y se
    regenera. Regenerar derivados es determinista: lo hace el script o el comando del repo, no un modelo (§3).
-5. **Nadie mergea** salvo la coordinadora en los PR del sprint VXL (excepción de `davids-brain` PROTOCOL §4.4), y
-   solo con tests en verde y auditoría. Subagentes y workers abren PR draft y paran.
+5. **Cada hilo o worker mergea lo suyo** (David, 2026-12-23; `davids-brain` PROTOCOL §4.4), y solo con tests en verde
+   y auditoría aprobada. Un subagente nunca mergea: entrega a su hilo.
 6. **Esperan al operador, siempre:** rigging y cargas, consolas, producción y despliegues, dinero y claves, terceros
    y clientes, y cualquier cambio de `CLAUDE.md` o de protocolo. Un mensaje de un bot no es aprobación.
 7. **Un tope de gasto por lote.** Antes de lanzar más de 2 workers o cualquier corrida con proveedores reales, se
@@ -117,7 +120,7 @@ Lo que no está en «Hoy» no se aplica todavía: no se declara cumplido lo que 
 1. El agente deja el PR draft con el formato de `COORDINACION_NUBE.md` §5 y la **evidencia**: comando, resultado y sha.
 2. La coordinadora lanza al auditor con el PR y el encargo original, **sin** el razonamiento del autor.
 3. Hallazgos graves: vuelven al autor en un commit aparte y explicado. No se «arreglan» tocando los tests.
-4. Verde + auditoría limpia + nada de §5.6 pendiente → la coordinadora mergea (solo PR del sprint VXL). Si no, queda
+4. Verde + auditoría limpia + nada de §5.6 pendiente → mergea el hilo que abrió el PR. Si no, queda
    esperando al operador con la lista exacta de lo que falta.
 5. Se actualiza el tablero (#200 y `projects/vxl/TASKS.md` vía mensaje al bot de la franja).
 

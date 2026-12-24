@@ -1,5 +1,7 @@
 # Prompt de onboarding
 
+> **Historial.** Estos textos son de la etapa de franjas y tres pilares, que terminó el 2026-12-23. No pegarlos. Un hilo nuevo arranca con las instrucciones de su proyecto de Claude y el contrato de `METODO-NUBE.md`.
+
 David puede copiar el bloque que corresponda y pegarlo en Claude Ultra o en Gemini.
 
 La sesión central de coordinación se llama `Coordinador`. Los 3 pilares y la matriz de ruteo están en `PROTOCOL.md`.
@@ -35,7 +37,7 @@ Hacé esto, en este orden:
    - techo de capacidades y tareas que hay que delegar
    - cualquier bloqueo que necesite mi decisión
 
-Respetá las reglas de freno: no hagas merge a main o producción sin mi aprobación, no envíes emails o mensajes externos, no gastes dinero, no borres datos o repositorios y no cambies arquitectura central.
+Respetá las reglas de freno: no hagas merge a producción sin mi aprobación, ni a main fuera de la regla de PROTOCOL.md §4.4, no envíes emails o mensajes externos, no gastes dinero, no borres datos o repositorios y no cambies arquitectura central.
 
 Escribí en español claro.
 ```
@@ -71,7 +73,7 @@ Hacé esto, en este orden:
    - techo de capacidades y tareas que hay que delegar
    - cualquier bloqueo que necesite mi decisión
 
-Respetá las reglas de freno: no hagas merge a main o producción sin mi aprobación, no envíes emails o mensajes externos, no gastes dinero, no borres datos o repositorios y no cambies arquitectura central.
+Respetá las reglas de freno: no hagas merge a producción sin mi aprobación, ni a main fuera de la regla de PROTOCOL.md §4.4, no envíes emails o mensajes externos, no gastes dinero, no borres datos o repositorios y no cambies arquitectura central.
 
 Escribí en español claro.
 ```

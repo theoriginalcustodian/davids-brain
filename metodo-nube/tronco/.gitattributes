@@ -1,0 +1,11 @@
+# Sólo los archivos del tronco común: el resto del repo puede tener fines de línea de Windows y no se toca.
+/.gitattributes text eol=lf
+/BUZON.md text eol=lf
+/CLAUDE.md text eol=lf
+/METODO-NUBE.md text eol=lf
+/PROYECTO.md text eol=lf
+/INSTRUCCIONES-PROYECTO.md text eol=lf
+/README.md text eol=lf
+/reglas/** text eol=lf
+/.claude/agents/** text eol=lf
+/.claude/commands/** text eol=lf

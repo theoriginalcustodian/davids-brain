@@ -1,0 +1,49 @@
+{
+  "_leeme": "Reglas por defecto de nivel_riesgo.py. Gana la PRIMERA regla que coincide; lo que no coincide con ninguna toma `por_defecto`. Un patrón coincide en cualquier profundidad (`tests/*` vale para `a/b/tests/x.py`); con `/` adelante queda anclado a la raíz. Un proyecto puede pasar su propio archivo con --config.",
+  "por_defecto": 2,
+  "motivo_por_defecto": "código o configuración que corre",
+  "reglas": [
+    {"patron": "prompts/*", "nivel": 2, "motivo": "texto que puede cargarse en ejecución"},
+    {"patron": "templates/*", "nivel": 2, "motivo": "texto que puede cargarse en ejecución"},
+    {"patron": "docs/*.md", "nivel": 0, "motivo": "documentación"},
+    {"patron": "docs/*.rst", "nivel": 0, "motivo": "documentación"},
+    {"patron": "docs/*.png", "nivel": 0, "motivo": "imagen de documentación"},
+    {"patron": "docs/*.jpg", "nivel": 0, "motivo": "imagen de documentación"},
+    {"patron": "docs/*.svg", "nivel": 0, "motivo": "imagen de documentación"},
+    {"patron": "docs/*.pdf", "nivel": 0, "motivo": "documentación"},
+    {"patron": "/memory/*.md", "nivel": 0, "motivo": "notas de trabajo"},
+    {"patron": "/sprints/*.md", "nivel": 0, "motivo": "cierres de sprint"},
+    {"patron": "*[Pp]rompt*.md", "nivel": 2, "motivo": "texto que puede cargarse en ejecución"},
+    {"patron": "*PROMPT*.md", "nivel": 2, "motivo": "texto que puede cargarse en ejecución"},
+    {"patron": "*[Pp]rompt*.rst", "nivel": 2, "motivo": "texto que puede cargarse en ejecución"},
+    {"patron": "README.md", "nivel": 0, "motivo": "documentación"},
+    {"patron": "README.*.md", "nivel": 0, "motivo": "documentación"},
+    {"patron": "CHANGELOG.md", "nivel": 0, "motivo": "documentación"},
+    {"patron": "tests/*", "nivel": 1, "motivo": "tests"},
+    {"patron": "__tests__/*", "nivel": 1, "motivo": "tests"},
+    {"patron": "test_*.py", "nivel": 1, "motivo": "tests"},
+    {"patron": "*_test.py", "nivel": 1, "motivo": "tests"},
+    {"patron": "conftest.py", "nivel": 1, "motivo": "tests"},
+    {"patron": "*.test.ts", "nivel": 1, "motivo": "tests"},
+    {"patron": "*.test.tsx", "nivel": 1, "motivo": "tests"},
+    {"patron": "*.spec.ts", "nivel": 1, "motivo": "tests"},
+    {"patron": "spikes/*", "nivel": 1, "motivo": "experimentos y herramientas de medición"},
+    {"patron": "*.md", "nivel": 1, "motivo": "texto fuera de docs/: puede dar instrucciones a un agente"},
+    {"patron": "*.rst", "nivel": 1, "motivo": "texto fuera de docs/"}
+  ],
+  "solo_comentarios": {
+    "extensiones": [".py"],
+    "nivel": 0,
+    "motivo": "sólo cambian comentarios o docstrings (el árbol de sintaxis es idéntico)"
+  },
+  "controles": {
+    "0": "comprobación por código; sin auditor y sin suite completa",
+    "1": "un auditor con alcance cerrado; sólo los tests afectados",
+    "2": "protocolo completo: auditor, suite completa y verificador de merge"
+  },
+  "suites_admitidas": {
+    "0": ["ninguna", "afectados"],
+    "1": ["ninguna", "afectados"],
+    "2": ["ninguna", "afectados", "completa"]
+  }
+}

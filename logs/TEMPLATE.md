@@ -1,5 +1,7 @@
 # Bitácora YYYY-MM-DD
 
+> **Historial.** La bitácora diaria por franja no se usa desde el 2026-12-23. El cierre es por sprint ([PROTOCOL.md](../PROTOCOL.md) §10).
+
 Copiá este archivo a `logs/YYYY-MM-DD.md` al cierre de cada día, o crealo en la primera franja y completalo por secciones.
 
 Zona horaria: America/Buenos_Aires (ART, UTC-3)

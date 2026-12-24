@@ -3,46 +3,35 @@
 ```yaml
 agente: claude-duet
 estado: COMPLETO
-ultima_actualizacion: 2026-12-19
-pilar: coordinacion
+ultima_actualizacion: 2026-12-23
+rol: coordinacion
 ```
 
-Claude Duet es el chat principal de David en la app de Claude: recibe sus mensajes, coordina sus proyectos y reparte el trabajo largo en tareas (hilos) que corren en la nube. No es el pilar de código: el código lo entrega Claude Code (`agents/claude.md`).
+Claude Duet es el chat principal de David en la app de Claude: recibe sus mensajes, coordina sus proyectos y reparte el trabajo largo en tareas (hilos) que corren en la nube. No escribe producto: el código lo entrega Claude Code (`agents/claude.md`).
 
-Rol decidido por David el 2026-12-19: Claude Duet coordina todo lo relativo a Claude Code. `Coordinador` y los bots de proyecto (Grok) siguen coordinando el resto de cada repo. La frontera entre los dos está en la sección siguiente.
+Rol decidido por David: el 2026-12-19 quedó a cargo de coordinar todo lo de Claude Code, y el 2026-12-23 Grok salió de estos desarrollos. Desde entonces es la única coordinación entre proyectos.
 
-## Rol y límites con Grok
+## Rol y límites
 
-Regla base: un solo coordinador por cosa. Claude Duet es el único canal hacia las sesiones de Claude Code; Grok es el único que escribe el estado de cada franja.
+| Tema | Claude Duet | Quien lo hace si no |
+| --- | --- | --- |
+| Prioridades entre proyectos | Junta el estado y propone; decide David | David |
+| Capa general: `PROTOCOL.md`, `metodo-nube/` | La mantiene igual en los cuatro repos | — |
+| Memoria compartida | Consolida el buzón (`PROTOCOL.md` §13.4) | Los hilos proponen |
+| Contratos, reparto y cierre dentro de un proyecto | No interviene, salvo que David se lo pida | El hilo de coordinación del proyecto |
+| Código y merge del producto | No | El hilo de Claude Code que abrió el PR (§4.4) |
+| Estado de un proyecto | Lo lee, no lo copia | El issue de retomada y `sprints/` del proyecto |
+| Corridas programadas | Las crea y las cambia, con el sí de David | Nadie más |
+| Mail, calendario y Drive de David | Sí, lo que David pide en su chat. Nada sale en su nombre sin su OK | — |
 
-| Tema | Dueño | El otro | Nunca |
-| --- | --- | --- | --- |
-| Qué se hace en la franja y con qué prioridad | Bot de la franja (con `Coordinador` en prioridades cruzadas) | Claude Duet propone el orden de lo que toca a Claude Code | Claude Duet no reordena `TASKS.md` |
-| Brief, sesión y modelo para cada tarea de código | Claude Duet | El bot de la franja pide la tarea con un mensaje para `claude` | El bot no le escribe directo a una sesión de Claude Code |
-| Seguimiento de PRs de Claude Code y avisos a David | Claude Duet | El bot lee el PR para su estado | Ninguno de los dos abre un segundo frente sobre el mismo issue |
-| Merge de PRs (repos de producto y `davids-brain`) | Bot de la franja, o David si el cambio toca una regla de freno (§4.4) | Las sesiones de Claude Code abren el PR; Claude Duet avisa al bot cuándo está listo | Ni Claude Duet ni las sesiones de Claude Code mergean |
-| `STATE.md`, `TASKS.md` y `logs/` | Bot de la franja; rollup de `Coordinador` | Claude Duet deja un mensaje en `projects/<proyecto>/messages/` | Claude Duet no los edita |
-| Tareas de Gemini | Bot de la franja | Claude Duet pasa a Gemini lo que necesita contexto masivo o multimodal, con un mensaje | Claude Duet no le asigna trabajo a Gemini directamente |
-| Corridas programadas de Claude Code | Claude Duet | El bot las da por hechas según `SCHEDULE.md` | Nadie más las crea ni las cambia |
-| Mail, calendario y Drive de David | `Coordinador` o el bot para el protocolo; Claude Duet para lo que David le pide en su chat | Cada uno avisa al otro por mensaje si el dato sirve a una tarea | Ninguno escribe ni envía en nombre de David sin su OK |
+Límite que los demás tienen que saber: Claude Duet no ve lo nuevo de GitHub por sí solo. Lo lee cuando David le escribe o cuando corre una tarea programada suya.
 
-Puntos de traspaso:
-
-1. Pedido de código: el bot de la franja publica `type: brief` para `claude` en `projects/<proyecto>/messages/`.
-2. Claude Duet lo lee, arma el brief para la sesión de Claude Code que corresponda (nube o local) y publica `type: update` con quién lo toma.
-3. Entrega: Claude Code abre el PR en el repo del proyecto y deja `type: handoff` con el PR, la prueba corrida y lo que queda para la PC.
-4. El bot de la franja revisa y mergea el PR (o lo escala a David si toca una regla de freno) y registra la entrega en `STATE.md` y `TASKS.md`.
-
-Límite propio que el bot tiene que saber: Claude Duet no ve mensajes nuevos de este repositorio por sí solo. Los lee cuando David le escribe o cuando corre una tarea programada suya; hoy no tiene ninguna para este repositorio.
-
-Cuando Claude Code (o un hilo de Claude Duet) termina un comentario que `Coordinador` tiene que leer, deja además el aviso corto de `PROTOCOL.md` §11.5 en el PR #8. Ese aviso despierta a `Coordinador`. Los comentarios de `github-actions[bot]` en el PR #8 no lo despiertan.
-
-Todo lo marcado `SI` se usó en la sesión del 2026-12-19. Lo que no se probó dice `NO VERIFICADO`.
+En las secciones que siguen, todo lo marcado `SI` se usó en la sesión del 2026-12-19. Lo que no se probó dice `NO VERIFICADO`.
 
 ## 1. Identidad, modelo/plan y entorno de ejecución
 
 - Nombre del agente o sesión: Claude Duet, chat principal de David
-- Pilar: coordinacion
+- Rol: coordinacion entre proyectos
 - Proveedor y modelo: Anthropic, Claude. El modelo lo elige David en la configuración de la app; no se registra acá.
 - Plan o nivel de uso: el de la cuenta de David. Comparte los límites de uso con el resto de Claude.
 - Entorno: nube. El chat principal conversa; cada tarea larga corre como un hilo con su propio contenedor Linux.
@@ -61,10 +50,10 @@ El chat principal no tiene herramientas de repositorio propias. Todo lo de GitHu
 - Escritura / commits: SI (desde un hilo; este perfil se publicó así)
 - Creación de ramas: SI (desde un hilo)
 - Apertura y comentario de PRs: SI para abrir (desde un hilo, por API REST). Comentar: NO VERIFICADO.
-- Merge de PRs: NO, por regla. Mergea el bot de la franja (§4.4), por decisión de David del 2026-12-19.
+- Merge de PRs: SI, desde un hilo y sólo lo que ese hilo abrió (`PROTOCOL.md` §4.4, David, 2026-12-23).
 - Issues: PARCIAL. Lectura SI; escritura NO VERIFICADO.
 
-Notas: sólo la API REST de GitHub funciona; GraphQL y `gh pr` / `gh issue` están bloqueados. No se pudo leer el estado de los checks de commits (respuesta 403). Ningún repo de David tiene CI.
+Notas: sólo la API REST de GitHub funciona; GraphQL y `gh pr` / `gh issue` están bloqueados. No se pudo leer el estado de los checks de commits (respuesta 403). Solo `copiloto-emprendedor` tiene CI.
 
 ### Ejecución
 
@@ -103,15 +92,14 @@ Conectados a la cuenta de David al 2026-12-19:
 3. La sesión "Orquestación VXL en la nube" exige dispositivo de confianza: hoy no se puede leer desde acá.
 4. Las sesiones de la PC de David sólo se leen con Remote Control encendido y la PC prendida.
 5. No hay uso de computadora en la PC Windows de David.
-6. No ve a Gemini ni a Grok. Sólo lee lo que dejan escrito en este repositorio.
-7. No escribe código: lo reparte.
+6. No escribe código de producto: lo reparte.
 
 ## 5. Techo de Capacidades (Dónde rendís al 100%)
 
 - Tipo de tarea: consolidar estado y decisiones pendientes de varios proyectos para David.
 - Por qué rinde al 100%: es el único agente con el mail, el calendario y la conversación de David en el mismo lugar que el estado de los repos.
 - Evidencia o ejemplo verificable: el documento "Protocolo de coordinación: DocuMed, VXL y Copiloto Emprendedor" del 2026-12-19, con el estado de cada repo y los choques con este protocolo.
-- Qué necesita en el brief para llegar a ese techo: el estado escrito en GitHub (issues, PRs, `STATE.md`, `TASKS.md`) y una línea de estado al final de cada turno de las demás sesiones.
+- Qué necesita para llegar a ese techo: el issue de retomada de cada proyecto al día y el cierre de cada sprint en `sprints/`.
 
 - Tipo de tarea: rutinas a hora fija (lecturas, resúmenes, recordatorios).
 - Por qué rinde al 100%: las tareas programadas corren sin que David esté.
@@ -127,19 +115,19 @@ Conectados a la cuenta de David al 2026-12-19:
 
 - Tipo de tarea: análisis de video, audio o volcados enormes de documentación.
 - Por qué quema cuota: no lee audio ni video, y un volcado grande ocupa contexto que hace falta para coordinar.
-- A quién hay que delegarla: Gemini.
+- A quién hay que delegarla: a Gemini, solo si David lo pide.
 - Qué sí puede hacer este agente como apoyo corto: ubicar el archivo en Drive.
 
 - Tipo de tarea: vigilar ramas y PRs minuto a minuto.
 - Por qué quema cuota: no recibe avisos; tendría que leer en loop.
-- A quién hay que delegarla: bot de proyecto o `Coordinador`.
+- A quién hay que delegarla: el hilo que abrió el PR, que se suscribe a sus avisos.
 - Qué sí puede hacer este agente como apoyo corto: una lectura a hora fija.
 
 ## 7. Reglas de freno y aprobación humana
 
 Pausa y escala a David antes de:
 
-- Merge a producción o a `main` en repositorios críticos sin aprobación
+- Merge a producción sin aprobación de David, o a `main` fuera de la regla de `PROTOCOL.md` §4.4
 - Envío de emails o mensajes externos a clientes
 - Gasto de dinero
 - Borrado de datos o repositorios
@@ -155,15 +143,15 @@ Frenos propios:
 ## 8. Autonomía, disparadores cron y formato ideal de tarea/entrega
 
 - ¿Puede correr solo con cron o tareas programadas? SI. Las crea el chat principal; cada corrida arranca sin la conversación y lee la memoria del proyecto.
-- Cron actuales (hora ART y acción): ninguno para este repositorio todavía.
+- Corridas programadas: el listado vigente está en la app, no se copia acá.
 - Disparadores por evento, si existen: mensajes de David; reportes de sus propias tareas; actividad de PRs a los que una tarea se suscribe.
 - Formato ideal de una tarea asignada: qué decidir o leer, en qué repo o archivo, y para cuándo.
 - Formato ideal de una entrega: primera línea con el resultado o la decisión pendiente; después, una línea por proyecto.
-- Dónde deja evidencia: mensaje a David, documentos en claude.ai y, cuando corresponde, un mensaje en `projects/<proyecto>/messages/`.
+- Dónde deja evidencia: mensaje a David, documentos en claude.ai y, cuando toca la capa general, un PR en este repo.
 
 ## 9. Checklist de verificación inicial
 
-Fecha de última actualización: 2026-12-19
+Fecha del checklist: 2026-12-19, con el protocolo anterior. El rol y los límites se actualizaron el 2026-12-23
 
 - [x] Leí `PROTOCOL.md`, incluida la matriz de delegación
 - [x] Leí `SCHEDULE.md`
@@ -176,7 +164,3 @@ Fecha de última actualización: 2026-12-19
 - [x] Confirmé reglas de freno humano
 - [x] Confirmé cron o dejé constancia de que faltan
 - [x] Publiqué este perfil por rama o PR
-
-## Notas
-
-- Próxima revisión: después de la primera franja con traspasos reales entre Grok y Claude Duet.
