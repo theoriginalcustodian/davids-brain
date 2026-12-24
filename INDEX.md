@@ -9,6 +9,7 @@ Regla de mantenimiento: quien agrega, mueve o borra un archivo o carpeta listado
 - `README.md`: mapa general, quién hace qué y proyectos. La primera vez que entrás al repo.
 - `memoria/david.md`: quién es David, cómo trabaja y cómo quiere que le hablen. Antes de escribirle o de decidir algo en su nombre.
 - `memoria/negocio.md`: la agencia, el stack, los productos y las prioridades vigentes. Antes de proponer prioridades o arquitectura.
+- `memoria/arquitectura.md`: los cuatro pilares con los que David suele construir, servidores, backups y enlaces a los blueprints. Antes de elegir o cambiar la arquitectura de una app.
 - `projects/README.md`: dónde se coordina cada proyecto y por dónde se retoma. Antes de retomar cualquiera.
 
 ## Reglas generales (`PROTOCOL.md`)
