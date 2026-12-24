@@ -37,8 +37,8 @@ RX_CATCH = re.compile(r"\bcatch\s*(?:\([^)]*\)\s*)?" + _VACIO
                       + r"|\.catch\(\s*(?:noop|(?:async\s*)?(?:\([^)]*\)(?:\s*:[^={]+)?|\w+)\s*=>\s*(?:"
                       + _VACIO + r"|null|undefined))\s*\)")
 RX_DEF = re.compile(r"^[ \t]*(?:async[ \t]+)?def[ \t]+(test_\w+)", re.M)
-RX_IT = re.compile(r"\b(?:it|test)(?:\.\w+)*(?:\([^()]*\)|`[^`]*`)?\(\s*(['\"`])(.+?)\1")
-RX_COMENTADA = re.compile(r"^\s*(?://|\*|/\*).*$", re.M)
+RX_IT = re.compile(r"\b(?:it|test)(?:\.\w+)*(?:\((?:[^()]|\([^()]*\))*\)|`[^`]*`)?\(\s*(['\"`])(.+?)\1")
+RX_COMENTADA = re.compile(r"^[ \t]*(?:/\*.*?\*/|//[^\n]*|\*[^\n]*)", re.M | re.S)
 
 
 class NoSePudo(Exception):
@@ -49,7 +49,7 @@ def git(repo: str, *args: str) -> str:
     r = subprocess.run(["git", "-C", repo, "-c", "core.quotePath=false", *args], capture_output=True)
     if r.returncode:
         raise NoSePudo(f"git {' '.join(args)}: {r.stderr.decode('utf-8', 'replace').strip()}")
-    return r.stdout.decode("utf-8", "replace")
+    return r.stdout.decode("utf-8", "surrogateescape")
 
 
 def excepciones_tragadas(ruta: str, fuente: str) -> list[tuple[int, int]]:
@@ -60,7 +60,7 @@ def excepciones_tragadas(ruta: str, fuente: str) -> list[tuple[int, int]]:
     try:
         arbol = ast.parse(fuente)
     except (SyntaxError, ValueError) as e:
-        raise NoSePudo(f"{ruta} no se puede analizar: {e}") from e
+        raise NoSePudo(f"no se puede analizar: {e}") from e
     return [(n.lineno, n.end_lineno or n.lineno) for n in ast.walk(arbol) if isinstance(n, ast.ExceptHandler)
             and all(isinstance(c, ast.Pass) or (isinstance(c, ast.Expr) and isinstance(c.value, ast.Constant))
                     for c in n.body)]
@@ -75,7 +75,7 @@ def pruebas(ruta: str, fuente: str) -> Counter:
 def lineas(repo: str, desde: str, head: str, ruta: str) -> tuple[dict[int, str], list[int]]:
     """Las líneas agregadas, por número, y la línea anterior a cada tramo que sólo borra."""
     agregadas, borrados, n = {}, [], 0
-    for linea in git(repo, "diff", "--no-renames", "--text", "--no-color", "--no-ext-diff", "--no-textconv",
+    for linea in git(repo, "diff", "--no-renames", "--no-relative", "--text", "--no-color", "--no-ext-diff", "--no-textconv",
                      "--unified=0", "--inter-hunk-context=0", desde, head, "--", f":(top,literal){ruta}").split("\n"):
         m = re.match(r"@@ -\S+ \+(\d+)(,0)?", linea)
         if m:
@@ -105,23 +105,23 @@ def revisar(repo: str, base: str, head: str) -> tuple[list[str], list[str]]:
             if es_prueba:
                 hallazgos.append(f"{ruta}: archivo de pruebas borrado o movido")
             continue
-        agregadas, borrados = lineas(repo, desde, head, ruta)
-        con_analisis = baja.endswith(JS + (".py",))
-        hallazgos += [f"{ruta}:{i}: {t.strip()[:120]}" for i, t in agregadas.items()
-                      if RX_LINEA.search(t) or (not con_analisis and RX_TRAGADA_EN_LINEA.search(t))]
-        if not con_analisis:
-            continue
-        fuente = git(repo, "show", f"{head}:{ruta}").removeprefix("\ufeff")
-        if es_prueba:
-            antes = pruebas(ruta, git(repo, "show", f"{desde}:{ruta}")) if estado == "M" else Counter()
-            ahora = pruebas(ruta, fuente)
-            quitadas[ruta] = antes - ahora
-            puestas += ahora - antes
         try:
+            agregadas, borrados = lineas(repo, desde, head, ruta)
+            propios = {i: t.strip()[:120] for i, t in agregadas.items()
+                       if RX_LINEA.search(t) or RX_TRAGADA_EN_LINEA.search(t)}
+            hallazgos += [f"{ruta}:{i}: {t}" for i, t in propios.items()]
+            if not baja.endswith(JS + (".py",)):
+                continue
+            fuente = git(repo, "show", f"{head}:{ruta}").removeprefix("\ufeff")
+            if es_prueba:
+                antes = pruebas(ruta, git(repo, "show", f"{desde}:{ruta}")) if estado == "M" else Counter()
+                ahora = pruebas(ruta, fuente)
+                quitadas[ruta] = antes - ahora
+                puestas += ahora - antes
             hallazgos += [f"{ruta}:{a}: excepción tragada" for a, b in excepciones_tragadas(ruta, fuente)
-                          if any(a <= i <= b for i in (*agregadas, *borrados))]
-        except NoSePudo as e:
-            sin_revisar.append(str(e))
+                          if a not in propios and any(a <= i <= b for i in (*agregadas, *borrados))]
+        except (NoSePudo, RecursionError, MemoryError) as e:
+            sin_revisar.append(f"{ruta}: {e or type(e).__name__}")
     for ruta, nombres in quitadas.items():
         for nombre in nombres.elements():
             if puestas[nombre]:
@@ -137,6 +137,7 @@ def main() -> int:
     p.add_argument("--base", required=True)
     p.add_argument("--head", required=True)
     a = p.parse_args()
+    sys.stdout.reconfigure(errors="backslashreplace")
     try:
         hallazgos, sin_revisar = revisar(a.repo, a.base, a.head)
     except NoSePudo as e:

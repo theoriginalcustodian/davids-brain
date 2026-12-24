@@ -77,6 +77,8 @@ class Debilitamientos(Repo):
             "catch con comentario": ({"a.ts": "g()\n"}, {"a.ts": "try { g() } catch (e) {\n  // nada\n}\n"}),
             "promesa": ({"a.ts": "g()\n"}, {"a.ts": "g().catch(() => {})\n"}),
             "promesa a null": ({"a.ts": "g()\n"}, {"a.ts": "g().catch(async (e): Promise<void> => null)\n"}),
+            "catch con comentario de bloque": ({"a.ts": "g()\n"}, {"a.ts": "try { g() } catch (e) { /* nada */ }\n"}),
+            "catch en un texto de python": ({"a.py": "f()\n"}, {"a.py": "H = 'try{f()}catch (e) {}'\n"}),
             "catch en html": ({"a.html": "g()\n"}, {"a.html": "try { g() } catch (e) { }\n"}),
             "except en notebook": ({"a.ipynb": "f()\n"}, {"a.ipynb": "except E: pass\n"}),
             "extensión en mayúsculas": ({"A.PY": "f()\n"}, {"A.PY": "try:\n    f()\nexcept E:\n    pass\n"}),
@@ -90,6 +92,9 @@ class Debilitamientos(Repo):
             "config borrada": ({"vitest.config.ts": "x\n"}, {"vitest.config.ts": None}),
             "prueba comentada": ({"t/a.test.ts": "it('a', f)\n"}, {"t/a.test.ts": "// it('a', f)\n"}),
             "each borrado": ({"t/a.test.ts": "it.each([1])('a %s', f)\nx\n"}, {"t/a.test.ts": "x\n"}),
+            "each con paréntesis borrado": ({"t/a.test.ts": "it.each([f(1)])('a %s', f)\nx\n"}, {"t/a.test.ts": "x\n"}),
+            "each con plantilla borrado": ({"t/a.test.ts": "it.each`a|b`('a %s', f)\nx\n"}, {"t/a.test.ts": "x\n"}),
+            "prueba en un bloque comentado": ({"t/a.test.ts": "it('a', f)\n"}, {"t/a.test.ts": "/*\nit('a', f)\n*/\n"}),
             "nombre en otra línea": ({"t/a.test.ts": "it(\n  'a',\n  f)\nx\n"}, {"t/a.test.ts": "x\n"}),
             "homónima fuera de las pruebas": ({"tests/test_a.py": "def test_ok():\n    f()\n", "src/x.py": "\n"},
                                               {"tests/test_a.py": "\n", "src/x.py": "def test_ok():\n    f()\n"}),
@@ -119,6 +124,14 @@ class Debilitamientos(Repo):
         head = self.commit({"back/a.ts": "x as any\n"})
         codigo, salida = script("debilitamientos.py", "--repo", self.dir / "back", "--base", base, "--head", head)
         self.assertEqual(codigo, 1, salida)
+        for clave, valor in (("diff.relative", "true"), ("color.ui", "always")):
+            self.git("config", clave, valor)
+        raiz = self.commit({"a.sh": "x  # noqa\n"})
+        codigo, salida = script("debilitamientos.py", "--repo", self.dir / "back", "--base", head, "--head", raiz)
+        self.assertEqual(codigo, 1, salida)
+        _, salida = script("nivel_riesgo.py", "--config", PLANTILLAS / "niveles_riesgo.json",
+                           "--repo", self.dir / "back", "--base", head, "--head", raiz)
+        self.assertTrue(salida.startswith("NIVEL 2 "), salida)
         self.git("checkout", "-q", "-b", "otra", base)
         self.commit({"tests/test_n.py": "def test_n():\n    f()\n"})
         rama = self.git("rev-parse", "HEAD")
@@ -152,6 +165,10 @@ class Debilitamientos(Repo):
         codigo, salida = self.debilitamientos({"a.py": "f()\n", "b.ts": "g()\n"}, {"a.py": "def (:\n", "b.ts": "x as any\n"})
         self.assertEqual(codigo, 2)
         self.assertIn("b.ts:1", salida)
+        codigo, salida = self.debilitamientos({"a.py": "f()\n", "b.ts": "g()\n"},
+                                              {"a.py": "x = " + "-" * 20000 + "1\n", "b.ts": "x as any\n"})
+        self.assertEqual(codigo, 2)
+        self.assertIn("b.ts:1", salida)
         nivel = ("nivel_riesgo.py", "--config", PLANTILLAS / "niveles_riesgo.json")
         for args in (("debilitamientos.py",), nivel):
             self.assertEqual(script(*args, "--repo", self.dir, "--base", "HEAD", "--head", "HEAD~1")[0], 2)
@@ -175,7 +192,8 @@ class Despacho(Repo):
         falso, cierto = f"{base}..{codigo_cambia}", f"{codigo_cambia}..{doc_cambia}"
         self.assertEqual(self.validar(falso, "--repo", self.dir)[0], 1)
         self.assertEqual(self.validar(f"{codigo_cambia}..{base}", "--repo", self.dir)[0], 1)
-        self.assertEqual(self.validar(f"{cierto}, PR {falso}", "--repo", self.dir)[0], 1)
+        for rangos in (f"{cierto}, PR {falso}", f"{falso}, delta {cierto}"):
+            self.assertEqual(self.validar(rangos, "--repo", self.dir)[0], 1)
         self.assertEqual(self.validar("rama feat/x", "--repo", self.dir)[0], 1)
         self.assertEqual(self.validar(cierto, "--repo", self.dir)[0], 0)
         codigo, salida = self.validar(falso)
