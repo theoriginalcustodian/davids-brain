@@ -31,7 +31,7 @@ Prueba: si quien lo recibe tendría que preguntar algo para actuar, está incomp
 
 | Etiqueta | Para qué |
 |---|---|
-| `contrato` | El encargo completo de un hilo |
+| `contrato` | El encargo completo de un trabajo |
 | `pedido` | Algo que hace falta de otro rol |
 | `urgente` | Frena a alguien ahora |
 | `dato` | Información, sin nada que hacer |

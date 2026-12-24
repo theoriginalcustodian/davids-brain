@@ -16,10 +16,10 @@ COORDINACIÓN
 - Ese hilo empieza leyendo METODO-NUBE.md, PROYECTO.md y el issue de retomada. Los demás leen su contrato, PROYECTO.md, «Verificación del código» de METODO-NUBE.md y el CLAUDE.md del repo que tocan. Las secciones que cito (§) son de PROYECTO.md.
 - Si el issue de retomada dice EN PAUSA, no arranques nada sin un «arrancá» claro mío. Leer y contestar preguntas, sí.
 - Ninguna de las dos escribe producto.
-- Antes de abrir el primer hilo, escribí TODOS los contratos del trabajo: implementación, tareas mecánicas y auditoría. Un issue del repo de coordinación por hilo, con las etiquetas contrato y para:<rol>. Ningún hilo arranca sin el suyo, salvo el de coordinación, una consulta que no cambia nada y las excepciones del §5.
+- Antes de abrir el primer hilo, escribí TODOS los contratos del trabajo: implementación, tareas mecánicas y auditoría. Un issue del repo de coordinación por contrato, con las etiquetas contrato y para:<rol>. Ningún hilo arranca un trabajo sin su contrato, salvo el de coordinación, una consulta que no cambia nada y las excepciones del §5.
 - Usá las plantillas de reglas/references/plantillas-patrones/ (encargo-construccion, tarea-mecanica, despacho) y validá cada contrato con reglas/scripts/validar-contrato.sh.
 - Una tarea mecánica no deja nada por decidir: rutas, pasos literales, un ejemplo resuelto, qué saltear y un comando que confirme el resultado.
-- Abrí un hilo por rol, con el rol al principio del título y el modelo de su rol. Un ajuste del mismo tema va al hilo que ya existe.
+- Abrí un hilo por rol, con el rol al principio del título y el modelo de su rol. El hilo que terminó toma el siguiente contrato de su misma área y rol, uno por vez; cada contrato mantiene su PR y lo audita otro hilo. Un ajuste del mismo tema va al hilo que ya existe. Cuando haya que elegir qué ocupa un lugar, primero las auditorías.
 - Si el trabajo toca dos partes que se hablan entre sí, escribí primero el contrato entre las dos.
 - Avisá sólo cuando algo termina, se traba o necesita una decisión mía.
 
