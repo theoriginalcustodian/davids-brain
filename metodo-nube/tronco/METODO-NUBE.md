@@ -1,6 +1,6 @@
 # Método de trabajo en la nube: coordinación, hilos y sub-agentes
 
-> **Versión del método: 2026-12-23.6.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
+> **Versión del método: 2026-12-24.1.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
 > (`copiloto-coordinacion`, `documed-ops`, `alquimistas-coordinacion`, `vxl-coordinacion`). **No se edita acá:** se cambia en
 > `davids-brain/metodo-nube/tronco/` y se copia a los cuatro. Lo que cambia de un proyecto a otro está en
 > [`PROYECTO.md`](PROYECTO.md), con las mismas secciones en todos.
@@ -142,16 +142,30 @@ proyecto no entra a GitHub (comprobado el 2026-12-23 en los proyectos de DocuMed
 
 - **La conversación del proyecto** planifica con David, abre cada hilo con el modelo de su rol, lo sigue y consulta.
 - **El hilo de coordinación** (`coordinación: …`) lee los repos, escribe, valida y publica los contratos, comenta `TOMADO`,
-  comprueba las entregas contra GitHub y actualiza el issue de retomada. No lleva contrato ni cuenta para el tope de hilos.
+  comprueba las entregas contra GitHub y actualiza el issue de retomada. No lleva contrato ni cuenta para el tope del
+  proyecto, pero sí para el cupo de la cuenta.
 
 Entre las dos convierten cada pedido en contratos, eligen el rol, fijan el criterio de terminado, verifican las entregas y
 consultan a David. **Ninguna escribe producto.** Si el trabajo toca dos partes que se hablan entre sí, primero se escribe el
 contrato entre las dos (pedido, respuesta, errores y criterio de cierre de cada lado).
 
 **2. Hilos (uno por rol).** Como máximo un hilo activo por rol, y hasta el tope de hilos de `PROYECTO.md` §4. Dos hilos no
-tocan el mismo archivo. Un ajuste del mismo tema va al hilo que ya existe; un tema nuevo abre otro cuando el anterior cerró.
+tocan el mismo archivo. Los hilos se reusan (David, 2026-12-23): un ajuste del mismo tema va al hilo que ya existe, y el que
+terminó toma el siguiente contrato de su área y rol, uno por vez. Cada contrato tiene su PR y lo audita otro hilo. Se abre uno
+nuevo sólo si ninguno sirve, y se cierra el que no tiene más contratos.
 El título empieza con el rol: `<rol>: …`. Si un hilo necesita un archivo de otro, lo pide a la coordinación. Si la nube le
 asigna una rama `claude/…`, se usa esa y el rol va en el título del PR, salvo que `PROYECTO.md` §3 diga otra cosa.
+
+**Cupo de la cuenta: lo comparten los cuatro proyectos.** Al planificar un sprint se suman los topes de todos, con auditorías
+y coordinaciones, y el total queda por debajo de 26, que es donde saltó el aviso. Si falta lugar, van primero las auditorías.
+
+| Límite | Observado (informado por Claude Duet) | Estimado o sin confirmar |
+|---|---|---|
+| Sesiones a la vez | El 2026-12-23 a las 23:40 ART saltó el aviso, con 26 hilos trabajando y 80 abiertos. Un lugar puede tardar minutos en liberarse | Cerca de 30 trabajando, contando toda sesión de la cuenta |
+| Hilos nuevos por día | El 2026-12-23 se crearon unos 132 desde las 20:08 ART | 200, según dos artículos |
+
+La documentación oficial de sesiones en la nube y de proyectos no publica ninguno de los dos números (consultada el 2026-12-23).
+Si el aviso vuelve a saltar, se corrige esta tabla con la hora y los hilos que había.
 
 **3. Sub-agentes y scripts (dentro de cada hilo).**
 - Lo que se puede contar, buscar o comprobar con código se hace con un script, no con un agente.
@@ -163,7 +177,7 @@ asigna una rama `claude/…`, se usa esa y el rol va en el título del PR, salvo
 ## Contratos: todos se escriben antes de abrir hilos
 
 Antes de abrir el primer hilo, la coordinación escribe **todos** los contratos del trabajo. Ningún hilo ni sub-agente
-arranca sin el suyo, salvo el hilo de coordinación y una consulta que no cambia nada. El modelo y el esfuerzo de cada uno
+arranca un trabajo sin el suyo, salvo el hilo de coordinación y una consulta que no cambia nada. El modelo y el esfuerzo de cada uno
 están en `PROYECTO.md` §4.
 
 | Quién ejecuta | Contrato |
@@ -172,7 +186,7 @@ están en `PROYECTO.md` §4.
 | Agente `mecanico`, dentro de una implementación | una `tarea-mecanica` por tarea |
 | Hilo de auditoría | `despacho`, con la lista cerrada de qué comprobar. En nivel 2 incluye escala, reutilización y causa raíz |
 
-- **Dónde van:** un issue de este repo por hilo, con las etiquetas `contrato` y `para:<rol>`. Las tareas mecánicas van dentro
+- **Dónde van:** un issue de este repo por contrato, con las etiquetas `contrato` y `para:<rol>`. Las tareas mecánicas van dentro
   del issue de su implementación. El de auditoría es aparte y se escribe **al mismo tiempo**, no después de ver el resultado.
 - **Una tarea mecánica no deja nada por decidir:** rutas, pasos literales, un ejemplo resuelto, qué saltear y un comando que da
   sí o no. Si exige criterio, la hace el hilo.
