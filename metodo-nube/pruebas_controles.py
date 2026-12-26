@@ -266,6 +266,9 @@ class Reparto(Contrato):
             "opus todo en el hilo, con motivo": (
                 "auditoria", despacho("Opus. Reparto: ninguno (sólo hay que leer)" + tabla(self.hilo))),
             "sonnet todo en el hilo": ("auditoria", despacho("Modelo del hilo: Sonnet 5.6, medio." + tabla(self.hilo))),
+            "etiqueta de la plantilla": ("auditoria", despacho("Modelo y esfuerzo del hilo: Opus, alto." + tabla(self.script))),
+            "sin contexto": ("auditoria", despacho(
+                "Opus." + tabla("| Auditar | Sub-agente, sin contexto previo | Sonnet | Salida pegada |"))),
             "mecanico": ("auditoria", despacho("Opus." + tabla("| Renombrar | mecanico | Haiku | Diff |"))),
             "tabla despegada": ("auditoria", despacho("Opus.\n" + tabla(self.script))),
             "motivo con un archivo": ("auditoria", despacho("Opus. Reparto: ninguno: a.py es corto")),
@@ -296,7 +299,7 @@ class Reparto(Contrato):
             "ninguno con hasta N": ("Sonnet; hasta 3 sub-agentes. Reparto: ninguno", "«hasta N» no es un reparto"),
             "script y sub-agente sin modelo": (fila("| Contar | Script y sub-agente | No lleva | Salida |"),
                                                "falta en «Modelo»"),
-            "delegación negada": ("Opus." + tabla("| Todo | El hilo, sin sub-agente | Opus | Salida |"),
+            "delegación negada": ("Opus." + tabla("| Leer el cambio | El hilo, sin script ni sub-agente | Opus | Salida |"),
                                   "todas las partes las hace el hilo"),
             "opus pendiente": ("Fable. Reparto: ninguno: pendiente", "va `Reparto: ninguno: <motivo>`"),
             "sin tabla": ("Sonnet; permitidos: a.py", "falta la tabla"),

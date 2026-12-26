@@ -31,8 +31,9 @@ RX_PALABRA = re.compile(r"[a-záéíóúñ]+", re.IGNORECASE)
 RX_TIEMPO = re.compile(r"\d+(?:[.,]\d+)?\s*(?:min|minutos?|h|horas?)\b", re.IGNORECASE)
 RX_CAMBIO = re.compile(r"\b([0-9a-f]{7,40})\.\.([0-9a-f]{7,40})\b")
 RX_MODELO = re.compile(r"\b(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
-RX_HILO = re.compile(r"\W*(?:(?:el|del|hilo|modelo|corre|en|con|claude)\W+)*(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
+RX_HILO = re.compile(r"\W*(?:(?:el|un|este|de|del|hilo|sesión|principal|auditoría|modelo|y|esfuerzo|va|corre|en|con|claude)\W+)*(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
 RX_QUIEN = re.compile(r"\b(scripts?|sub-?agentes?|hilos?|mec[aá]nicos?)\b", re.IGNORECASE)
+RX_NEGADO = re.compile(r"\bsin\s+(?:sub-?agentes?|scripts?)(?:\s+(?:ni|y|o)\s+(?:sub-?agentes?|scripts?))*", re.IGNORECASE)
 RX_HASTA = re.compile(r"\bhasta\s+\w+\s+(?:sub-?agentes?|agentes?|scripts?)\b", re.IGNORECASE)
 RX_NINGUNO = re.compile(r"\breparto\s*:[\s«»\"`*]*ninguno\b[»\"`*]*", re.IGNORECASE)
 RX_MOTIVO = re.compile(r"[ \t]*(?:[:(,]|porque\b|por\b)(?!\s*(?:archivos|permitidos)\b)((?:[^;.\n<]|\.(?=\S))*)", re.IGNORECASE)
@@ -94,8 +95,8 @@ def reparto(valor: str, vacio) -> list[str]:
             fallas.append(f"{donde}: tiene {len(fila)} celdas y van 4; una `|` dentro de una celda se escribe `\\|`")
             continue
         parte, quien, modelo, comprobacion = fila
-        quienes = [q.lower() for q in RX_QUIEN.findall(quien)]
-        delegadas.append(any(not q.startswith("hilo") for q in quienes) and not re.search(r"\bsin\b", quien, re.IGNORECASE))
+        quienes = [q.lower() for q in RX_QUIEN.findall(RX_NEGADO.sub("", quien))]
+        delegadas.append(any(not q.startswith("hilo") for q in quienes))
         vacias = [t for t, c in zip(("Parte", "Quién", "Modelo", "Cómo se comprueba"), fila) if vacio(c)]
         if vacias:
             fallas.append(f"{donde}: celda vacía o sin completar en {vacias} (mínimo 3 letras; el modelo de un script es «No lleva»)")
