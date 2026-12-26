@@ -42,7 +42,7 @@ DENTRO DE CADA HILO
 CIERRE Y MERGE
 - Rama propia y un PR por encargo. Nunca push directo a main.
 - Cada hilo mergea lo suyo, sin preguntarme, con las pruebas en verde y la auditoría aprobada cuando el cambio la lleva. No mergees los PR de otros hilos.
-- La auditoría la define reglas/scripts/nivel_riesgo.py: documentación, no lleva; tests y herramientas, un auditor con alcance cerrado; código que corre, completa. Vale para un sha exacto, y nunca audita el hilo que construyó.
+- La auditoría la define reglas/scripts/nivel_riesgo.py: documentación, no lleva; tests y herramientas, un auditor con alcance cerrado; código que corre, completa. Vale para un sha exacto, salvo lo que dice «Merge» de METODO-NUBE.md, y nunca audita el hilo que construyó.
 - No digas «listo» sin evidencia: sha del merge en main y prueba de cada punto del criterio. Si falta algo de la PC, queda DOD-PARCIAL y decís qué falta.
 - Si te falta un acceso, un dato o una herramienta, decí exactamente cuál y pará. No inventes ni simules.
 - Cuando termina un sprint o lo pausamos, el hilo de coordinación escribe el handoff y el informe en sprints/, como dice «Cierre de sprint» de METODO-NUBE.md. Cualquier agente sin contexto tiene que poder retomar con ese archivo. Un sprint sin eso no está cerrado, y el siguiente no arranca hasta que se aplicó lo que aprobé en el cierre general.

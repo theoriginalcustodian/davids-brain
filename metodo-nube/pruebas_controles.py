@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 REGLAS = Path(__file__).resolve().parent / "tronco" / "reglas"
@@ -194,6 +195,296 @@ class Debilitamientos(Repo):
         for args in (("debilitamientos.py",), nivel):
             self.assertEqual(script(*args, "--repo", self.dir, "--base", "HEAD", "--head", "HEAD~1")[0], 2)
             self.assertEqual(script(*args, "--repo", self.dir, "--base", "noexiste", "--head", "HEAD")[0], 2)
+
+
+class CambioIdentico(Repo):
+    BASE = "def f():\n    return 1\n"
+    LARGO = "".join(f"linea {i}\n" for i in range(20))
+
+    def setUp(self):
+        super().setUp()
+        self.git("symbolic-ref", "HEAD", "refs/heads/main")
+        self.inicio = self.commit({"lib.py": self.BASE, "a.txt": self.LARGO})
+        self.git("checkout", "-q", "-b", "rama")
+
+    def en(self, rama, archivos):
+        self.git("checkout", "-q", rama)
+        return self.commit(archivos)
+
+    def unir(self, *opciones):
+        self.git("checkout", "-q", "rama")
+        self.git("merge", "-q", "--no-ff", "--no-edit", *opciones, "main")
+        return self.git("rev-parse", "HEAD")
+
+    def comparar(self, aprobado, head, base="main", repo=None, partida=None):
+        aprobado = f"{partida or self.inicio}..{aprobado}"
+        args = ["--repo", repo or self.dir, "--aprobado", aprobado, "--head", head]
+        return script("cambio_identico.py", *args, *(["--base", base] if base else []))
+
+    def escenario(self):
+        """Rama aprobada que cambia a.txt y agrega b.py, y main que avanza en otro archivo."""
+        aprobado = self.en("rama", {"a.txt": self.LARGO.replace("linea 1\n", "rama\n"), "b.py": "import lib\n"})
+        self.en("main", {"otro.txt": "o\n"})
+        return aprobado
+
+    def distinto(self, aprobado, head, *esperado, **opciones):
+        codigo, salida = self.comparar(aprobado, head, **opciones)
+        self.assertEqual(codigo, 1, salida)
+        for texto in esperado:
+            self.assertIn(texto, salida)
+
+    def test_igual_con_merge(self):
+        aprobado = self.escenario()
+        head = self.unir()
+        codigo, salida = self.comparar(aprobado, head)
+        self.assertEqual(codigo, 0, salida)
+        for texto in (aprobado, head, self.git("rev-parse", "main"), "tiene 2 archivo(s)", "main trajo 1", "otro.txt"):
+            self.assertIn(texto, salida)
+        self.assertNotIn("AVISO", salida)
+        self.assertEqual(self.comparar(aprobado, aprobado)[0], 0)
+        self.en("main", {f"n/{i:02}.txt": "n\n" for i in range(25)})
+        codigo, salida = self.comparar(aprobado, head)
+        self.assertEqual(codigo, 0, salida)
+        self.assertIn("AVISO", salida)
+        codigo, salida = self.comparar(aprobado, self.unir())
+        self.assertEqual(codigo, 0, salida)
+        self.assertIn("y 6 más", salida)
+
+    def test_rebase(self):
+        aprobado = self.escenario()
+        self.git("checkout", "-q", "rama")
+        self.git("rebase", "-q", "main")
+        self.distinto(aprobado, self.git("rev-parse", "HEAD"), "head no contiene el sha aprobado")
+
+    def test_commits_que_se_anulan(self):
+        aprobado = self.escenario()
+        self.unir()
+        clave = self.commit({"clave.txt": "secreta\n"})
+        self.distinto(aprobado, self.commit({"clave.txt": None}), f"commit posterior a la auditoría: {clave}")
+
+    def test_main_sigue_y_toca_el_cambio(self):
+        aprobado = self.escenario()
+        head = self.unir()
+        self.en("main", {"a.txt": self.LARGO.replace("linea 18\n", "main\n")})
+        self.distinto(aprobado, head, "a.txt: main lo tocó después de lo que unió head")
+
+    def test_entorno_e_injertos(self):
+        aprobado = self.escenario()
+        head = self.unir()
+        vacio = self.dir / ".git/vacio"
+        self.git("init", "-q", str(vacio))
+        with unittest.mock.patch.dict(os.environ, {"GIT_DIR": str(vacio / ".git")}):
+            codigo, salida = self.comparar(aprobado, head)
+        self.assertEqual(codigo, 0, salida)
+        malo = self.commit({"clave.txt": "secreta\n"})
+        final = self.commit({"clave.txt": None})
+        (self.dir / ".git/info/grafts").write_text(f"{final} {head}\n", encoding="utf-8")
+        self.distinto(aprobado, final, malo)
+
+    def test_rama_local_con_nombre_de_remota(self):
+        aprobado = self.escenario()
+        head = self.unir()
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        self.git("branch", "origin/main", self.inicio)
+        codigo, salida = self.comparar(aprobado, head, base=None)
+        self.assertEqual(codigo, 0, salida)
+
+    def test_parte_de_la_rama_entro_a_main_por_otro_pr(self):
+        parte = self.en("rama", {"b.py": "b\n"})
+        aprobado = self.commit({"c.py": "c\n"})
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "--no-ff", "--no-edit", parte)
+        entro = self.git("rev-parse", "HEAD")
+        for caso, archivos in (("sin más", {}), ("main lo edita", {"b.py": "otro\n"}), ("main lo revierte", {"b.py": None})):
+            with self.subTest(caso):
+                for rama, sha in (("main", entro), ("rama", aprobado)):
+                    self.git("checkout", "-q", rama)
+                    self.git("reset", "-q", "--hard", sha)
+                self.en("main", archivos)
+                head = self.unir()
+                self.distinto(aprobado, head, "b.py: ya no está en el cambio")
+                codigo, salida = self.comparar(aprobado, head, partida=self.git("rev-parse", "main"))
+                self.assertEqual(codigo, 2, salida)
+                self.assertIn("no estaba unido en el aprobado", salida)
+
+    def test_main_reescrito(self):
+        self.en("main", {"retirado.txt": "r\n"})
+        partida = self.git("rev-parse", "HEAD")
+        self.unir()
+        aprobado = self.commit({"b.py": "b\n"})
+        self.git("branch", "-f", "main", self.inicio)
+        self.distinto(aprobado, self.en("main", {"otro.txt": "o\n"}) and self.unir(), "retirado.txt: no estaba", partida=partida)
+
+    def test_segunda_vuelta_de_auditoria(self):
+        aprobado = self.escenario()
+        self.en("main", {"a.txt": self.LARGO.replace("linea 18\n", "main\n")})
+        partida, segundo = self.git("rev-parse", "main"), self.unir()
+        self.distinto(aprobado, segundo, "a.txt")
+        self.en("main", {"mas.txt": "m\n"})
+        head = self.unir()
+        codigo, salida = self.comparar(segundo, head, partida=partida)
+        self.assertEqual(codigo, 0, salida)
+        self.distinto(segundo, head, "a.txt", partida=self.inicio)
+
+    def test_igual_pero_main_cambio_lo_que_se_usa(self):
+        aprobado = self.en("rama", {"b.py": "import lib\nlib.f()\n"})
+        self.en("main", {"lib.py": "def f(x):\n    return x\n"})
+        head = self.unir()
+        codigo, salida = self.comparar(aprobado, head)
+        self.assertEqual(codigo, 0, salida)
+        self.assertIn("  lib.py", salida)
+        self.assertIn(f"la suite, que se repite sobre {head}", salida)
+
+    def test_main_toco_el_mismo_archivo(self):
+        aprobado = self.escenario()
+        self.en("main", {"a.txt": self.LARGO.replace("linea 18\n", "main\n")})
+        self.distinto(aprobado, self.unir(), "a.txt: cambió el resultado y main lo tocó")
+
+    def test_commit_despues_de_auditar(self):
+        aprobado = self.escenario()
+        self.unir()
+        for ruta, motivo in (("b.py", "cambió el resultado"), ("nuevo.py", "no estaba en el cambio aprobado")):
+            with self.subTest(ruta):
+                self.git("checkout", "-q", "--detach", "rama")
+                self.distinto(aprobado, self.commit({ruta: "mas\n"}), f"{ruta}: {motivo}")
+
+    def test_merge_con_trampa(self):
+        aprobado = self.escenario()
+        limpio = self.unir()
+        for ruta in ("lib.py", "otro.txt"):
+            with self.subTest(ruta):
+                self.git("checkout", "-q", "--detach", limpio)
+                (self.dir / ruta).write_text("de más\n", encoding="utf-8")
+                self.git("add", "-A")
+                self.git("commit", "-q", "--amend", "--no-edit")
+                self.distinto(aprobado, self.git("rev-parse", "HEAD"), f"{ruta}: no estaba")
+        self.git("checkout", "-q", "rama")
+        self.git("reset", "-q", "--hard", aprobado)
+        self.distinto(aprobado, self.unir("-s", "ours"), "otro.txt: no estaba")
+
+    def test_conflicto_a_mano(self):
+        aprobado = self.escenario()
+        self.en("main", {"a.txt": self.LARGO.replace("linea 1\n", "main\n")})
+        self.git("checkout", "-q", "rama")
+        codigo, salida = correr("git", "-C", self.dir, "-c", "user.name=p", "-c", "user.email=p@example.com",
+                                "merge", "--no-edit", "main")
+        self.assertNotEqual(codigo, 0, salida)
+        head = self.commit({"a.txt": self.LARGO.replace("linea 1\n", "rama\n")})
+        self.distinto(aprobado, head, "a.txt: main lo tocó")
+
+    def test_modo_espacios_renombre_y_borrado(self):
+        aprobado = self.escenario()
+        limpio = self.unir()
+        with self.subTest("modo"):
+            self.git("update-index", "--chmod=+x", "b.py")
+            self.git("commit", "-q", "-m", "x")
+            self.distinto(aprobado, self.git("rev-parse", "HEAD"), "b.py: cambió el resultado")
+        casos = {"espacios": ({"b.py": "import  lib\n"}, "b.py: cambió el resultado"),
+                 "renombre": ({"b.py": None, "c.py": "import lib\n"}, "c.py: no estaba"),
+                 "borrado": ({"b.py": None}, "b.py: ya no está")}
+        for caso, (archivos, esperado) in casos.items():
+            with self.subTest(caso):
+                self.git("checkout", "-q", "-f", "--detach", limpio)
+                self.distinto(aprobado, self.commit(archivos), esperado)
+
+    def test_main_ya_trajo_una_parte(self):
+        aprobado = self.escenario()
+        self.en("main", {"b.py": "import lib\n"})
+        self.distinto(aprobado, self.unir(), "b.py: ya no está")
+
+    def test_submodulo(self):
+        def apuntar(sha):
+            self.git("update-index", "--add", "--cacheinfo", f"160000,{sha},sub")
+            self.git("commit", "-q", "-m", "x")
+            return self.git("rev-parse", "HEAD")
+
+        self.commit({".gitmodules": '[submodule "sub"]\n\tpath = sub\n\turl = x\n\tignore = all\n'})
+        aprobado = apuntar(self.inicio)
+        self.git("config", "diff.ignoreSubmodules", "all")
+        self.distinto(aprobado, apuntar(aprobado), "sub: cambió el resultado")
+
+    def test_objetos_reemplazados(self):
+        aprobado = self.escenario()
+        head = self.en("rama", {"b.py": "sin auditar\n"})
+        self.git("replace", head, aprobado)
+        self.distinto(aprobado, head, "b.py: cambió el resultado")
+
+    def test_base_local_vieja(self):
+        aprobado = self.escenario()
+        self.git("update-ref", "refs/remotes/origin/main", self.inicio)
+        head = self.unir()
+        self.distinto(aprobado, head, "otro.txt: no estaba", base=None)
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        codigo, salida = self.comparar(aprobado, head, base=None)
+        self.assertEqual(codigo, 0, salida)
+
+    def test_configuracion_hostil(self):
+        aprobado = self.escenario()
+        self.unir()
+        head = self.commit({"a.txt": "otra cosa\n", "d/x.txt": "x\n"})
+        for clave, valor in (("diff.relative", "true"), ("diff.ignoreSubmodules", "all"), ("diff.renames", "true")):
+            self.git("config", clave, valor)
+        self.distinto(aprobado, head, "a.txt: cambió el resultado", repo=self.dir / "d")
+
+    def test_nombre_raro(self):
+        raro = "año con\nsalto y espacios.txt"
+        aprobado = self.en("rama", {raro: "uno\n"})
+        self.en("main", {"otro.txt": "o\n"})
+        head = self.unir()
+        codigo, salida = self.comparar(aprobado, head)
+        self.assertEqual(codigo, 0, salida)
+        self.distinto(aprobado, self.commit({raro: "dos\n"}), repr(raro) + ": cambió el resultado")
+
+    def test_no_se_pudo_comparar(self):
+        aprobado = self.escenario()
+        head = self.unir()
+        self.git("tag", "-a", "-m", "x", "anotada", head)
+        casos = {
+            "sha abreviado": (aprobado[:12], head, "main"),
+            "nombre de rama": (aprobado, "rama", "main"),
+            "sha inexistente": ("0" * 40, head, "main"),
+            "objeto que no es commit": (aprobado, self.git("rev-parse", "anotada"), "main"),
+            "base inexistente": (aprobado, head, "noexiste"),
+            "cambio aprobado vacío": (self.inicio, head, "main"),
+            "head vacío": (aprobado, self.inicio, "main"),
+            "los dos vacíos": (self.inicio, self.inicio, "main"),
+        }
+        self.git("checkout", "-q", "--orphan", "suelta")
+        casos["sin base común"] = (aprobado, self.commit({"z": "z\n"}), "main")
+        for caso, (a, h, base) in casos.items():
+            with self.subTest(caso):
+                codigo, salida = self.comparar(a, h, base)
+                self.assertEqual(codigo, 2, salida)
+                self.assertIn("NO SE PUDO COMPARAR", salida)
+                self.assertIn("Se audita de nuevo", salida)
+        for suelto in (aprobado, f"{self.inicio}...{aprobado}", f"..{aprobado}", f"main..{aprobado}"):
+            with self.subTest(suelto):
+                self.assertEqual(script("cambio_identico.py", "--repo", self.dir, "--aprobado", suelto, "--head", head,
+                                        "--base", "main")[0], 2)
+        for args in ((), ("--help",)):
+            self.assertEqual(script("cambio_identico.py", *args)[0], 2)
+
+    def test_dos_bases_comunes(self):
+        uno = self.en("rama", {"r.txt": "r\n"})
+        self.en("main", {"m.txt": "m\n"})
+        self.unir()
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "--no-ff", "--no-edit", uno)
+        head = self.en("rama", {"r2.txt": "r\n"})
+        self.assertEqual(len(self.git("merge-base", "--all", "main", head).split()), 2)
+        codigo, salida = self.comparar(head, head)
+        self.assertEqual(codigo, 2, salida)
+        self.assertIn("2 bases comunes", salida)
+
+    def test_clon_superficial(self):
+        aprobado = self.escenario()
+        head = self.unir()
+        clon = self.dir / "clon"
+        self.git("clone", "-q", "--depth", "1", "--branch", "rama", self.dir.as_uri(), str(clon))
+        codigo, salida = self.comparar(head, head, repo=clon)
+        self.assertEqual(codigo, 2, salida)
+        self.assertIn("git fetch --unshallow", salida)
+        self.assertEqual(self.comparar(aprobado, head)[0], 0)
 
 
 def bloque(nombre, valores):

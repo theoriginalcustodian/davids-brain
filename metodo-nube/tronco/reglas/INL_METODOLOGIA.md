@@ -98,7 +98,7 @@ El control de un cambio se elige por **lo que puede romper**, no por costumbre. 
 
 **Dónde se hace cumplir:** `python -I -X utf8 ~/.claude/scripts/nivel_riesgo.py --repo DIR --base SHA --head SHA` y `python -I -X utf8 ~/.claude/scripts/validar_despacho.py <encargo> --repo DIR` (rechaza el encargo sin el bloque, el nivel que no coincide con el del diff, la suite que excede el nivel sin motivo y el presupuesto sin tiempo). Ficha: P-18 del registro de patrones.
 
-**Corolarios:** una re-auditoría mira sólo el delta desde el sha ya aprobado · si la rama principal avanzó sólo con archivos disjuntos, no se repite la suite: se comprueba por código que la diferencia entre el árbol probado y el de fusión es exactamente eso · una sola corrida de suite completa por cambio, la del auditor.
+**Corolarios:** una re-auditoría mira sólo el delta desde el sha ya aprobado · si la rama principal avanzó sólo con archivos ajenos al cambio, no se repite la auditoría: lo comprueba `cambio_identico.py` · la suite de su nivel se corre una vez por árbol: si se unió la rama principal, se repite.
 
 **Límites declarados:** «sólo comentarios» se comprueba con analizador únicamente en Python; el validador no juzga si la lista de «qué comprobar» es la correcta, sólo que el control sea proporcional.
 

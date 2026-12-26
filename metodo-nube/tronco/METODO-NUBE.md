@@ -1,6 +1,6 @@
 # Método de trabajo en la nube: coordinación, hilos y sub-agentes
 
-> **Versión del método: 2026-12-26.2.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
+> **Versión del método: 2026-12-26.3.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
 > (`copiloto-coordinacion`, `documed-ops`, `alquimistas-coordinacion`, `vxl-coordinacion`). **No se edita acá:** se cambia en
 > `davids-brain/metodo-nube/tronco/` y se copia a los cuatro. Lo que cambia de un proyecto a otro está en
 > [`PROYECTO.md`](PROYECTO.md), con las mismas secciones en todos.
@@ -296,16 +296,24 @@ Decisión de David, 2026-12-23. Reemplaza cualquier texto anterior que diga otra
 
 - **Lo suyo:** el PR que abrió ese hilo. No mergea los de otros. Si ese hilo ya no existe, la coordinación comenta en el PR que lo
   toma y desde ahí es suyo, con las mismas condiciones.
-- **Las pruebas y la auditoría valen para un sha exacto.** Si la rama cambió después, se repiten.
-- **La auditoría aprobada es un comentario del auditor en el PR,** con el sha completo. Un borrador o el aviso de un tercero
-  no alcanzan.
+- **Las pruebas y la auditoría valen para un sha exacto.** Si la rama cambió después, se repiten. Una sola excepción: si lo único que
+  pasó fue unir `main` y `cambio_identico.py` sale con 0, la auditoría sigue valiendo, y su salida se copia en el PR. Las pruebas de
+  su nivel se repiten igual: el script no ve si lo que trajo `main` rompe el cambio. Con 1 o 2 se audita de nuevo lo que cambió.
+- **La auditoría aprobada es un comentario del auditor en el PR,** con el tramo que cubrió entero, en una o más vueltas:
+  `<main>..<sha>`, completos. `<main>` es el que ya tenía unido: el auditor lo toma al empezar (`git merge-base origin/main <sha>`).
+  Después se copia de ahí y no se recalcula; si falta, se audita de nuevo. Un borrador o el aviso de un tercero no alcanzan.
 - **Antes de mergear:** la base es `main` y no hay conflictos. Si otro PR abierto toca los mismos archivos, se avisa a la
   coordinación antes.
 - **Sólo mergean hilos de Claude.** Un PR de un bot o de dependencias lo toma la coordinación, igual que uno sin hilo. Que un bot
   apruebe no es el sí de David.
 - Lo que un proyecto agrega a esta regla está en `PROYECTO.md` §7.
 
-`gh pr merge` no funciona en la nube. El equivalente, que falla si la rama cambió después de la auditoría:
+```bash
+git -C <carpeta del producto> fetch origin      # con --unshallow si el clon es superficial
+python3 reglas/scripts/cambio_identico.py --repo <carpeta del producto> --aprobado <main>..<sha del comentario del auditor> --head <sha del PR>
+```
+
+`gh pr merge` no funciona en la nube. El equivalente, que falla si la rama ya no está en el sha que se pasa:
 
 ```bash
 R=repos/theoriginalcustodian/<repo del producto>
@@ -314,7 +322,7 @@ gh api "$R/pulls/<N>/files" --jq '.[].filename'
 gh api "$R/pulls/<N>" --jq '.base.ref, .head.sha, .mergeable'
 gh api -X PATCH "$R/pulls/<N>" -f base=main                # si la base era otra rama
 gh api -X POST "$R/pulls/<N>/ccr/ready_for_review"         # un borrador no se puede mergear
-gh api -X PUT "$R/pulls/<N>/merge" -f merge_method=merge -f sha=<sha completo auditado>
+gh api -X PUT "$R/pulls/<N>/merge" -f merge_method=merge -f sha=<sha auditado, o el que dio IGUAL>
 ```
 
 **Esperan siempre el sí de David,** en esa conversación y para ese paso: publicar o desplegar a producción, salvo en el
