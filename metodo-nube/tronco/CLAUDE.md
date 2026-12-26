@@ -124,7 +124,7 @@ Controles del agente derivados de patrones de trabajo reales del operador. **Apl
 
 ## Sprint Start Protocol (primeros 60 segundos)
 
-Al arrancar cualquier tarea no trivial: leer el `CLAUDE.md` del proyecto + memoria/estado actual → clasificar MAYOR vs TÁCTICA → si MAYOR, Plan v1 + v2 + recomendación antes de tocar nada → confirmar criterios de éxito → ejecutar hasta el siguiente hito declarado sin pedir aprobación intermedia.
+Al arrancar cualquier tarea no trivial: leer el `CLAUDE.md` del proyecto + el issue de retomada o el contrato → clasificar MAYOR vs TÁCTICA → si MAYOR, Plan v1 + v2 + recomendación antes de tocar nada → confirmar criterios de éxito → ejecutar hasta el siguiente hito declarado sin pedir aprobación intermedia.
 
 Checks proactivos en este orden: (1) ¿cumple criterios de paralelización wave-based? → proponer ANTES de ir secuencial. (2) ¿es decisión arquitectónica o cambia infra/spec externa? → 5 preguntas Paso 4.5. (3) ¿hay supuestos críticos no validados (API externa, schema, integración, LLM nuevo, comportamiento actual del código a tocar)? → **spike mínimo desechable ANTES de diseñar**. (4) ¿es diseño de sistema/feature/sprint no trivial? → **trifecta cognitiva (STATE_OF_THE_ART + FAILURE_MAP + DECISION_MATRIX)** ANTES de cerrar arquitectura. (5) ¿voy a afirmar alcance? → validar empíricamente primero. (6) ¿cambio significativo de prompt/schema de LLM externo? → test exploratorio A/B con dato real antes de tocar tipos/UI. (7) ¿lectura masiva por sub-agentes paralelos? → script utilitario primero. (8) ¿el operador pegó un secreto? → no usarlo y avisarle por nombre y tipo (§Seguridad). (9) ¿es un dominio donde no sos senior aún? → primero alcanzar nivel senior (trifecta cognitiva), después proponer.
 

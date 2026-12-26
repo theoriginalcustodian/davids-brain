@@ -1,6 +1,6 @@
 # Método de trabajo en la nube: coordinación, hilos y sub-agentes
 
-> **Versión del método: 2026-12-26.1.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
+> **Versión del método: 2026-12-26.2.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
 > (`copiloto-coordinacion`, `documed-ops`, `alquimistas-coordinacion`, `vxl-coordinacion`). **No se edita acá:** se cambia en
 > `davids-brain/metodo-nube/tronco/` y se copia a los cuatro. Lo que cambia de un proyecto a otro está en
 > [`PROYECTO.md`](PROYECTO.md), con las mismas secciones en todos.
@@ -71,8 +71,7 @@ Vale para lo que el cambio agrega o toca. Lo viejo que no cumple va a un issue, 
 | E5 | ¿Lo lento o caro corre fuera del pedido, con tiempo máximo y tope por usuario? | Un test del tope y otro del corte |
 | E6 | ¿Clientes, direcciones, límites y precios salen de configuración o de la base? | Una búsqueda en el diff |
 
-- **En el contrato:** los campos «Etapa» y «Escala» de `encargo-construccion`. El validador rechaza el contrato que no los trae. Uno
-  escrito antes de esta versión suma los campos nuevos si todavía no se mandó.
+- **En el contrato:** los campos «Etapa» y «Escala» de `encargo-construccion`. El validador rechaza el contrato que no los trae.
 - **En el PR:** la línea «Escala» del bloque «Verificación».
 - **En la auditoría de nivel 2:** «Qué comprobar» incluye los puntos del contrato y los que el auditor vea que faltan. Un «no» es
   RECHAZAR.
@@ -186,10 +185,11 @@ Si el aviso vuelve a saltar, se corrige esta tabla con la hora y los hilos que h
 
 ## Contratos: los de la tanda se escriben antes de abrir sus hilos
 
-Una tanda es el trabajo de 2 o 3 días. Antes de abrirla, la coordinación escribe **todos** sus contratos y un segundo agente revisa el
-diseño de los que llevan auditoría completa. Lo que sigue queda en el roadmap, con su orden y de qué depende. Ningún hilo ni sub-agente
-arranca un trabajo sin el suyo, salvo el hilo de coordinación y una consulta que no cambia nada. El modelo y el esfuerzo de cada uno
-están en `PROYECTO.md` §4.
+Una tanda es el trabajo de 2 o 3 días: empieza con la app instalable y termina con ella recorrida. El avance se mide por condiciones del
+MVP cerradas, no por contratos. Antes de abrirla, la coordinación escribe **todos** sus contratos, un segundo agente revisa el diseño de
+los que llevan auditoría completa y se le pide a David lo que depende de él: pasos en la PC, cuentas y permisos. Lo que sigue
+queda en el roadmap, con su orden y de qué depende. Ningún hilo ni sub-agente arranca un trabajo sin el suyo, salvo el hilo de
+coordinación y una consulta que no cambia nada. El modelo y el esfuerzo de cada uno están en `PROYECTO.md` §4.
 
 | Quién ejecuta | Contrato |
 |---|---|
@@ -201,7 +201,8 @@ están en `PROYECTO.md` §4.
   del issue de su implementación. El de auditoría es aparte y se escribe **al mismo tiempo**, no después de ver el resultado.
 - **Una tarea mecánica no deja nada por decidir:** rutas, pasos literales, un ejemplo resuelto, qué saltear y un comando que da
   sí o no. Si exige criterio, la hace el hilo.
-- **Si aparece algo no previsto,** el hilo para esa parte y avisa; la coordinación corrige el contrato.
+- **Si aparece algo no previsto,** el hilo para esa parte y avisa; la coordinación corrige el contrato. Una falla que ya estaba en `main`
+  va a un contrato aparte.
 - **Nunca audita el hilo que construyó.** Un solo auditor por tramo.
 - **Se validan antes de enviarlos,** desde la raíz de este repo:
 
@@ -212,9 +213,9 @@ están en `PROYECTO.md` §4.
   Comprueba que los campos estén completos, no que lo escrito sea correcto. Las plantillas están en
   `reglas/references/plantillas-patrones/`. Los contratos escritos antes del 2026-12-26 no se reescriben por «Ejecución»: se validan
   con `--anterior`. Los de auditoría que falten abrir sí la llevan.
-- **El contrato de implementación enlaza §«Verificación del código»** y dice qué casos borde le tocan. También su etapa
-  y qué puntos de escala se comprueban (§«Orden de trabajo y escala»), qué se buscó antes de construir y, si es un arreglo, su causa
-  (§«Reutilizar y resolver de raíz»).
+- **El contrato de implementación enlaza §«Verificación del código»** y dice qué casos borde le tocan.
+- **La app se recorre una vez por tanda, no en cada cambio.** DocuMed y Copiloto, en un Android virtual, y además en el teléfono real a
+  mitad y al final del sprint. VXL y Alquimistas, en un celular simulado en Claude Code.
 - Las excepciones a esta tabla están en `PROYECTO.md` §5.
 
 **Cuánto control lleva cada cambio.** Lo calcula un script, con el diff del repo del producto:
@@ -339,7 +340,7 @@ Igual en los cuatro proyectos:
 | Mergear a `main` | Nube |
 | Cerrar el sprint, con informe y handoff | Nube |
 | Entrar a un servidor por SSH | PC: la nube no trae SSH |
-| Probar la app en celulares | PC, o David con su teléfono: hace falta el aparato |
+| Probar la app en un teléfono real | PC, o David con su teléfono: hace falta el aparato |
 
 Lo de cada proyecto está en la tabla de `PROYECTO.md` §8, con cuatro columnas: trabajo, dónde, por qué y comprobado. «Comprobado»
 dice cómo se supo: se probó, o se leyó en el repo. Lo que falta probar va debajo, en «Sin comprobar».

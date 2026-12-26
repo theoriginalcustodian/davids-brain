@@ -13,7 +13,7 @@ Se valida con `bash reglas/scripts/validar-contrato.sh handoff-sprint <archivo>`
 - **Estado:** cerrado, en pausa o abierto; la foto (fecha y hora ART) y una línea con lo que quedó. Si está en pausa, quién puede dar la orden de seguir.
 - **Próximo paso exacto:** uno solo, listo para arrancar: qué se hace, en qué repo y rama, con qué contrato y con qué primer comando. El comando se frena si algo falla, y dice si ya se corrió.
 - **Cómo se abre la sesión:** los repos que se suman, el rol, el modelo y si es nube o PC.
-- **Qué leer, en orden:** hasta cinco archivos o issues, con la ruta y para qué sirve cada uno.
+- **Qué leer, en orden:** hasta cinco archivos o issues, con la ruta y para qué sirve cada uno; primero el issue de retomada. De `METODO-NUBE.md`, sólo la sección de la tarea. Las reglas vivas de la memoria se escriben acá: no se manda a leerla entera.
 - **Qué es y para qué:** el producto y el objetivo del sprint, en tres líneas, para quien no conoce el repo.
 - **Terminado cuando:** la lista de condiciones que se comprueban con sí o no, marcadas las cumplidas y con su evidencia.
 - **Código al momento de la foto:** el sha de `main` de cada repo; cada PR o rama abierta con su sha, su estado y lo que le falta; qué versión está instalada en cada entorno.
