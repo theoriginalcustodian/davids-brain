@@ -60,7 +60,10 @@ def bloques(texto: str) -> list[tuple[str, int, dict[str, str]]]:
             ultimo = c.group(1).strip()
             actual[ultimo] = c.group(2).strip()
         elif ultimo and linea.strip() and not linea.lstrip().startswith("#"):
-            actual[ultimo] = (actual[ultimo] + " " + linea.strip()).strip()
+            actual[ultimo] = (actual[ultimo] + "\n" + linea.strip()).strip()
+        elif actual and linea.lstrip().startswith("|"):  # tabla separada de su campo por un renglón en blanco
+            campo = next(reversed(actual))
+            actual[campo] = (actual[campo] + "\n" + linea.strip()).strip()
         elif not linea.strip():
             ultimo = None
     return salida

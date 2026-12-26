@@ -1,6 +1,6 @@
 # Método de trabajo en la nube: coordinación, hilos y sub-agentes
 
-> **Versión del método: 2026-12-24.2.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
+> **Versión del método: 2026-12-26.1.** Archivo del tronco común: es idéntico en los cuatro repos de coordinación
 > (`copiloto-coordinacion`, `documed-ops`, `alquimistas-coordinacion`, `vxl-coordinacion`). **No se edita acá:** se cambia en
 > `davids-brain/metodo-nube/tronco/` y se copia a los cuatro. Lo que cambia de un proyecto a otro está en
 > [`PROYECTO.md`](PROYECTO.md), con las mismas secciones en todos.
@@ -172,11 +172,14 @@ Si el aviso vuelve a saltar, se corrige esta tabla con la hora y los hilos que h
 **3. Sub-agentes y scripts (dentro de cada hilo).**
 - Lo que se puede contar, buscar o comprobar con código se hace con un script, no con un agente.
 - Sub-agentes sólo para partes independientes, cada uno con sus archivos y hasta el tope de `PROYECTO.md` §4.
-- El contrato reparte el trabajo: qué hace un script, qué un sub-agente y con qué modelo. «Ninguno» lleva su motivo. Lo que
-  corre o lee mucho y no decide nada va siempre a un sub-agente o a un script.
-- En coordinación, contratos y auditoría, Opus decide y revisa. Prototipos, tablas, bancos de prueba, corridas y borradores
-  los hace un sub-agente Sonnet.
-- El modelo se escribe al lanzar cada sub-agente y se anota en el cierre: sin modelo, hereda el del hilo.
+- Los hilos que corren en Opus (coordinación, contratos y auditoría) deciden, revisan y escriben el veredicto. Prototipos, bancos,
+  lecturas largas y borradores van a un sub-agente Sonnet; correr suites y mutantes, y lo contable, a un script.
+- El prototipo de un contrato llega hasta probar la causa y que el arreglo funciona. El código final, sus pruebas y el mapa los hace
+  el hilo de construcción. Si el prototipo ya es el arreglo completo, el contrato lo dice y ese hilo sólo lo comprueba, lo completa y
+  lo integra.
+- «Ejecución», en `despacho`, nombra cada parte: qué se hace, quién (script, sub-agente o el hilo), con qué modelo y cómo se
+  comprueba. «Hasta N sub-agentes» no vale como reparto. En un hilo Opus, «ninguno» lleva motivo; en uno Sonnet puede ir solo.
+- El modelo se escribe al abrir cada hilo y cada sub-agente, y se informa en la entrega con lo que se delegó.
 - Las tareas mecánicas van al agente `mecanico`.
 - El hilo revisa lo que devuelven, corre la comprobación de cada tarea y responde por el resultado.
 - Un sub-agente nunca mergea.
@@ -207,7 +210,8 @@ están en `PROYECTO.md` §4.
   ```
 
   Comprueba que los campos estén completos, no que lo escrito sea correcto. Las plantillas están en
-  `reglas/references/plantillas-patrones/`.
+  `reglas/references/plantillas-patrones/`. Los contratos escritos antes del 2026-12-26 no se reescriben por «Ejecución»: se validan
+  con `--anterior`. Los de auditoría que falten abrir sí la llevan.
 - **El contrato de implementación enlaza §«Verificación del código»** y dice qué casos borde le tocan. También su etapa
   y qué puntos de escala se comprueban (§«Orden de trabajo y escala»), qué se buscó antes de construir y, si es un arreglo, su causa
   (§«Reutilizar y resolver de raíz»).
@@ -371,8 +375,9 @@ coordinación, en este orden:
 5. **Lo mergea** por PR (es documentación, nivel 0) y **pone el enlace en la primera línea del issue de retomada**.
 6. **Pasa las mejoras a su lugar:** las de prioridad alta, a un issue de este repo. Las que cambian este método van por PR a
    `davids-brain/metodo-nube/`. Las que cambian el producto, a un issue del producto.
-7. **Mide el consumo** por hilo y por rol: modelo pedido, modelo usado y peso. Entran todos los hilos y la conversación; un
-   sub-agente Sonnet lee los datos y un script los suma.
+7. **Mide el consumo** por hilo y por rol, a mitad del sprint y al cerrar: modelo pedido, modelo usado y peso. Entran
+   todos los hilos y la conversación; un sub-agente Sonnet lee los datos y un script los suma. Meta orientativa, estimada y sin
+   medición detrás: coordinar y escribir contratos, 40 % del peso.
 8. **Redacta el cambio que pide cada mejora:** qué texto sale y cuál entra. David aprueba cada una en una tarjeta.
 9. **Avisa a David** en pocas líneas: qué quedó hecho y qué espera de él.
 
