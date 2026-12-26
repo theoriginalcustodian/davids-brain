@@ -196,15 +196,41 @@ class Debilitamientos(Repo):
             self.assertEqual(script(*args, "--repo", self.dir, "--base", "noexiste", "--head", "HEAD")[0], 2)
 
 
-class Despacho(Repo):
+def bloque(nombre, valores):
+    """Un bloque completo de la plantilla; un valor None quita el campo y uno que la plantilla no tiene se agrega."""
+    texto = (PLANTILLAS / f"{nombre}.md").read_text(encoding="utf-8")
+    campos = dict.fromkeys(re.findall(r"^- \*\*(.+?):\*\*", texto, re.M), "texto de ejemplo")
+    campos.update(valores)
+    cuerpo = "".join(f"- **{c}:** {v}\n" for c, v in campos.items() if v is not None)
+    return f"<!-- plantilla: {nombre} -->\n{cuerpo}<!-- fin plantilla -->\n"
+
+
+def despacho(ejecucion="Sonnet, medio. Reparto: ninguno", **otros):
+    return bloque("despacho", {"Cambio": "docs/a.md", "Nivel de riesgo": "NIVEL 0 · documentación",
+                               "Presupuesto": "10 minutos", "Suite": "ninguna", "Excepción al nivel": "ninguna",
+                               "Ejecución": ejecucion, **otros})
+
+
+def tabla(*filas):
+    return "".join(f"\n  {f}" for f in ("| Parte | Quién | Modelo | Cómo se comprueba |", "|---|---|---|---|", *filas))
+
+
+def de_partida(nombre):
+    """Las filas de ejemplo que la plantilla trae fuera del bloque."""
+    texto = (PLANTILLAS / f"{nombre}.md").read_text(encoding="utf-8").split("<!-- plantilla:")[0]
+    return tabla(*re.findall(r"^\|.*\|$", texto.split("| Parte |")[1], re.M)[2:])
+
+
+class Contrato(Repo):
+    def contrato(self, tipo, texto, *args):
+        archivo = self.dir / "contrato.md"
+        archivo.write_text(texto, encoding="utf-8")
+        return correr("bash", REGLAS / "scripts" / "validar-contrato.sh", tipo, archivo, *args)
+
+
+class Despacho(Contrato):
     def validar(self, cambio, *args):
-        campos = re.findall(r"^- \*\*(.+?):\*\*", (PLANTILLAS / "despacho.md").read_text(encoding="utf-8"), re.M)
-        valores = {"Cambio": cambio, "Nivel de riesgo": "NIVEL 0 · documentación", "Presupuesto": "10 minutos",
-                   "Suite": "ninguna", "Excepción al nivel": "ninguna"}
-        contrato = self.dir / "contrato.md"
-        contrato.write_text("<!-- plantilla: despacho -->\n" + "".join(
-            f"- **{c}:** {valores.get(c, 'texto de ejemplo')}\n" for c in campos) + "<!-- fin plantilla -->\n", encoding="utf-8")
-        return correr("bash", REGLAS / "scripts" / "validar-contrato.sh", "auditoria", contrato, *args)
+        return self.contrato("auditoria", despacho(Cambio=cambio), *args)
 
     def test_nivel_declarado(self):
         base = self.commit({"a.py": "f()\n", "docs/a.md": "a\n"})
@@ -220,6 +246,84 @@ class Despacho(Repo):
         codigo, salida = self.validar(falso)
         self.assertEqual(codigo, 0)
         self.assertIn("NIVEL NO COMPROBADO", salida)
+
+
+class Reparto(Contrato):
+    hilo = "| Dar el veredicto | El hilo | Opus | Comentario en el PR |"
+    script = "| Correr la suite | Script | No lleva | Código de salida |"
+
+    def test_vale(self):
+        encargo = bloque("encargo-construccion", {})
+        partida = "Opus, alto; permitidos: a.py; reparto:"
+        casos = {
+            "filas de la plantilla de auditoría": ("auditoria", despacho(partida + de_partida("despacho"))),
+            "implementación completa": ("implementacion",
+                                        encargo + despacho(partida + de_partida("encargo-construccion"))),
+            "sonnet sin motivo": ("auditoria", despacho("Sonnet. Reparto: ninguno")),
+            "ninguno entre comillas": ("auditoria", despacho("Haiku. Reparto: «ninguno».")),
+            "opus con motivo": ("auditoria", despacho("Opus. Reparto: ninguno: es un cambio de una línea")),
+            "opus con porque": ("auditoria", despacho("Fable. Reparto: `ninguno` porque es una sola línea")),
+            "opus todo en el hilo, con motivo": (
+                "auditoria", despacho("Opus. Reparto: ninguno (sólo hay que leer)" + tabla(self.hilo))),
+            "mecanico": ("auditoria", despacho("Opus." + tabla("| Renombrar | mecanico | Haiku | Diff |"))),
+            "tabla despegada": ("auditoria", despacho("Opus.\n" + tabla(self.script))),
+            "motivo con un archivo": ("auditoria", despacho("Opus. Reparto: ninguno: a.py es corto")),
+            "barra escapada": ("auditoria", despacho(
+                "Opus." + tabla("| Contar | Script | No lleva | `ls \\| wc -l` |"))),
+            "hasta 3 casos": ("auditoria", despacho(
+                "Opus." + tabla("| Reproducir hasta 3 casos | Sub-agente | Sonnet | Salida pegada |"))),
+        }
+        for nombre, (tipo, texto) in casos.items():
+            with self.subTest(nombre):
+                codigo, salida = self.contrato(tipo, texto)
+                self.assertEqual(codigo, 0, salida)
+
+    def test_se_rechaza(self):
+        def fila(f):
+            return "Opus." + tabla(self.script, f)
+
+        casos = {
+            "sin modelo del hilo": ("Alto." + tabla(self.script), "no nombra el modelo del hilo"),
+            "opus sin motivo": ("Opus. Reparto: ninguno", "va `Reparto: ninguno: <motivo>`"),
+            "opus con otra cosa detrás": ("Opus. Reparto: ninguno; archivos permitidos: a.py",
+                                          "va `Reparto: ninguno: <motivo>`"),
+            "opus pendiente": ("Fable. Reparto: ninguno: pendiente", "va `Reparto: ninguno: <motivo>`"),
+            "sin tabla": ("Sonnet; permitidos: a.py", "falta la tabla"),
+            "fila tras un renglón en blanco": ("Opus." + tabla(self.script) + "\n\n| Contar | Script | No lleva | |", "fila 2 de la tabla: celda vacía"),
+            "motivo sin completar": ("Opus. Reparto: ninguno: <el motivo va acá>", "va `Reparto: ninguno: <motivo>`"),
+            "hasta N": ("Sonnet; hasta tres sub-agentes", "«hasta N» no es un reparto"),
+            "barra sin escapar": (fila("| Contar | Script | No lleva | `ls | wc` |"), "fila 2 de la tabla: tiene 5"),
+            "celda vacía": (fila("| Contar | Script | No lleva | |"), "celda vacía"),
+            "celda sin completar": (fila("| <qué> | Script | No lleva | Salida |"), "celda vacía"),
+            "quién desconocido": (fila("| Contar | Alguien | Sonnet | Salida |"), "«Quién» tiene que nombrar"),
+            "sin modelo": (fila("| Contar | Sub-agente | No lleva | Salida |"), "falta en «Modelo»"),
+            "hasta en quién": (fila("| Contar | Sub-agente (hasta 3) | Sonnet | Salida |"), "«Quién» dice «hasta»"),
+            "hasta en parte": (fila("| Hasta 4 sub-agentes | Sub-agente | Sonnet | Salida |"), "«Parte» dice «hasta N»"),
+            "opus no delega": ("Opus." + tabla(self.hilo), "todas las partes las hace el hilo"),
+        }
+        for nombre, (ejecucion, falla) in casos.items():
+            with self.subTest(nombre):
+                codigo, salida = self.contrato("auditoria", despacho(ejecucion))
+                self.assertEqual(codigo, 1, salida)
+                self.assertIn(falla, salida)
+
+    def test_anterior(self):
+        viejo = despacho(None)
+        impl = bloque("encargo-construccion", {"Ejecución": "Sonnet; ninguno"}) + viejo
+        for tipo, texto in (("auditoria", viejo), ("implementacion", impl), ("auditoria", despacho("texto libre"))):
+            with self.subTest(tipo):
+                codigo, salida = self.contrato(tipo, texto, "--anterior")
+                self.assertEqual(codigo, 0, salida)
+                self.assertIn("REPARTO NO COMPROBADO · contrato anterior al 2026-12-26", salida)
+        codigo, salida = self.contrato("auditoria", viejo)
+        self.assertEqual(codigo, 1, salida)
+        self.assertIn("falta el campo «Ejecución»", salida)
+        codigo, salida = self.contrato("auditoria", despacho(None, Presupuesto=None), "--anterior")
+        self.assertEqual(codigo, 1, salida)
+        self.assertIn("falta el campo «Presupuesto»", salida)
+        codigo, salida = self.contrato("implementacion", viejo, "--anterior")
+        self.assertEqual(codigo, 1, salida)
+        self.assertIn("falta un bloque «encargo-construccion»", salida)
 
 
 if __name__ == "__main__":

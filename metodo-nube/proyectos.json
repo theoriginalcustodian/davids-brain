@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-24.2",
+  "version": "2026-12-26.1",
   "owner": "theoriginalcustodian",
   "proyectos": {
     "copiloto": {"repo": "copiloto-coordinacion", "productos": ["copiloto-emprendedor"], "excepciones": {}},

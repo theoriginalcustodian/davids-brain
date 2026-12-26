@@ -10,6 +10,9 @@ de niveles y de suites admitidas, que vive en su JSON). Sobre cada bloque `despa
   3. «Presupuesto» trae un tiempo (minutos u horas).
   4. Con --repo, si «Cambio» trae `<base>..<head>`, recalcula el nivel sobre ese diff y rechaza si no coincide
      con el declarado (si hay varios rangos, cuenta el más alto; uno sin cambios es una falla). Con --repo y sin esos sha también rechaza; sin --repo avisa «NIVEL NO COMPROBADO».
+  5. «Ejecución» nombra el modelo del hilo y reparte el trabajo en una tabla (parte, quién, modelo, cómo se comprueba),
+     o dice `Reparto: ninguno`, con motivo si el hilo es Opus o Fable. Con --anterior (contratos escritos antes del
+     2026-12-26) no se exige ni se mira «Ejecución» y avisa «REPARTO NO COMPROBADO».
 
 Salida 1 si algo falla, 2 = error de uso. No llama a ningún modelo.
 Límite declarado: no juzga si la lista de «Qué comprobar» es la correcta; sólo que el control sea proporcional.
@@ -27,6 +30,12 @@ RX_NIVEL = re.compile(r"^\W*(?:nivel\s+)?([0-9])\b", re.IGNORECASE)
 RX_PALABRA = re.compile(r"[a-záéíóúñ]+", re.IGNORECASE)
 RX_TIEMPO = re.compile(r"\d+(?:[.,]\d+)?\s*(?:min|minutos?|h|horas?)\b", re.IGNORECASE)
 RX_CAMBIO = re.compile(r"\b([0-9a-f]{7,40})\.\.([0-9a-f]{7,40})\b")
+RX_MODELO = re.compile(r"\b(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
+RX_QUIEN = re.compile(r"\b(scripts?|sub-?agentes?|hilos?|mec[aá]nicos?)\b", re.IGNORECASE)
+RX_HASTA = re.compile(r"\bhasta\s+\w+\s+(?:sub-?agentes?|agentes?|scripts?)\b", re.IGNORECASE)
+RX_NINGUNO = re.compile(r"\breparto\s*:[\s«»\"`*]*ninguno\b[»\"`*]*", re.IGNORECASE)
+RX_MOTIVO = re.compile(r"[ \t]*(?:[:(,]|porque\b|por\b)((?:[^;.\n<]|\.(?=\S))*)", re.IGNORECASE)
+RX_BARRA = re.compile(r"(?<!\\)\|")
 
 
 def cargar(nombre: str):
@@ -42,6 +51,66 @@ def cargar(nombre: str):
 def primera_palabra(valor: str) -> str:
     m = RX_PALABRA.search(valor)
     return m.group(0).lower() if m else ""
+
+
+def celdas(fila: str) -> list[str]:
+    partes = [c.strip() for c in RX_BARRA.split(fila)[1:]]
+    return partes[:-1] if partes and not partes[-1] else partes
+
+
+def reparto(valor: str, vacio) -> list[str]:
+    """Fallas del campo «Ejecución»."""
+    lineas = [x.lstrip() for x in valor.split("\n")]
+    prosa = "\n".join(x for x in lineas if not x.startswith("|"))
+    filas = [celdas(x) for x in lineas if x.startswith("|")]
+    partes: list[list[str]] = []
+    for i, fila in enumerate(filas):
+        if all(t in " ".join(fila).lower() for t in ("quién", "modelo", "comprueba")):
+            partes = [f for f in filas[i + 1:] if not all(re.fullmatch(r":?-+:?", c) for c in f)]
+            break
+    fallas: list[str] = []
+    m = RX_MODELO.search(prosa)
+    hilo = m.group(1).lower() if m else ""
+    if not hilo:
+        fallas.append("no nombra el modelo del hilo (Opus, Sonnet, Haiku o Fable)")
+    caro = hilo in ("opus", "fable")
+    ninguno = RX_NINGUNO.search(prosa)
+    motivo = ninguno and RX_MOTIVO.match(prosa, ninguno.end())
+    con_motivo = bool(motivo) and len(re.findall(r"\w+", motivo.group(1))) >= 3
+    if not partes:
+        if not ninguno:
+            fallas.append("falta la tabla del reparto (cabecera con «Quién», «Modelo» y «Cómo se comprueba»); "
+                          "si no se delega, `Reparto: ninguno`")
+            if RX_HASTA.search(prosa):
+                fallas.append("«hasta N» no es un reparto: cada parte va en su fila")
+        elif caro and not con_motivo:
+            fallas.append(f"en un hilo {hilo} va `Reparto: ninguno: <motivo>`, con al menos 3 palabras")
+        return fallas
+    delegadas: list[bool] = []
+    for n, fila in enumerate(partes, 1):
+        donde = f"fila {n} de la tabla"
+        if len(fila) != 4:
+            fallas.append(f"{donde}: tiene {len(fila)} celdas y van 4; una `|` dentro de una celda se escribe `\\|`")
+            continue
+        parte, quien, modelo, comprobacion = fila
+        quienes = [q.lower() for q in RX_QUIEN.findall(quien)]
+        delegadas.append(any(not q.startswith("hilo") for q in quienes))
+        vacias = [t for t, c in zip(("Parte", "Quién", "Modelo", "Cómo se comprueba"), fila) if vacio(c)]
+        if vacias:
+            fallas.append(f"{donde}: celda vacía o sin completar en {vacias}")
+            continue
+        if not quienes:
+            fallas.append(f"{donde}: «Quién» tiene que nombrar script, sub-agente, el hilo o mecanico")
+        elif any(not q.startswith("script") for q in quienes) and not RX_MODELO.search(modelo):
+            fallas.append(f"{donde}: falta en «Modelo» Opus, Sonnet, Haiku o Fable")
+        if re.search(r"\bhasta\b", quien, re.IGNORECASE):
+            fallas.append(f"{donde}: «Quién» dice «hasta»: se nombra quién la hace, no un tope")
+        if RX_HASTA.search(parte):
+            fallas.append(f"{donde}: «Parte» dice «hasta N»: se escribe qué se hace, no un tope de agentes")
+    if caro and delegadas and not any(delegadas) and not con_motivo:
+        fallas.append(f"en un hilo {hilo} todas las partes las hace el hilo: delegá a un script o a un sub-agente, "
+                      "o escribí `Reparto: ninguno: <motivo>`")
+    return fallas
 
 
 def coherencia(ruta: Path, linea: int, campos: dict[str, str], cfg: dict, nr, repo: Path | None) -> list[str]:
@@ -84,6 +153,10 @@ def main() -> int:
     p.add_argument("--repo", type=Path, help="repositorio para recalcular el nivel sobre «Cambio»")
     p.add_argument("--config", help="JSON de niveles del proyecto")
     p.add_argument("--plantillas", help="directorio de plantillas")
+    p.add_argument("--exigir", action="append", default=[], metavar="NOMBRE",
+                   help="otro bloque que el documento tiene que traer (repetible)")
+    p.add_argument("--anterior", action="store_true",
+                   help="contrato escrito antes del 2026-12-26: no exige ni mira «Ejecución»")
     a = p.parse_args()
     vp, nr = cargar("validar_plantilla"), cargar("nivel_riesgo")
     d, cfg = vp.dir_plantillas(a.plantillas), nr.cargar_config(a.config)
@@ -91,18 +164,25 @@ def main() -> int:
     for ruta in a.archivos:
         if not ruta.is_file():
             sys.exit(f"uso: no existe {ruta}")
-        propias = vp.validar(ruta, d, [NOMBRE], [], vp.CONTEO_DEFECTO)
+        propias = vp.validar(ruta, d, [NOMBRE, *a.exigir], [], vp.CONTEO_DEFECTO)
+        if a.anterior:
+            propias = [f for f in propias if not (f"[{NOMBRE}]" in f and "«Ejecución»" in f)]
         fallas += propias
         if propias:
             continue
         for nombre, linea, campos in vp.bloques(ruta.read_text(encoding="utf-8")):
             if nombre == NOMBRE:
                 fallas += coherencia(ruta, linea, campos, cfg, nr, a.repo)
+                if not a.anterior:
+                    fallas += [f"{ruta}:{linea} [{NOMBRE}] «Ejecución»: {x}"
+                               for x in reparto(campos["Ejecución"], vp.vacio)]
     for f in fallas:
         print("FALTA ·", f)
     print(f"{'RECHAZADO' if fallas else 'ok'} · {len(a.archivos)} archivo(s) · {len(fallas)} falla(s)")
     if not a.repo:
         print("NIVEL NO COMPROBADO · es el declarado; se recalcula sobre el sha final antes de mergear")
+    if a.anterior:
+        print("REPARTO NO COMPROBADO · contrato anterior al 2026-12-26")
     return 1 if fallas else 0
 
 

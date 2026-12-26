@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Valida un contrato o un cierre. Uso: validar-contrato.sh implementacion|mecanica|auditoria|handoff-sprint|cierre-sprint <archivo.md> [--repo DIR]
+# Valida un contrato o un cierre. Uso: validar-contrato.sh implementacion|mecanica|auditoria|handoff-sprint|cierre-sprint <archivo.md> [--repo DIR] [--anterior]
 # Usa las plantillas de este repo, así funciona igual en la nube y en la PC.
 set -euo pipefail
 aqui="$(cd "$(dirname "$0")" && pwd)"
@@ -12,7 +12,7 @@ py="${py:-python}"
 plantilla() { "$py" -X utf8 "$aqui/validar_plantilla.py" --plantillas "$PLANTILLAS_PATRONES_DIR" --exigir "$1" "$archivo"; }
 despacho() { "$py" -X utf8 "$aqui/validar_despacho.py" "$archivo" --config "$PLANTILLAS_PATRONES_DIR/niveles_riesgo.json" "$@"; }
 case "$tipo" in
-  implementacion) plantilla encargo-construccion; despacho "$@" ;;
+  implementacion) despacho --exigir encargo-construccion "$@" ;;
   mecanica)       plantilla tarea-mecanica ;;
   auditoria)      despacho "$@" ;;
   handoff-sprint) plantilla handoff-sprint ;;
