@@ -274,6 +274,9 @@ class Reparto(Contrato):
             "mecanico": ("auditoria", despacho("Hilo: Opus." + tabla("| Renombrar | mecanico | Haiku | Diff |"))),
             "tabla despegada": ("auditoria", despacho("Hilo: Opus.\n" + tabla(self.script))),
             "motivo que habla de archivos": ("auditoria", despacho("Hilo: Opus. Reparto: ninguno: archivos chicos, no conviene")),
+            "motivo que empieza con archivos permitidos": (
+                "auditoria", despacho("Hilo: Opus. Reparto: ninguno: archivos permitidos muy chicos")),
+            "motivo en dos renglones": ("auditoria", despacho("Hilo: Opus. Reparto: ninguno: hay que\n  leer todo antes")),
             "motivo con un archivo": ("auditoria", despacho("Hilo: Opus. Reparto: ninguno: a.py es corto")),
             "barra escapada": ("auditoria", despacho(
                 "Hilo: Opus." + tabla("| Contar | Script | No lleva | `ls \\| wc -l` |"))),
