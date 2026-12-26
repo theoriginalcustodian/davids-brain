@@ -265,10 +265,12 @@ class Reparto(Contrato):
             "opus con porque": ("auditoria", despacho("Fable. Reparto: `ninguno` porque es una sola línea")),
             "opus todo en el hilo, con motivo": (
                 "auditoria", despacho("Opus. Reparto: ninguno (sólo hay que leer)" + tabla(self.hilo))),
-            "sonnet todo en el hilo": ("auditoria", despacho("Modelo del hilo: Sonnet 5.6, medio." + tabla(self.hilo))),
+            "sonnet todo en el hilo": ("auditoria", despacho("Hilo: Sonnet 5.6, medio." + tabla(self.hilo))),
             "etiqueta de la plantilla": ("auditoria", despacho("Modelo y esfuerzo del hilo: Opus, alto." + tabla(self.script))),
             "sin contexto": ("auditoria", despacho(
                 "Opus." + tabla("| Auditar | Sub-agente, sin contexto previo | Sonnet | Salida pegada |"))),
+            "script que lanza el hilo": ("auditoria", despacho(
+                "Hilo: Opus." + tabla("| Correr la suite | Script que lanza el hilo | No lleva | Registro |"))),
             "mecanico": ("auditoria", despacho("Opus." + tabla("| Renombrar | mecanico | Haiku | Diff |"))),
             "tabla despegada": ("auditoria", despacho("Opus.\n" + tabla(self.script))),
             "motivo con un archivo": ("auditoria", despacho("Opus. Reparto: ninguno: a.py es corto")),
@@ -287,18 +289,19 @@ class Reparto(Contrato):
             return "Opus." + tabla(self.script, f)
 
         casos = {
-            "sin modelo del hilo": ("Alto." + tabla(self.script), "no empieza con el modelo del hilo"),
+            "sin modelo del hilo": ("Alto." + tabla(self.script), "no empieza con `Hilo: <modelo>`"),
             "opus sin motivo": ("Opus. Reparto: ninguno", "va `Reparto: ninguno: <motivo>`"),
             "opus con otra cosa detrás": ("Opus. Reparto: ninguno; archivos permitidos: a.py",
                                           "va `Reparto: ninguno: <motivo>`"),
             "archivos como motivo": ("Opus. Reparto: ninguno, archivos permitidos: a.py", "va `Reparto: ninguno: <motivo>`"),
             "archivos entre paréntesis": ("Opus. Reparto: ninguno (archivos permitidos: a.py)",
                                           "va `Reparto: ninguno: <motivo>`"),
-            "otro modelo antes": ("Audita a un hilo Sonnet; va en Opus. Reparto: ninguno", "no empieza con el modelo"),
-            "modelo sólo en la tabla": ("Alto." + tabla(self.hilo), "no empieza con el modelo"),
+            "auditoría de otro hilo": ("Auditoría de un hilo Sonnet; va en Opus. Reparto: ninguno", "no empieza con"),
+            "negación larga": ("Hilo: Opus." + tabla("| Leer el cambio | El hilo, sin usar ningún sub-agente | Opus | Salida |"),
+                               "todas las partes las hace el hilo"),
+            "otro modelo antes": ("Audita a un hilo Sonnet; va en Opus. Reparto: ninguno", "no empieza con"),
+            "modelo sólo en la tabla": ("Alto." + tabla(self.hilo), "no empieza con"),
             "ninguno con hasta N": ("Sonnet; hasta 3 sub-agentes. Reparto: ninguno", "«hasta N» no es un reparto"),
-            "script y sub-agente sin modelo": (fila("| Contar | Script y sub-agente | No lleva | Salida |"),
-                                               "falta en «Modelo»"),
             "delegación negada": ("Opus." + tabla("| Leer el cambio | El hilo, sin script ni sub-agente | Opus | Salida |"),
                                   "todas las partes las hace el hilo"),
             "opus pendiente": ("Fable. Reparto: ninguno: pendiente", "va `Reparto: ninguno: <motivo>`"),
@@ -309,7 +312,7 @@ class Reparto(Contrato):
             "barra sin escapar": (fila("| Contar | Script | No lleva | `ls | wc` |"), "fila 2 de la tabla: tiene 5"),
             "celda vacía": (fila("| Contar | Script | No lleva | |"), "celda vacía"),
             "celda sin completar": (fila("| <qué> | Script | No lleva | Salida |"), "celda vacía"),
-            "quién desconocido": (fila("| Contar | Alguien | Sonnet | Salida |"), "«Quién» tiene que nombrar"),
+            "quién desconocido": (fila("| Contar | Alguien | Sonnet | Salida |"), "«Quién» tiene que empezar"),
             "sin modelo": (fila("| Contar | Sub-agente | No lleva | Salida |"), "falta en «Modelo»"),
             "hasta en quién": (fila("| Contar | Sub-agente (hasta 3) | Sonnet | Salida |"), "«Quién» dice «hasta»"),
             "hasta en parte": (fila("| Hasta 4 sub-agentes | Sub-agente | Sonnet | Salida |"), "«Parte» dice «hasta N»"),

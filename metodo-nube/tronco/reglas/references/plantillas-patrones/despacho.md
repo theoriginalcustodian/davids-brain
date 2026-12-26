@@ -14,7 +14,7 @@ En una re-auditoría, la base del cambio es el sha ya auditado: el nivel y lo qu
 
 Se valida con `python -I -X utf8 ~/.claude/scripts/validar_despacho.py <archivo> [--repo DIR]`. Con `--repo`, el validador recalcula el nivel y rechaza si no coincide con el declarado o si «Cambio» no trae los sha. Pedir más control que el del nivel exige escribir el motivo en «Excepción al nivel».
 
-«Ejecución» va igual en construcción y en auditoría: empieza con el modelo del hilo y no lleva sub-viñetas en negrita. Una `|` dentro de una celda se escribe `\|`. Si no se delega nada, en lugar de la tabla va `Reparto: ninguno`; en un hilo Opus, `Reparto: ninguno: <motivo>`. Reparto de partida para una auditoría:
+«Ejecución» va igual en construcción y en auditoría: empieza con `Hilo: <modelo>` y no lleva sub-viñetas en negrita. Cada fila tiene un solo ejecutor, y «Quién» empieza con él. Una `|` dentro de una celda se escribe `\|`. Si no se delega nada, en lugar de la tabla va `Reparto: ninguno`; en un hilo Opus, `Reparto: ninguno: <motivo>`. Reparto de partida para una auditoría:
 
 | Parte | Quién | Modelo | Cómo se comprueba |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Al cerrar la tarea se informa el tiempo gastado contra el presupuesto. Al llegar
 - **Qué queda fuera:** lo que no se mira, y que lo que aparezca fuera de la lista va a un issue y no a otra vuelta.
 - **Suite:** `ninguna`, `afectados` o `completa`, y qué la reemplaza si no es completa.
 - **Excepción al nivel:** `ninguna`, o el motivo escrito de pedir más control que el del nivel.
-- **Ejecución:** modelo y esfuerzo del hilo; archivos permitidos; y el reparto:
+- **Ejecución:** Hilo: <modelo y esfuerzo>; archivos permitidos: <rutas>; reparto:
   | Parte | Quién | Modelo | Cómo se comprueba |
   |---|---|---|---|
   | <qué se hace> | <script, sub-agente o el hilo> | <modelo, o «No lleva» si es un script> | <comando, registro o muestra> |

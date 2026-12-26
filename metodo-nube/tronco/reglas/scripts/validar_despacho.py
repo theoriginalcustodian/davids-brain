@@ -31,9 +31,8 @@ RX_PALABRA = re.compile(r"[a-záéíóúñ]+", re.IGNORECASE)
 RX_TIEMPO = re.compile(r"\d+(?:[.,]\d+)?\s*(?:min|minutos?|h|horas?)\b", re.IGNORECASE)
 RX_CAMBIO = re.compile(r"\b([0-9a-f]{7,40})\.\.([0-9a-f]{7,40})\b")
 RX_MODELO = re.compile(r"\b(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
-RX_HILO = re.compile(r"\W*(?:(?:el|un|este|de|del|hilo|sesión|principal|auditoría|modelo|y|esfuerzo|va|corre|en|con|claude)\W+)*(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
-RX_QUIEN = re.compile(r"\b(scripts?|sub-?agentes?|hilos?|mec[aá]nicos?)\b", re.IGNORECASE)
-RX_NEGADO = re.compile(r"\bsin\s+(?:sub-?agentes?|scripts?)(?:\s+(?:ni|y|o)\s+(?:sub-?agentes?|scripts?))*", re.IGNORECASE)
+RX_HILO = re.compile(r"\W*(?:(?:modelo y esfuerzo del )?hilo\W+)?(?:claude\s+)?(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
+RX_EJECUTOR = re.compile(r"\W*(?:(?:el|un|agente)\W+)*(scripts?|sub-?agentes?|hilo|mec[aá]nico)\b", re.IGNORECASE)
 RX_HASTA = re.compile(r"\bhasta\s+\w+\s+(?:sub-?agentes?|agentes?|scripts?)\b", re.IGNORECASE)
 RX_NINGUNO = re.compile(r"\breparto\s*:[\s«»\"`*]*ninguno\b[»\"`*]*", re.IGNORECASE)
 RX_MOTIVO = re.compile(r"[ \t]*(?:[:(,]|porque\b|por\b)(?!\s*(?:archivos|permitidos)\b)((?:[^;.\n<]|\.(?=\S))*)", re.IGNORECASE)
@@ -74,7 +73,7 @@ def reparto(valor: str, vacio) -> list[str]:
     m = RX_HILO.match(prosa)
     hilo = m.group(1).lower() if m else ""
     if not hilo:
-        fallas.append("no empieza con el modelo del hilo (Opus, Sonnet, Haiku o Fable)")
+        fallas.append("no empieza con `Hilo: <modelo>` (Opus, Sonnet, Haiku o Fable)")
     caro = hilo in ("opus", "fable")
     ninguno = RX_NINGUNO.search(prosa)
     motivo = ninguno and RX_MOTIVO.match(prosa, ninguno.end())
@@ -95,15 +94,16 @@ def reparto(valor: str, vacio) -> list[str]:
             fallas.append(f"{donde}: tiene {len(fila)} celdas y van 4; una `|` dentro de una celda se escribe `\\|`")
             continue
         parte, quien, modelo, comprobacion = fila
-        quienes = [q.lower() for q in RX_QUIEN.findall(RX_NEGADO.sub("", quien))]
-        delegadas.append(any(not q.startswith("hilo") for q in quienes))
+        m = RX_EJECUTOR.match(quien)
+        ejecutor = m.group(1).lower() if m else ""
+        delegadas.append(ejecutor not in ("", "hilo"))
         vacias = [t for t, c in zip(("Parte", "Quién", "Modelo", "Cómo se comprueba"), fila) if vacio(c)]
         if vacias:
             fallas.append(f"{donde}: celda vacía o sin completar en {vacias} (mínimo 3 letras; el modelo de un script es «No lleva»)")
             continue
-        if not quienes:
-            fallas.append(f"{donde}: «Quién» tiene que nombrar script, sub-agente, el hilo o mecanico")
-        elif any(not q.startswith("script") for q in quienes) and not RX_MODELO.search(modelo):
+        if not ejecutor:
+            fallas.append(f"{donde}: «Quién» tiene que empezar con script, sub-agente, el hilo o mecanico")
+        elif not ejecutor.startswith("script") and not RX_MODELO.search(modelo):
             fallas.append(f"{donde}: falta en «Modelo» Opus, Sonnet, Haiku o Fable")
         if re.search(r"\bhasta\b", quien, re.IGNORECASE):
             fallas.append(f"{donde}: «Quién» dice «hasta»: se nombra quién la hace, no un tope")
