@@ -205,7 +205,7 @@ def bloque(nombre, valores):
     return f"<!-- plantilla: {nombre} -->\n{cuerpo}<!-- fin plantilla -->\n"
 
 
-def despacho(ejecucion="Sonnet, medio. Reparto: ninguno", **otros):
+def despacho(ejecucion="Hilo: Sonnet, medio. Reparto: ninguno", **otros):
     return bloque("despacho", {"Cambio": "docs/a.md", "Nivel de riesgo": "NIVEL 0 · documentación",
                                "Presupuesto": "10 minutos", "Suite": "ninguna", "Excepción al nivel": "ninguna",
                                "Ejecución": ejecucion, **otros})
@@ -254,30 +254,31 @@ class Reparto(Contrato):
 
     def test_vale(self):
         encargo = bloque("encargo-construccion", {})
-        partida = "Opus, alto; permitidos: a.py; reparto:"
+        partida = "Hilo: Opus, alto; permitidos: a.py; reparto:"
         casos = {
             "filas de la plantilla de auditoría": ("auditoria", despacho(partida + de_partida("despacho"))),
             "implementación completa": ("implementacion",
                                         encargo + despacho(partida + de_partida("encargo-construccion"))),
-            "sonnet sin motivo": ("auditoria", despacho("Sonnet. Reparto: ninguno")),
-            "ninguno entre comillas": ("auditoria", despacho("Haiku. Reparto: «ninguno».")),
-            "opus con motivo": ("auditoria", despacho("Opus. Reparto: ninguno: es un cambio de una línea")),
-            "opus con porque": ("auditoria", despacho("Fable. Reparto: `ninguno` porque es una sola línea")),
+            "sonnet sin motivo": ("auditoria", despacho("Hilo: Sonnet. Reparto: ninguno")),
+            "ninguno entre comillas": ("auditoria", despacho("Hilo: Haiku. Reparto: «ninguno».")),
+            "opus con motivo": ("auditoria", despacho("Hilo: Opus. Reparto: ninguno: es un cambio de una línea")),
+            "opus con porque": ("auditoria", despacho("Hilo: Fable. Reparto: `ninguno` porque es una sola línea")),
             "opus todo en el hilo, con motivo": (
-                "auditoria", despacho("Opus. Reparto: ninguno (sólo hay que leer)" + tabla(self.hilo))),
+                "auditoria", despacho("Hilo: Opus. Reparto: ninguno (sólo hay que leer)" + tabla(self.hilo))),
             "sonnet todo en el hilo": ("auditoria", despacho("Hilo: Sonnet 5.6, medio." + tabla(self.hilo))),
             "etiqueta de la plantilla": ("auditoria", despacho("Modelo y esfuerzo del hilo: Opus, alto." + tabla(self.script))),
             "sin contexto": ("auditoria", despacho(
-                "Opus." + tabla("| Auditar | Sub-agente, sin contexto previo | Sonnet | Salida pegada |"))),
+                "Hilo: Opus." + tabla("| Auditar | Sub-agente, sin contexto previo | Sonnet | Salida pegada |"))),
             "script que lanza el hilo": ("auditoria", despacho(
                 "Hilo: Opus." + tabla("| Correr la suite | Script que lanza el hilo | No lleva | Registro |"))),
-            "mecanico": ("auditoria", despacho("Opus." + tabla("| Renombrar | mecanico | Haiku | Diff |"))),
-            "tabla despegada": ("auditoria", despacho("Opus.\n" + tabla(self.script))),
-            "motivo con un archivo": ("auditoria", despacho("Opus. Reparto: ninguno: a.py es corto")),
+            "mecanico": ("auditoria", despacho("Hilo: Opus." + tabla("| Renombrar | mecanico | Haiku | Diff |"))),
+            "tabla despegada": ("auditoria", despacho("Hilo: Opus.\n" + tabla(self.script))),
+            "motivo que habla de archivos": ("auditoria", despacho("Hilo: Opus. Reparto: ninguno: archivos chicos, no conviene")),
+            "motivo con un archivo": ("auditoria", despacho("Hilo: Opus. Reparto: ninguno: a.py es corto")),
             "barra escapada": ("auditoria", despacho(
-                "Opus." + tabla("| Contar | Script | No lleva | `ls \\| wc -l` |"))),
+                "Hilo: Opus." + tabla("| Contar | Script | No lleva | `ls \\| wc -l` |"))),
             "hasta 3 casos": ("auditoria", despacho(
-                "Opus." + tabla("| Reproducir hasta 3 casos | Sub-agente | Sonnet | Salida pegada |"))),
+                "Hilo: Opus." + tabla("| Reproducir hasta 3 casos | Sub-agente | Sonnet | Salida pegada |"))),
         }
         for nombre, (tipo, texto) in casos.items():
             with self.subTest(nombre):
@@ -286,29 +287,31 @@ class Reparto(Contrato):
 
     def test_se_rechaza(self):
         def fila(f):
-            return "Opus." + tabla(self.script, f)
+            return "Hilo: Opus." + tabla(self.script, f)
 
         casos = {
             "sin modelo del hilo": ("Alto." + tabla(self.script), "no empieza con `Hilo: <modelo>`"),
-            "opus sin motivo": ("Opus. Reparto: ninguno", "va `Reparto: ninguno: <motivo>`"),
-            "opus con otra cosa detrás": ("Opus. Reparto: ninguno; archivos permitidos: a.py",
+            "opus sin motivo": ("Hilo: Opus. Reparto: ninguno", "va `Reparto: ninguno: <motivo>`"),
+            "opus con otra cosa detrás": ("Hilo: Opus. Reparto: ninguno; archivos permitidos: a.py",
                                           "va `Reparto: ninguno: <motivo>`"),
-            "archivos como motivo": ("Opus. Reparto: ninguno, archivos permitidos: a.py", "va `Reparto: ninguno: <motivo>`"),
-            "archivos entre paréntesis": ("Opus. Reparto: ninguno (archivos permitidos: a.py)",
+            "archivos como motivo": ("Hilo: Opus. Reparto: ninguno, archivos permitidos: a.py", "va `Reparto: ninguno: <motivo>`"),
+            "archivos entre paréntesis": ("Hilo: Opus. Reparto: ninguno (archivos permitidos: a.py)",
                                           "va `Reparto: ninguno: <motivo>`"),
+            "modelo sin la etiqueta": ("Sonnet construyó; Hilo: Opus. Reparto: ninguno", "no empieza con"),
+            "hilo sin dos puntos": ("Hilo Sonnet auditado; va en Opus. Reparto: ninguno", "no empieza con"),
             "auditoría de otro hilo": ("Auditoría de un hilo Sonnet; va en Opus. Reparto: ninguno", "no empieza con"),
             "negación larga": ("Hilo: Opus." + tabla("| Leer el cambio | El hilo, sin usar ningún sub-agente | Opus | Salida |"),
                                "todas las partes las hace el hilo"),
             "otro modelo antes": ("Audita a un hilo Sonnet; va en Opus. Reparto: ninguno", "no empieza con"),
             "modelo sólo en la tabla": ("Alto." + tabla(self.hilo), "no empieza con"),
-            "ninguno con hasta N": ("Sonnet; hasta 3 sub-agentes. Reparto: ninguno", "«hasta N» no es un reparto"),
-            "delegación negada": ("Opus." + tabla("| Leer el cambio | El hilo, sin script ni sub-agente | Opus | Salida |"),
+            "ninguno con hasta N": ("Hilo: Sonnet; hasta 3 sub-agentes. Reparto: ninguno", "«hasta N» no es un reparto"),
+            "delegación negada": ("Hilo: Opus." + tabla("| Leer el cambio | El hilo, sin script ni sub-agente | Opus | Salida |"),
                                   "todas las partes las hace el hilo"),
-            "opus pendiente": ("Fable. Reparto: ninguno: pendiente", "va `Reparto: ninguno: <motivo>`"),
-            "sin tabla": ("Sonnet; permitidos: a.py", "falta la tabla"),
-            "fila tras un renglón en blanco": ("Opus." + tabla(self.script) + "\n\n| Contar | Script | No lleva | |", "fila 2 de la tabla: celda vacía"),
-            "motivo sin completar": ("Opus. Reparto: ninguno: <el motivo va acá>", "va `Reparto: ninguno: <motivo>`"),
-            "hasta N": ("Sonnet; hasta tres sub-agentes", "«hasta N» no es un reparto"),
+            "opus pendiente": ("Hilo: Fable. Reparto: ninguno: pendiente", "va `Reparto: ninguno: <motivo>`"),
+            "sin tabla": ("Hilo: Sonnet; permitidos: a.py", "falta la tabla"),
+            "fila tras un renglón en blanco": ("Hilo: Opus." + tabla(self.script) + "\n\n| Contar | Script | No lleva | |", "fila 2 de la tabla: celda vacía"),
+            "motivo sin completar": ("Hilo: Opus. Reparto: ninguno: <el motivo va acá>", "va `Reparto: ninguno: <motivo>`"),
+            "hasta N": ("Hilo: Sonnet; hasta tres sub-agentes", "«hasta N» no es un reparto"),
             "barra sin escapar": (fila("| Contar | Script | No lleva | `ls | wc` |"), "fila 2 de la tabla: tiene 5"),
             "celda vacía": (fila("| Contar | Script | No lleva | |"), "celda vacía"),
             "celda sin completar": (fila("| <qué> | Script | No lleva | Salida |"), "celda vacía"),
@@ -316,7 +319,7 @@ class Reparto(Contrato):
             "sin modelo": (fila("| Contar | Sub-agente | No lleva | Salida |"), "falta en «Modelo»"),
             "hasta en quién": (fila("| Contar | Sub-agente (hasta 3) | Sonnet | Salida |"), "«Quién» dice «hasta»"),
             "hasta en parte": (fila("| Hasta 4 sub-agentes | Sub-agente | Sonnet | Salida |"), "«Parte» dice «hasta N»"),
-            "opus no delega": ("Opus." + tabla(self.hilo), "todas las partes las hace el hilo"),
+            "opus no delega": ("Hilo: Opus." + tabla(self.hilo), "todas las partes las hace el hilo"),
         }
         for nombre, (ejecucion, falla) in casos.items():
             with self.subTest(nombre):
@@ -326,7 +329,7 @@ class Reparto(Contrato):
 
     def test_anterior(self):
         viejo = despacho(None)
-        impl = bloque("encargo-construccion", {"Ejecución": "Sonnet; ninguno"}) + viejo
+        impl = bloque("encargo-construccion", {"Ejecución": "Hilo: Sonnet; ninguno"}) + viejo
         for tipo, texto in (("auditoria", viejo), ("implementacion", impl), ("auditoria", despacho("texto libre"))):
             with self.subTest(tipo):
                 codigo, salida = self.contrato(tipo, texto, "--anterior")

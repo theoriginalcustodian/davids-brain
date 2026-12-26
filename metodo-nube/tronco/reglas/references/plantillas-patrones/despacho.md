@@ -36,6 +36,6 @@ Al cerrar la tarea se informa el tiempo gastado contra el presupuesto. Al llegar
 - **Ejecución:** Hilo: <modelo y esfuerzo>; archivos permitidos: <rutas>; reparto:
   | Parte | Quién | Modelo | Cómo se comprueba |
   |---|---|---|---|
-  | <qué se hace> | <script, sub-agente o el hilo> | <modelo, o «No lleva» si es un script> | <comando, registro o muestra> |
+  | <qué se hace> | <script, sub-agente, mecanico o el hilo> | <modelo, o «No lleva» si es un script> | <comando, registro o muestra> |
 - **Entrega:** un solo mensaje al terminar el lote, con qué trae; antes, sólo por un bloqueo o por algo que tenga que decidir quien encarga.
 <!-- fin plantilla -->

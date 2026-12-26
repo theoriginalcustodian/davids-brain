@@ -31,11 +31,11 @@ RX_PALABRA = re.compile(r"[a-záéíóúñ]+", re.IGNORECASE)
 RX_TIEMPO = re.compile(r"\d+(?:[.,]\d+)?\s*(?:min|minutos?|h|horas?)\b", re.IGNORECASE)
 RX_CAMBIO = re.compile(r"\b([0-9a-f]{7,40})\.\.([0-9a-f]{7,40})\b")
 RX_MODELO = re.compile(r"\b(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
-RX_HILO = re.compile(r"\W*(?:(?:modelo y esfuerzo del )?hilo\W+)?(?:claude\s+)?(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
+RX_HILO = re.compile(r"\W*(?:modelo y esfuerzo del )?hilo\W*:\W*(?:claude[\s-]+)?(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
 RX_EJECUTOR = re.compile(r"\W*(?:(?:el|un|agente)\W+)*(scripts?|sub-?agentes?|hilo|mec[aá]nico)\b", re.IGNORECASE)
 RX_HASTA = re.compile(r"\bhasta\s+\w+\s+(?:sub-?agentes?|agentes?|scripts?)\b", re.IGNORECASE)
 RX_NINGUNO = re.compile(r"\breparto\s*:[\s«»\"`*]*ninguno\b[»\"`*]*", re.IGNORECASE)
-RX_MOTIVO = re.compile(r"[ \t]*(?:[:(,]|porque\b|por\b)(?!\s*(?:archivos|permitidos)\b)((?:[^;.\n<]|\.(?=\S))*)", re.IGNORECASE)
+RX_MOTIVO = re.compile(r"\s*(?:[:(]|,?\s*porque\b)(?!\W*archivos?\s+permitidos?\b)((?:[^;.\n<]|\.(?=\S))*)", re.IGNORECASE)
 RX_BARRA = re.compile(r"(?<!\\)\|")
 
 
