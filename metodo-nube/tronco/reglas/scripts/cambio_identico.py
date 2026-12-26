@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
 """Dice si el cambio que aprobó una auditoría sigue igual después de unir `main` a la rama.
 
-  python3 cambio_identico.py --repo DIR --aprobado SHA --head SHA 
+  python3 cambio_identico.py --repo DIR --aprobado MAIN..SHA --head SHA
 
-Antes, `git fetch origin`. Compara el cambio de cada sha (completo) contra su punto de partida: la base común con
---base, que es `origin/main` si no se pasa otra. También exige que, desde el aprobado, sólo se haya unido `main`.
+Antes, `git fetch origin`. Los sha van completos. MAIN es el sha de `main` que la rama aprobada ya tenía unido: lo anota
+el auditor y no se recalcula después, porque parte de la rama puede haber entrado a `main` por otro PR. Compara el cambio
+MAIN..SHA con el de head contra --base (`origin/main`), y exige que, desde el aprobado, sólo se haya unido `main`.
 Salida 0 = IGUAL; 1 = DISTINTO; 2 = no se pudo comparar. Con 1 o 2 se audita de nuevo.
 GARANTIZA, con 0: el diff es byte a byte el auditado, sobre los mismos archivos de partida (contenido y modo).
 NO GARANTIZA que funcione con lo que trajo `main` (p. ej. el cambio usa una función que `main` modificó en otro
-archivo): lo cubre la suite completa, y lo que la suite no prueba queda sin cubrir.
+archivo): lo cubre la suite, que se repite, y lo que la suite no prueba queda sin cubrir.
 Límites: si `main` tocó un archivo del cambio, unido o todavía sin unir, da DISTINTO aunque sea en otra línea, a
 propósito; un rebase también. No mira qué tuvo por dentro un merge intermedio que otro deshizo. Y sólo vale si la
-auditoría miró el PR entero contra `main`.
+auditoría cubrió todo MAIN..SHA, en una o más vueltas.
 """
 from __future__ import annotations
 
@@ -43,8 +44,7 @@ def commit(repo: str, nombre: str) -> str:
 
 def cambio(repo: str, desde: str, hasta: str) -> dict[bytes, tuple[bytes, ...]]:
     """ruta -> (modo viejo, modo nuevo, blob viejo, blob nuevo, estado)"""
-    campos = git(repo, "diff-tree", "-r", "--raw", "--no-abbrev", "--no-renames", "--no-relative",
-                 "--ignore-submodules=none", "-z", desde, hasta).split(b"\0")
+    campos = git(repo, "diff-tree", "-r", "--raw", "--no-abbrev", "--ignore-submodules=none", "-z", desde, hasta).split(b"\0")
     return {ruta: tuple(meta.lstrip(b":").split()) for meta, ruta in zip(campos[::2], campos[1::2])}
 
 
@@ -65,19 +65,20 @@ def motivo(antes: tuple | None, ahora: tuple | None) -> str:
 def comparar(repo: str, aprobado: str, head: str, base: str) -> tuple[int, list[str]]:
     if git(repo, "rev-parse", "--is-shallow-repository").strip() != b"false":
         raise NoSePudo("el clon es superficial: correr `git fetch --unshallow`")
-    for sha in (aprobado, head):
+    main_aprobado, _, aprobado = aprobado.partition("..")
+    for sha in (main_aprobado, aprobado, head):
         if not RX_SHA.fullmatch(sha) or commit(repo, sha) != sha:
             raise NoSePudo(f"«{sha}» no es el sha completo de un commit")
     punta = commit(repo, base)
     partidas, cambios = [], []
-    for sha in (aprobado, head):
-        comunes = git(repo, "merge-base", "--all", punta, sha).decode().split()
+    for contra, sha in ((main_aprobado, aprobado), (punta, head)):
+        comunes = git(repo, "merge-base", "--all", contra, sha).decode().split()
         if len(comunes) != 1:
-            raise NoSePudo(f"{sha} tiene {len(comunes)} bases comunes con {base}")
+            raise NoSePudo(f"{sha} tiene {len(comunes)} bases comunes con {contra}")
         partidas.append(comunes[0])
         cambios.append(cambio(repo, comunes[0], sha))
         if not cambios[-1]:
-            raise NoSePudo(f"{sha} no tiene cambios contra {base}: ¿los sha están invertidos o ya se mergeó?")
+            raise NoSePudo(f"{sha} no tiene cambios contra {contra}: ¿los sha están invertidos o ya se mergeó?")
     antes, ahora = cambios
     motivos = [f"{nombre(r)}: {motivo(antes.get(r), ahora.get(r))}" for r in sorted(antes.keys() | ahora.keys())
                if antes.get(r) != ahora.get(r)]
@@ -93,7 +94,7 @@ def comparar(repo: str, aprobado: str, head: str, base: str) -> tuple[int, list[
     lineas = [f"IGUAL · aprobado {aprobado} · head {head} · partida nueva {partidas[1]}",
               f"El cambio tiene {len(antes)} archivo(s). main trajo {len(trajo)} entre las dos partidas."]
     lineas += [f"  {nombre(r)}" for r in trajo[:20]] + ([f"  y {len(trajo) - 20} más"] if len(trajo) > 20 else [])
-    lineas.append(f"No garantiza que funcione con lo que trajo main: eso lo cubre la suite completa sobre {head}")
+    lineas.append(f"No garantiza que funcione con lo que trajo main: eso lo cubre la suite, que se repite sobre {head}")
     if partidas[1] != punta:
         lineas.append(f"AVISO: {base} siguió avanzando y head no tiene su punta {punta}")
     return 0, lineas

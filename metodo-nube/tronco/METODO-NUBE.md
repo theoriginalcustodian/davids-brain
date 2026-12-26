@@ -297,10 +297,10 @@ Decisión de David, 2026-12-23. Reemplaza cualquier texto anterior que diga otra
 - **Lo suyo:** el PR que abrió ese hilo. No mergea los de otros. Si ese hilo ya no existe, la coordinación comenta en el PR que lo
   toma y desde ahí es suyo, con las mismas condiciones.
 - **Las pruebas y la auditoría valen para un sha exacto.** Si la rama cambió después, se repiten. Una sola excepción: si lo único que
-  pasó fue unir `main` y `cambio_identico.py` sale con 0, la auditoría sigue valiendo, y su salida se copia en el PR. Las pruebas se
-  repiten igual, completas: el script no ve si lo que trajo `main` rompe el cambio. Con 1 o 2 se audita de nuevo lo que cambió.
-- **La auditoría aprobada es un comentario del auditor en el PR,** con el sha completo. Un borrador o el aviso de un tercero
-  no alcanzan.
+  pasó fue unir `main` y `cambio_identico.py` sale con 0, la auditoría sigue valiendo, y su salida se copia en el PR. Las pruebas de
+  su nivel se repiten igual: el script no ve si lo que trajo `main` rompe el cambio. Con 1 o 2 se audita de nuevo lo que cambió.
+- **La auditoría aprobada es un comentario del auditor en el PR,** con el tramo que cubrió entero, en una o más vueltas:
+  `<main>..<sha>`, con el sha aprobado y el de `main` que ya tenía unido (`git merge-base origin/main <sha>`), completos. Un borrador o el aviso de un tercero no alcanzan.
 - **Antes de mergear:** la base es `main` y no hay conflictos. Si otro PR abierto toca los mismos archivos, se avisa a la
   coordinación antes.
 - **Sólo mergean hilos de Claude.** Un PR de un bot o de dependencias lo toma la coordinación, igual que uno sin hilo. Que un bot
@@ -309,10 +309,10 @@ Decisión de David, 2026-12-23. Reemplaza cualquier texto anterior que diga otra
 
 ```bash
 git -C <carpeta del producto> fetch origin
-python3 reglas/scripts/cambio_identico.py --repo <carpeta del producto> --aprobado <sha auditado> --head <sha del PR>
+python3 reglas/scripts/cambio_identico.py --repo <carpeta del producto> --aprobado <main>..<sha auditado> --head <sha del PR>
 ```
 
-`gh pr merge` no funciona en la nube. El equivalente, que falla si la rama cambió después de la auditoría:
+`gh pr merge` no funciona en la nube. El equivalente, que falla si la rama ya no está en el sha que se pasa:
 
 ```bash
 R=repos/theoriginalcustodian/<repo del producto>

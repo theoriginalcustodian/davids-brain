@@ -204,7 +204,7 @@ class CambioIdentico(Repo):
     def setUp(self):
         super().setUp()
         self.git("symbolic-ref", "HEAD", "refs/heads/main")
-        self.inicio = self.commit({"lib.py": self.BASE, "a.txt": self.LARGO, "viejo.txt": "v\n", "s.sh": "echo\n"})
+        self.inicio = self.commit({"lib.py": self.BASE, "a.txt": self.LARGO})
         self.git("checkout", "-q", "-b", "rama")
 
     def en(self, rama, archivos):
@@ -216,7 +216,8 @@ class CambioIdentico(Repo):
         self.git("merge", "-q", "--no-ff", "--no-edit", *opciones, "main")
         return self.git("rev-parse", "HEAD")
 
-    def comparar(self, aprobado, head, base="main", repo=None):
+    def comparar(self, aprobado, head, base="main", repo=None, partida=None):
+        aprobado = f"{partida or self.inicio}..{aprobado}"
         args = ["--repo", repo or self.dir, "--aprobado", aprobado, "--head", head]
         return script("cambio_identico.py", *args, *(["--base", base] if base else []))
 
@@ -288,6 +289,39 @@ class CambioIdentico(Repo):
         codigo, salida = self.comparar(aprobado, head, base=None)
         self.assertEqual(codigo, 0, salida)
 
+    def test_parte_de_la_rama_entro_a_main_por_otro_pr(self):
+        parte = self.en("rama", {"b.py": "b\n"})
+        aprobado = self.commit({"c.py": "c\n"})
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "--no-ff", "--no-edit", parte)
+        entro = self.git("rev-parse", "HEAD")
+        for caso, archivos in (("sin más", {}), ("main lo edita", {"b.py": "otro\n"}), ("main lo revierte", {"b.py": None})):
+            with self.subTest(caso):
+                for rama, sha in (("main", entro), ("rama", aprobado)):
+                    self.git("checkout", "-q", rama)
+                    self.git("reset", "-q", "--hard", sha)
+                self.en("main", archivos)
+                self.distinto(aprobado, self.unir(), "b.py: ya no está en el cambio")
+
+    def test_main_reescrito(self):
+        self.en("main", {"retirado.txt": "r\n"})
+        partida = self.git("rev-parse", "HEAD")
+        self.unir()
+        aprobado = self.commit({"b.py": "b\n"})
+        self.git("branch", "-f", "main", self.inicio)
+        self.distinto(aprobado, self.en("main", {"otro.txt": "o\n"}) and self.unir(), "retirado.txt: no estaba", partida=partida)
+
+    def test_segunda_vuelta_de_auditoria(self):
+        aprobado = self.escenario()
+        self.en("main", {"a.txt": self.LARGO.replace("linea 18\n", "main\n")})
+        partida, segundo = self.git("rev-parse", "main"), self.unir()
+        self.distinto(aprobado, segundo, "a.txt")
+        self.en("main", {"mas.txt": "m\n"})
+        head = self.unir()
+        codigo, salida = self.comparar(segundo, head, partida=partida)
+        self.assertEqual(codigo, 0, salida)
+        self.distinto(segundo, head, "a.txt", partida=self.inicio)
+
     def test_igual_pero_main_cambio_lo_que_se_usa(self):
         aprobado = self.en("rama", {"b.py": "import lib\nlib.f()\n"})
         self.en("main", {"lib.py": "def f(x):\n    return x\n"})
@@ -295,7 +329,7 @@ class CambioIdentico(Repo):
         codigo, salida = self.comparar(aprobado, head)
         self.assertEqual(codigo, 0, salida)
         self.assertIn("  lib.py", salida)
-        self.assertIn(f"la suite completa sobre {head}", salida)
+        self.assertIn(f"la suite, que se repite sobre {head}", salida)
 
     def test_main_toco_el_mismo_archivo(self):
         aprobado = self.escenario()
@@ -419,6 +453,10 @@ class CambioIdentico(Repo):
                 self.assertEqual(codigo, 2, salida)
                 self.assertIn("NO SE PUDO COMPARAR", salida)
                 self.assertIn("Se audita de nuevo", salida)
+        for suelto in (aprobado, f"{self.inicio}...{aprobado}", f"..{aprobado}", f"main..{aprobado}"):
+            with self.subTest(suelto):
+                self.assertEqual(script("cambio_identico.py", "--repo", self.dir, "--aprobado", suelto, "--head", head,
+                                        "--base", "main")[0], 2)
         for args in ((), ("--help",)):
             self.assertEqual(script("cambio_identico.py", *args)[0], 2)
 
