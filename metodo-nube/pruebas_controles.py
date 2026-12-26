@@ -265,6 +265,7 @@ class Reparto(Contrato):
             "opus con porque": ("auditoria", despacho("Fable. Reparto: `ninguno` porque es una sola línea")),
             "opus todo en el hilo, con motivo": (
                 "auditoria", despacho("Opus. Reparto: ninguno (sólo hay que leer)" + tabla(self.hilo))),
+            "sonnet todo en el hilo": ("auditoria", despacho("Modelo del hilo: Sonnet 5.6, medio." + tabla(self.hilo))),
             "mecanico": ("auditoria", despacho("Opus." + tabla("| Renombrar | mecanico | Haiku | Diff |"))),
             "tabla despegada": ("auditoria", despacho("Opus.\n" + tabla(self.script))),
             "motivo con un archivo": ("auditoria", despacho("Opus. Reparto: ninguno: a.py es corto")),
@@ -283,10 +284,20 @@ class Reparto(Contrato):
             return "Opus." + tabla(self.script, f)
 
         casos = {
-            "sin modelo del hilo": ("Alto." + tabla(self.script), "no nombra el modelo del hilo"),
+            "sin modelo del hilo": ("Alto." + tabla(self.script), "no empieza con el modelo del hilo"),
             "opus sin motivo": ("Opus. Reparto: ninguno", "va `Reparto: ninguno: <motivo>`"),
             "opus con otra cosa detrás": ("Opus. Reparto: ninguno; archivos permitidos: a.py",
                                           "va `Reparto: ninguno: <motivo>`"),
+            "archivos como motivo": ("Opus. Reparto: ninguno, archivos permitidos: a.py", "va `Reparto: ninguno: <motivo>`"),
+            "archivos entre paréntesis": ("Opus. Reparto: ninguno (archivos permitidos: a.py)",
+                                          "va `Reparto: ninguno: <motivo>`"),
+            "otro modelo antes": ("Audita a un hilo Sonnet; va en Opus. Reparto: ninguno", "no empieza con el modelo"),
+            "modelo sólo en la tabla": ("Alto." + tabla(self.hilo), "no empieza con el modelo"),
+            "ninguno con hasta N": ("Sonnet; hasta 3 sub-agentes. Reparto: ninguno", "«hasta N» no es un reparto"),
+            "script y sub-agente sin modelo": (fila("| Contar | Script y sub-agente | No lleva | Salida |"),
+                                               "falta en «Modelo»"),
+            "delegación negada": ("Opus." + tabla("| Todo | El hilo, sin sub-agente | Opus | Salida |"),
+                                  "todas las partes las hace el hilo"),
             "opus pendiente": ("Fable. Reparto: ninguno: pendiente", "va `Reparto: ninguno: <motivo>`"),
             "sin tabla": ("Sonnet; permitidos: a.py", "falta la tabla"),
             "fila tras un renglón en blanco": ("Opus." + tabla(self.script) + "\n\n| Contar | Script | No lleva | |", "fila 2 de la tabla: celda vacía"),

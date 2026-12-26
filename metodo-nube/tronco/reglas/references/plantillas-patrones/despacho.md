@@ -14,7 +14,7 @@ En una re-auditoría, la base del cambio es el sha ya auditado: el nivel y lo qu
 
 Se valida con `python -I -X utf8 ~/.claude/scripts/validar_despacho.py <archivo> [--repo DIR]`. Con `--repo`, el validador recalcula el nivel y rechaza si no coincide con el declarado o si «Cambio» no trae los sha. Pedir más control que el del nivel exige escribir el motivo en «Excepción al nivel».
 
-«Ejecución» va igual en construcción y en auditoría. Una `|` dentro de una celda se escribe `\|`. Si no se delega nada, en lugar de la tabla va `Reparto: ninguno`; en un hilo Opus, `Reparto: ninguno: <motivo>`. Reparto de partida para una auditoría:
+«Ejecución» va igual en construcción y en auditoría: empieza con el modelo del hilo y no lleva sub-viñetas en negrita. Una `|` dentro de una celda se escribe `\|`. Si no se delega nada, en lugar de la tabla va `Reparto: ninguno`; en un hilo Opus, `Reparto: ninguno: <motivo>`. Reparto de partida para una auditoría:
 
 | Parte | Quién | Modelo | Cómo se comprueba |
 |---|---|---|---|

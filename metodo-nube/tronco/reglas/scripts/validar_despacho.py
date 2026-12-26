@@ -31,10 +31,11 @@ RX_PALABRA = re.compile(r"[a-záéíóúñ]+", re.IGNORECASE)
 RX_TIEMPO = re.compile(r"\d+(?:[.,]\d+)?\s*(?:min|minutos?|h|horas?)\b", re.IGNORECASE)
 RX_CAMBIO = re.compile(r"\b([0-9a-f]{7,40})\.\.([0-9a-f]{7,40})\b")
 RX_MODELO = re.compile(r"\b(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
+RX_HILO = re.compile(r"\W*(?:(?:el|del|hilo|modelo|corre|en|con|claude)\W+)*(opus|sonnet|haiku|fable)\b", re.IGNORECASE)
 RX_QUIEN = re.compile(r"\b(scripts?|sub-?agentes?|hilos?|mec[aá]nicos?)\b", re.IGNORECASE)
 RX_HASTA = re.compile(r"\bhasta\s+\w+\s+(?:sub-?agentes?|agentes?|scripts?)\b", re.IGNORECASE)
 RX_NINGUNO = re.compile(r"\breparto\s*:[\s«»\"`*]*ninguno\b[»\"`*]*", re.IGNORECASE)
-RX_MOTIVO = re.compile(r"[ \t]*(?:[:(,]|porque\b|por\b)((?:[^;.\n<]|\.(?=\S))*)", re.IGNORECASE)
+RX_MOTIVO = re.compile(r"[ \t]*(?:[:(,]|porque\b|por\b)(?!\s*(?:archivos|permitidos)\b)((?:[^;.\n<]|\.(?=\S))*)", re.IGNORECASE)
 RX_BARRA = re.compile(r"(?<!\\)\|")
 
 
@@ -69,10 +70,10 @@ def reparto(valor: str, vacio) -> list[str]:
             partes = [f for f in filas[i + 1:] if not all(re.fullmatch(r":?-+:?", c) for c in f)]
             break
     fallas: list[str] = []
-    m = RX_MODELO.search(prosa)
+    m = RX_HILO.match(prosa)
     hilo = m.group(1).lower() if m else ""
     if not hilo:
-        fallas.append("no nombra el modelo del hilo (Opus, Sonnet, Haiku o Fable)")
+        fallas.append("no empieza con el modelo del hilo (Opus, Sonnet, Haiku o Fable)")
     caro = hilo in ("opus", "fable")
     ninguno = RX_NINGUNO.search(prosa)
     motivo = ninguno and RX_MOTIVO.match(prosa, ninguno.end())
@@ -81,10 +82,10 @@ def reparto(valor: str, vacio) -> list[str]:
         if not ninguno:
             fallas.append("falta la tabla del reparto (cabecera con «Quién», «Modelo» y «Cómo se comprueba»); "
                           "si no se delega, `Reparto: ninguno`")
-            if RX_HASTA.search(prosa):
-                fallas.append("«hasta N» no es un reparto: cada parte va en su fila")
         elif caro and not con_motivo:
             fallas.append(f"en un hilo {hilo} va `Reparto: ninguno: <motivo>`, con al menos 3 palabras")
+        if RX_HASTA.search(prosa):
+            fallas.append("«hasta N» no es un reparto: cada parte va en su fila")
         return fallas
     delegadas: list[bool] = []
     for n, fila in enumerate(partes, 1):
@@ -94,10 +95,10 @@ def reparto(valor: str, vacio) -> list[str]:
             continue
         parte, quien, modelo, comprobacion = fila
         quienes = [q.lower() for q in RX_QUIEN.findall(quien)]
-        delegadas.append(any(not q.startswith("hilo") for q in quienes))
+        delegadas.append(any(not q.startswith("hilo") for q in quienes) and not re.search(r"\bsin\b", quien, re.IGNORECASE))
         vacias = [t for t, c in zip(("Parte", "Quién", "Modelo", "Cómo se comprueba"), fila) if vacio(c)]
         if vacias:
-            fallas.append(f"{donde}: celda vacía o sin completar en {vacias}")
+            fallas.append(f"{donde}: celda vacía o sin completar en {vacias} (mínimo 3 letras; el modelo de un script es «No lleva»)")
             continue
         if not quienes:
             fallas.append(f"{donde}: «Quién» tiene que nombrar script, sub-agente, el hilo o mecanico")
