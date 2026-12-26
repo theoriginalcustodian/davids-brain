@@ -301,7 +301,11 @@ class CambioIdentico(Repo):
                     self.git("checkout", "-q", rama)
                     self.git("reset", "-q", "--hard", sha)
                 self.en("main", archivos)
-                self.distinto(aprobado, self.unir(), "b.py: ya no está en el cambio")
+                head = self.unir()
+                self.distinto(aprobado, head, "b.py: ya no está en el cambio")
+                codigo, salida = self.comparar(aprobado, head, partida=self.git("rev-parse", "main"))
+                self.assertEqual(codigo, 2, salida)
+                self.assertIn("no estaba unido en el aprobado", salida)
 
     def test_main_reescrito(self):
         self.en("main", {"retirado.txt": "r\n"})

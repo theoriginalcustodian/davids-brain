@@ -79,6 +79,8 @@ def comparar(repo: str, aprobado: str, head: str, base: str) -> tuple[int, list[
         cambios.append(cambio(repo, comunes[0], sha))
         if not cambios[-1]:
             raise NoSePudo(f"{sha} no tiene cambios contra {contra}: ¿los sha están invertidos o ya se mergeó?")
+    if partidas[0] != main_aprobado:
+        raise NoSePudo(f"{main_aprobado} no estaba unido en el aprobado: va el que anotó el auditor, sin recalcularlo")
     antes, ahora = cambios
     motivos = [f"{nombre(r)}: {motivo(antes.get(r), ahora.get(r))}" for r in sorted(antes.keys() | ahora.keys())
                if antes.get(r) != ahora.get(r)]
