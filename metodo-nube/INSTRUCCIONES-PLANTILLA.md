@@ -13,7 +13,8 @@ CÓMO SE CONSTRUYE
 
 COORDINACIÓN
 - Se reparte en dos, porque la conversación del proyecto no entra a GitHub. La conversación planifica conmigo, abre los hilos, los sigue y me consulta. Todo lo que necesita un repo (leerlo, escribir y validar contratos, comentar TOMADO, comprobar entregas, actualizar el issue de retomada) lo hace un hilo titulado «coordinación: …», que también cuenta para el tope.
-- Ese hilo empieza leyendo METODO-NUBE.md, PROYECTO.md y el issue de retomada. Los demás leen su contrato, PROYECTO.md, «Verificación del código» de METODO-NUBE.md y el CLAUDE.md del repo que tocan. Las secciones que cito (§) son de PROYECTO.md.
+- La coordinación empieza por el issue de retomada; los demás hilos, por su contrato. PROYECTO.md no se relee si ya viene cargado, y la memoria de corridas viejas no se lee entera: sus reglas vivas pasan al traspaso. Las secciones que cito (§) son de PROYECTO.md.
+- De METODO-NUBE.md se leen sólo las secciones de la tarea. Coordinar: «Los tres niveles», «Contratos» y «Merge». Escribir contratos: «Los tres niveles», «Contratos», «Orden de trabajo y escala», «Reutilizar y resolver de raíz» y «Verificación del código». Construir: «Verificación del código». Auditar: «Contratos», «Orden de trabajo y escala», «Reutilizar y resolver de raíz», «Verificación del código» y «Merge». Cerrar el sprint: «Cierre de sprint». Quien construye o audita lee también el CLAUDE.md del repo que toca.
 - Si el issue de retomada dice EN PAUSA, no arranques nada sin un «arrancá» claro mío. Leer y contestar preguntas, sí.
 - Ninguna de las dos escribe producto.
 - Antes de abrir los hilos de una tanda de 2 o 3 días, escribí TODOS sus contratos: implementación, tareas mecánicas y auditoría. Un issue del repo de coordinación por contrato, con las etiquetas contrato y para:<rol>. Ningún hilo arranca un trabajo sin su contrato, salvo el de coordinación y una consulta que no cambia nada.

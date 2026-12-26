@@ -32,7 +32,7 @@ Por dónde se retoma cada uno: [projects/README.md](projects/README.md).
 
 | Venís a | Leé |
 | --- | --- |
-| Trabajar en un proyecto | Su repo de coordinación: `METODO-NUBE.md`, `PROYECTO.md` y el issue de retomada. No hace falta leer este repo |
+| Trabajar en un proyecto | En su repo de coordinación, el issue de retomada, `PROYECTO.md` y la sección de `METODO-NUBE.md` que toca la tarea. No hace falta leer este repo |
 | Coordinar entre proyectos | [INDEX.md](INDEX.md), después [PROTOCOL.md](PROTOCOL.md) §1 a §3 y §9 |
 | Cambiar cómo se trabaja en todos | [metodo-nube/README.md](metodo-nube/README.md) |
 | Saber quién es David y cómo hablarle | [memoria/david.md](memoria/david.md) |
